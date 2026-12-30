@@ -1,33 +1,94 @@
 ---
-import "../styles/global.css";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeWorkbench from '../previews/home/HomeWorkbench';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta
-      name="description"
-      content="FormaUI is an early-stage, source-first UI design system for React and Vue 3."
-    />
-    <title>FormaUI — one design system, multiple native implementations</title>
-  </head>
-  <body>
-    <main>
-      <p class="eyebrow">An open-source design system in progress</p>
-      <h1>One design system.<br />Multiple native implementations.</h1>
-      <p class="intro">
-        FormaUI is building a shared foundation for customizable UI components in React and Vue 3.
-        The repository is currently focused on architecture and project scaffolding.
+<BaseLayout
+  title="FormaUI — Build your component library"
+  description="Open-source, source-first UI components for React and Vue 3. Built with SCSS and standalone CSS."
+  currentPath="/"
+>
+  <section class="sc-hero">
+    <a class="sc-pill" href={`${base}components/`}>
+      <span class="sc-pill__dot" aria-hidden="true"></span>
+      <span>React &amp; Vue 3 · Zero Tailwind</span>
+    </a>
+    <h1 class="sc-hero__title">Build your component library.</h1>
+    <p class="sc-hero__lead">
+      Accessible, source-first UI primitives with native React and Vue 3 implementations, authored
+      in SCSS and shipped as standalone CSS.
+    </p>
+    <div class="sc-actions">
+      <a class="fu-button fu-button--primary fu-button--md" href={`${base}components/`}>
+        Browse components
+      </a>
+      <a class="fu-button fu-button--outline fu-button--md" href={`${base}tokens/`}>
+        View tokens
+      </a>
+    </div>
+  </section>
+
+  <section class="sc-workbench-section" aria-label="Interactive component examples">
+    <HomeWorkbench client:load />
+  </section>
+
+  <section class="sc-principles" aria-label="Architecture principles">
+    <div class="sc-principle">
+      <h2>Native per framework</h2>
+      <p>
+        Idiomatic React and Vue 3 implementations share framework-independent contracts, defaults,
+        and pure helpers in <code>packages/core</code>.
       </p>
-      <p class="status">Early stage · No production components or installation CLI are available yet.</p>
-      <nav aria-label="Project links">
-        <a href="https://github.com/pardeep1916P/FormaUI">Explore the repository</a>
-        <a href="https://github.com/pardeep1916P/FormaUI/blob/main/requirements/README.md">
-          Read the requirements
-        </a>
-      </nav>
-    </main>
-  </body>
-</html>
+    </div>
+    <div class="sc-principle">
+      <h2>Standalone CSS distribution</h2>
+      <p>
+        Authored with Dart Sass and <code>--fu-*</code> semantic tokens, compiled to scoped
+        <code>.fu-*</code> CSS with zero Tailwind or Sass requirement for consumers.
+      </p>
+    </div>
+    <div class="sc-principle">
+      <h2>Accessible from the ground up</h2>
+      <p>
+        Native HTML semantics first, including <code>&lt;dialog&gt;</code> modals, labeled fields,
+        tri-state checkboxes, and clear keyboard focus rings.
+      </p>
+    </div>
+  </section>
+
+  <section class="sc-cli-section" aria-label="Planned CLI concept">
+    <h2>Source-first installation</h2>
+    <p>
+      The <code>forma</code> CLI is planned to copy owned component source and styles directly into
+      React or Vue 3 projects. It is not yet published.
+    </p>
+    <div class="sc-command">
+      <code id="sc-cli-cmd">forma add button input checkbox dialog</code>
+      <button type="button" class="sc-copy-btn" data-copy-target="sc-cli-cmd">Copy</button>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-copy-target');
+        const target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent || '');
+          const prev = btn.textContent;
+          btn.textContent = 'Copied';
+          window.setTimeout(() => {
+            btn.textContent = prev || 'Copy';
+          }, 1400);
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+      });
+    });
+  </script>
+</BaseLayout>

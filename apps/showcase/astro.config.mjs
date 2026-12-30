@@ -6,4 +6,9 @@ export default defineConfig({
   site: 'https://pardeep1916p.github.io',
   base: '/forma-ui/',
   integrations: [react(), vue()],
+  vite: {
+    resolve: {
+      dedupe: ['react', 'react-dom', 'vue'],
+    },
+  },
 });

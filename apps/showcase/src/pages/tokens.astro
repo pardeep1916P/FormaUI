@@ -1,0 +1,74 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import {
+  COLOR_TOKENS,
+  RADIUS_TOKENS,
+  SHADOW_TOKENS,
+  SPACE_TOKENS,
+} from '@formaui/core';
+
+const spaceWidths: Record<string, string> = {
+  '--fu-space-1': '0.5rem',
+  '--fu-space-2': '1rem',
+  '--fu-space-3': '1.5rem',
+  '--fu-space-4': '2rem',
+  '--fu-space-5': '2.5rem',
+  '--fu-space-6': '3rem',
+  '--fu-space-8': '4rem',
+};
+---
+
+<DocsLayout
+  title="Design Tokens — FormaUI"
+  description="Semantic CSS custom properties powering FormaUI light and dark themes."
+  currentPath="/tokens"
+>
+  <h1 class="sc-h1">Design Tokens</h1>
+  <p class="sc-lead">
+    Authored in <code>packages/styles/src/scss/</code> and exposed as <code>--fu-*</code> custom
+    properties. Toggle the theme icon in the header to inspect light and dark Zinc surfaces live.
+  </p>
+
+  <h2 class="sc-h2">Semantic colors</h2>
+  <div class="sc-swatch-grid">
+    {Object.values(COLOR_TOKENS).map((token) => (
+      <div class="sc-swatch">
+        <span class="sc-swatch__chip" style={`background-color: var(${token});`} aria-hidden="true" />
+        <code class="sc-swatch__name">{token}</code>
+      </div>
+    ))}
+  </div>
+
+  <h2 class="sc-h2">Spacing scale</h2>
+  <div class="sc-space-list">
+    {Object.values(SPACE_TOKENS).map((token) => (
+      <div class="sc-space-row">
+        <code>{token}</code>
+        <div
+          class="sc-space-bar"
+          style={`width: ${spaceWidths[token] ?? '1rem'};`}
+          aria-hidden="true"
+        />
+      </div>
+    ))}
+  </div>
+
+  <h2 class="sc-h2">Radii</h2>
+  <div class="sc-radius-grid">
+    {Object.values(RADIUS_TOKENS).map((token) => (
+      <div class="sc-radius-box" style={`border-radius: var(${token});`}>
+        <code>{token.replace('--fu-radius-', '')}</code>
+      </div>
+    ))}
+  </div>
+
+  <h2 class="sc-h2">Elevation</h2>
+  <div class="sc-grid">
+    {Object.values(SHADOW_TOKENS).map((token) => (
+      <div class="sc-card" style={`box-shadow: var(${token});`}>
+        <h3>{token.replace('--fu-shadow-', 'Shadow ')}</h3>
+        <p><code>{token}</code></p>
+      </div>
+    ))}
+  </div>
+</DocsLayout>

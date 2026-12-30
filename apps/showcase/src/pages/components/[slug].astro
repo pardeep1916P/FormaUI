@@ -1,0 +1,253 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { SHOWCASE_COMPONENTS, type ComponentShowcaseMeta } from '../../data/components';
+import ReactButtonPreview from '../../previews/button/react/ButtonPreview';
+import VueButtonPreview from '../../previews/button/vue3/ButtonPreview.vue';
+import ReactInputPreview from '../../previews/input/react/InputPreview';
+import VueInputPreview from '../../previews/input/vue3/InputPreview.vue';
+import ReactCheckboxPreview from '../../previews/checkbox/react/CheckboxPreview';
+import VueCheckboxPreview from '../../previews/checkbox/vue3/CheckboxPreview.vue';
+import ReactDialogPreview from '../../previews/dialog/react/DialogPreview';
+import VueDialogPreview from '../../previews/dialog/vue3/DialogPreview.vue';
+
+export function getStaticPaths() {
+  return SHOWCASE_COMPONENTS.map((component) => ({
+    params: { slug: component.slug },
+    props: { component },
+  }));
+}
+
+interface Props {
+  component: ComponentShowcaseMeta;
+}
+
+const { component } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<DocsLayout
+  title={`${component.name} — FormaUI`}
+  description={component.summary}
+  currentPath={`/components/${component.slug}`}
+>
+  <nav class="sc-breadcrumb" aria-label="Breadcrumb">
+    <a href={`${base}components/`}>Components</a>
+    <span aria-hidden="true">/</span>
+    <span>{component.name}</span>
+  </nav>
+  <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+    <h1 class="sc-h1" style="margin:0;">{component.name}</h1>
+    <span class="sc-badge">{component.status}</span>
+  </div>
+  <p class="sc-lead">{component.summary}</p>
+
+  <section class="sc-demo" aria-label={`${component.name} preview and code`}>
+    <div class="sc-demo__toolbar">
+      <div class="sc-tabs" role="tablist" aria-label="View mode">
+        <button
+          id="tab-preview"
+          class="sc-tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-preview"
+          tabindex="0"
+        >
+          Preview
+        </button>
+        <button
+          id="tab-code"
+          class="sc-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-code"
+          tabindex="-1"
+        >
+          Code
+        </button>
+      </div>
+      <div class="sc-fw-switch" role="group" aria-label="Framework">
+        <button type="button" class="sc-fw-btn" data-fw="react" aria-pressed="true">
+          React
+        </button>
+        <button type="button" class="sc-fw-btn" data-fw="vue3" aria-pressed="false">
+          Vue 3
+        </button>
+      </div>
+    </div>
+
+    <div id="panel-preview" class="sc-demo__canvas" role="tabpanel" aria-labelledby="tab-preview">
+      <div data-fw-pane="react">
+        {component.slug === 'button' && <ReactButtonPreview client:load />}
+        {component.slug === 'input' && <ReactInputPreview client:load />}
+        {component.slug === 'checkbox' && <ReactCheckboxPreview client:load />}
+        {component.slug === 'dialog' && <ReactDialogPreview client:load />}
+      </div>
+      <div data-fw-pane="vue3" hidden>
+        {component.slug === 'button' && <VueButtonPreview client:load />}
+        {component.slug === 'input' && <VueInputPreview client:load />}
+        {component.slug === 'checkbox' && <VueCheckboxPreview client:load />}
+        {component.slug === 'dialog' && <VueDialogPreview client:load />}
+      </div>
+    </div>
+
+    <div
+      id="panel-code"
+      class="sc-demo__code-wrap"
+      role="tabpanel"
+      aria-labelledby="tab-code"
+      hidden
+    >
+      <div data-fw-pane="react">
+        <div class="sc-demo__code-header">
+          <span>{component.name}Example.tsx</span>
+          <button type="button" class="sc-copy-btn" data-copy-target="code-react">Copy</button>
+        </div>
+        <pre class="sc-code"><code id="code-react">{component.reactCode}</code></pre>
+      </div>
+      <div data-fw-pane="vue3" hidden>
+        <div class="sc-demo__code-header">
+          <span>{component.name}Example.vue</span>
+          <button type="button" class="sc-copy-btn" data-copy-target="code-vue3">Copy</button>
+        </div>
+        <pre class="sc-code"><code id="code-vue3">{component.vueCode}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sc-h2">Installation (planned CLI concept)</h2>
+  <div class="sc-command">
+    <code id="sc-install-cmd">{component.plannedCli}</code>
+    <button type="button" class="sc-copy-btn" data-copy-target="sc-install-cmd">Copy</button>
+  </div>
+
+  <h2 class="sc-h2">API reference</h2>
+  <div class="sc-table-wrap">
+    <table class="sc-table">
+      <thead>
+        <tr>
+          <th scope="col">Prop</th>
+          <th scope="col">Type</th>
+          <th scope="col">Default</th>
+          <th scope="col">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {component.props.map((prop) => (
+          <tr>
+            <td><code>{prop.name}</code></td>
+            <td><code>{prop.type}</code></td>
+            <td><code>{prop.defaultValue}</code></td>
+            <td>{prop.notes}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sc-h2">Framework differences</h2>
+  <ul class="sc-list">
+    {component.frameworkDifferences.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+
+  <h2 class="sc-h2">Accessibility</h2>
+  <ul class="sc-list">
+    {component.accessibility.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+
+  <h2 class="sc-h2">Styling hooks</h2>
+  <div class="sc-grid">
+    <div class="sc-card">
+      <h3>Classes</h3>
+      <ul class="sc-list">
+        {component.classes.map((cls) => (
+          <li><code>{cls}</code></li>
+        ))}
+      </ul>
+    </div>
+    <div class="sc-card">
+      <h3>CSS custom properties</h3>
+      <ul class="sc-list">
+        {component.tokens.map((tok) => (
+          <li><code>{tok}</code></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sc-h2">Provenance</h2>
+  <p class="sc-lead">{component.provenance}</p>
+
+  <script is:inline>
+    const modeTabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const selectModeTab = (target) => {
+      modeTabs.forEach((tab) => {
+        const active = tab === target;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+        const panelId = tab.getAttribute('aria-controls');
+        if (panelId) {
+          const panel = document.getElementById(panelId);
+          if (panel) panel.hidden = !active;
+        }
+      });
+    };
+    modeTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectModeTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex = -1;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % modeTabs.length;
+        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + modeTabs.length) % modeTabs.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = modeTabs.length - 1;
+        if (nextIndex >= 0) {
+          event.preventDefault();
+          modeTabs[nextIndex].focus();
+          selectModeTab(modeTabs[nextIndex]);
+        }
+      });
+    });
+
+    const fwButtons = Array.from(document.querySelectorAll('[data-fw]'));
+    const fwPanes = Array.from(document.querySelectorAll('[data-fw-pane]'));
+    const selectFramework = (fw) => {
+      fwButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-fw') === fw ? 'true' : 'false');
+      });
+      fwPanes.forEach((pane) => {
+        pane.hidden = pane.getAttribute('data-fw-pane') !== fw;
+      });
+    };
+    fwButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fw = btn.getAttribute('data-fw');
+        if (fw) selectFramework(fw);
+      });
+    });
+
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-copy-target');
+        const target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent || '');
+          const prev = btn.textContent;
+          btn.textContent = 'Copied';
+          window.setTimeout(() => {
+            btn.textContent = prev || 'Copy';
+          }, 1400);
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+      });
+    });
+  </script>
+</DocsLayout>

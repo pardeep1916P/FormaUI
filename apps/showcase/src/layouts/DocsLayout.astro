@@ -1,0 +1,65 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SHOWCASE_COMPONENTS } from '../data/components';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath: string;
+}
+
+const { title, description, currentPath } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout title={title} description={description} currentPath={currentPath}>
+  <div class="sc-docs">
+    <aside class="sc-sidebar" aria-label="Documentation navigation">
+      <div class="sc-sidebar__group">
+        <p class="sc-sidebar__heading">Overview</p>
+        <a
+          class="sc-sidebar__link"
+          href={`${base}components/`}
+          aria-current={currentPath === '/components' ? 'page' : undefined}
+        >
+          All Components
+        </a>
+        <a
+          class="sc-sidebar__link"
+          href={`${base}tokens/`}
+          aria-current={currentPath === '/tokens' ? 'page' : undefined}
+        >
+          Design Tokens
+        </a>
+        <a
+          class="sc-sidebar__link"
+          href={`${base}architecture/`}
+          aria-current={currentPath === '/architecture' ? 'page' : undefined}
+        >
+          Architecture
+        </a>
+      </div>
+      <div class="sc-sidebar__group">
+        <p class="sc-sidebar__heading">Components</p>
+        {SHOWCASE_COMPONENTS.map((item) => (
+          <a
+            class="sc-sidebar__link"
+            href={`${base}components/${item.slug}/`}
+            aria-current={currentPath === `/components/${item.slug}` ? 'page' : undefined}
+          >
+            <span>{item.name}</span>
+          </a>
+        ))}
+        <span class="sc-sidebar__link sc-sidebar__link--disabled" aria-disabled="true">
+          <span>Select</span>
+          <span class="sc-badge">Soon</span>
+        </span>
+      </div>
+    </aside>
+    <article class="sc-docs__article">
+      <slot />
+    </article>
+  </div>
+</BaseLayout>

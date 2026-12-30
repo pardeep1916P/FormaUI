@@ -12,6 +12,12 @@
   "dependencies": {
     "@astrojs/react": "7.1.11",
     "@astrojs/vue": "7.1.7",
+    "@formaui/button": "workspace:*",
+    "@formaui/checkbox": "workspace:*",
+    "@formaui/core": "workspace:*",
+    "@formaui/dialog": "workspace:*",
+    "@formaui/input": "workspace:*",
+    "@formaui/styles": "workspace:*",
     "astro": "7.5.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -1,0 +1,45 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { SHOWCASE_COMPONENTS } from '../../data/components';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<DocsLayout
+  title="Components — FormaUI"
+  description="Browse FormaUI React and Vue 3 components."
+  currentPath="/components"
+>
+  <h1 class="sc-h1">Components</h1>
+  <p class="sc-lead">
+    Every preview renders the real production component imported from
+    <code>packages/components/</code>. Switch between React and Vue 3 inside any component page.
+  </p>
+
+  <div class="sc-grid">
+    {SHOWCASE_COMPONENTS.map((component) => (
+      <article class="sc-card">
+        <div class="sc-card__top">
+          <h3>{component.name}</h3>
+          <span class="sc-badge">{component.status}</span>
+        </div>
+        <p>{component.summary}</p>
+        <a class="sc-card-link" href={`${base}components/${component.slug}/`}>
+          View component →
+        </a>
+      </article>
+    ))}
+    <article class="sc-card">
+      <div class="sc-card__top">
+        <h3>Select</h3>
+        <span class="sc-badge">Planned</span>
+      </div>
+      <p>
+        Draft specification preserved; implementation deferred until the initial four components are
+        fully validated.
+      </p>
+    </article>
+  </div>
+</DocsLayout>

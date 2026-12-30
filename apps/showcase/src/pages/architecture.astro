@@ -1,0 +1,72 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Architecture — FormaUI"
+  description="FormaUI monorepo boundaries, framework isolation, and styling flow."
+  currentPath="/architecture"
+>
+  <h1 class="sc-h1">Architecture</h1>
+  <p class="sc-lead">
+    One design system, multiple native implementations. Shared foundations never import React or
+    Vue, and consumers never need Sass or Tailwind CSS.
+  </p>
+
+  <h2 class="sc-h2">Dependency direction</h2>
+  <div class="sc-flow" aria-label="Package dependency flow">
+    <span class="sc-flow__node">packages/core</span>
+    <span class="sc-flow__arrow" aria-hidden="true">→</span>
+    <span class="sc-flow__node">packages/components/*/common</span>
+    <span class="sc-flow__arrow" aria-hidden="true">→</span>
+    <span class="sc-flow__node">react &amp; vue3</span>
+    <span class="sc-flow__arrow" aria-hidden="true">→</span>
+    <span class="sc-flow__node">apps/showcase</span>
+  </div>
+
+  <h2 class="sc-h2">Workspace boundaries</h2>
+  <div class="sc-grid">
+    <article class="sc-card">
+      <h3><code>packages/core/</code></h3>
+      <p>
+        Pure TypeScript tokens metadata, theme helpers, constants, <code>cx()</code>, ID/ARIA
+        helpers, and SSR-safe focus utilities.
+      </p>
+    </article>
+    <article class="sc-card">
+      <h3><code>packages/styles/</code></h3>
+      <p>
+        Dart Sass modules authoring Zinc light/dark themes and <code>--fu-*</code> variables,
+        compiled into standalone <code>.css</code> artifacts.
+      </p>
+    </article>
+    <article class="sc-card">
+      <h3><code>packages/components/</code></h3>
+      <p>
+        Each component cleanly separates <code>spec/</code>, <code>common/</code>,
+        <code>react/</code>, <code>vue3/</code>, <code>styles/</code>, and <code>tests/</code>.
+      </p>
+    </article>
+    <article class="sc-card">
+      <h3><code>apps/showcase/</code></h3>
+      <p>
+        Static Astro docs site hosted at <code>/forma-ui/</code>. Previews import real production
+        components directly from <code>packages/components/</code>.
+      </p>
+    </article>
+    <article class="sc-card">
+      <h3><code>requirements/</code></h3>
+      <p>
+        Authoritative product specifications organized across categories <code>00</code> through
+        <code>10</code> with 5-state lifecycle labels.
+      </p>
+    </article>
+    <article class="sc-card">
+      <h3><code>.agent/</code></h3>
+      <p>
+        Consolidated instructions, 12 operational skills, 6 workflow playbooks, and persistent
+        project context validated by script.
+      </p>
+    </article>
+  </div>
+</DocsLayout>
