@@ -10,9 +10,19 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Checkout repository (SHA-256 safe)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          AUTH=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          HDR="AUTHORIZATION: basic $AUTH"
+          git -c "http.https://github.com/.extraheader=$HDR" clone --no-checkout "https://github.com/${REPO}.git" .
+          git -c "http.https://github.com/.extraheader=$HDR" fetch --no-tags origin "+${REF}:refs/remotes/origin/pr-head"
+          git checkout --force FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
