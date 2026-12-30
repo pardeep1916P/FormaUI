@@ -1,3 +1,46 @@
-# Checkbox component
+# Checkbox Component
 
-Not implemented. The proposed behavior is in [the Checkbox specification](../../../requirements/03-components/component-specifications/checkbox.md). Keep production source here and use showcase previews only after they can import this source.
+**Status:** Implemented (unverified — lint, typecheck, Sass compile, and tests have not been run).  
+**Specification:** [`requirements/03-components/specifications/checkbox.md`](../../../requirements/03-components/specifications/checkbox.md)
+
+## Public API
+
+| Prop                                | Values / Type       | Default                    |
+| ----------------------------------- | ------------------- | -------------------------- |
+| `id`                                | `string`            | generated via `useId()`    |
+| `checked` / `modelValue`            | `boolean`           | `undefined` (uncontrolled) |
+| `defaultChecked`                    | `boolean`           | `false`                    |
+| `indeterminate`                     | `boolean`           | `false`                    |
+| `disabled`                          | `boolean`           | `false`                    |
+| `required`                          | `boolean`           | `false`                    |
+| `error`                             | `string \| boolean` | `false`                    |
+| `label`                             | `string`            | `undefined`                |
+| `description`                       | `string`            | `undefined`                |
+| `wrapperClassName` / `wrapperClass` | `string`            | `undefined`                |
+
+## Framework differences
+
+- **React (`react/`):** `forwardRef<HTMLInputElement, CheckboxProps>` merging forwarded ref with internal indeterminate ref; `checked` + `onCheckedChange` / `onChange` or `defaultChecked`.
+- **Vue 3 (`vue3/`):** `v-model` via `modelValue` / `update:modelValue` plus `@change`; `inheritAttrs: false` forwards attributes onto `<input>`; `useId()` requires Vue 3.5+ when `id` is omitted.
+
+## Accessibility & styling
+
+- Preserves a real native `<input type="checkbox">` (visually overlaid with `opacity: 0`, never `display: none`) for keyboard Space toggle, focus order, form participation, and screen readers.
+- Sets both DOM `el.indeterminate` property and `aria-checked="mixed"` when `indeterminate` is `true`.
+- Maps `:focus-visible` from the native input onto `.fu-checkbox__indicator`.
+- Links `description` and `error` via `aria-describedby`, sets `aria-invalid="true"`, and renders string errors with `role="alert"`.
+
+## Dependencies & CSS mirror notice
+
+- Internal shared helpers: `packages/core` (`FORMA_PREFIX`, `cx`, `createIdPart`, `joinDescribedBy`).
+- External runtime dependencies: **none**.
+- `styles/checkbox.css` is a temporary hand-authored mirror of `styles/checkbox.scss` pending `sass` installation.
+
+## Source provenance
+
+Original FormaUI implementation inspired by shadcn/ui checkbox visuals and WAI-ARIA tri-state checkbox semantics. No upstream source files were copied. Licensed under Apache-2.0.
+
+## Known limitations
+
+- Group contract (`CheckboxGroup`) is not yet implemented.
+- Automated tests have not been executed yet; see [`tests/README.md`](tests/README.md).

@@ -1,0 +1,131 @@
+@use '../../../styles/src/scss/abstracts' as ab;
+
+.#{ab.$prefix}-checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: ab.token('space-1');
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: ab.token('space-2');
+  }
+
+  &__control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  &__input {
+    position: absolute;
+    inset: -0.25rem;
+    width: calc(100% + 0.5rem);
+    height: calc(100% + 0.5rem);
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &:hover:not(:disabled) + .#{ab.$prefix}-checkbox__indicator {
+      border-color: ab.token('color-fg');
+    }
+
+    &:focus-visible + .#{ab.$prefix}-checkbox__indicator {
+      @include ab.focus-ring;
+    }
+  }
+
+  &__indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid ab.token('color-border-strong');
+    border-radius: ab.token('radius-sm');
+    background-color: ab.token('color-surface');
+    color: ab.token('color-primary-fg');
+    box-shadow: ab.token('shadow-sm');
+    pointer-events: none;
+    transition:
+      background-color ab.token('duration-fast') ab.token('ease-standard'),
+      border-color ab.token('duration-fast') ab.token('ease-standard'),
+      box-shadow ab.token('duration-fast') ab.token('ease-standard');
+
+    @include ab.reduced-motion {
+      transition: none;
+    }
+  }
+
+  &__icon {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  &--checked &__indicator,
+  &--indeterminate &__indicator {
+    background-color: ab.token('color-primary');
+    border-color: ab.token('color-primary');
+  }
+
+  &--error &__indicator {
+    border-color: ab.token('color-error');
+  }
+
+  &--disabled {
+    opacity: 0.5;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: ab.token('space-1');
+    font-family: ab.token('font-sans');
+    font-size: ab.token('text-sm');
+    font-weight: ab.token('font-medium');
+    line-height: 1.25;
+    color: ab.token('color-fg');
+    cursor: pointer;
+  }
+
+  &--disabled &__label {
+    cursor: not-allowed;
+  }
+
+  &__required {
+    color: ab.token('color-error');
+  }
+
+  &__description {
+    margin: 0;
+    font-family: ab.token('font-sans');
+    font-size: 0.8125rem;
+    line-height: ab.token('leading-normal');
+    color: ab.token('color-fg-muted');
+  }
+
+  &__error {
+    margin: 0;
+    font-family: ab.token('font-sans');
+    font-size: 0.8125rem;
+    font-weight: ab.token('font-medium');
+    line-height: ab.token('leading-normal');
+    color: ab.token('color-error');
+  }
+}

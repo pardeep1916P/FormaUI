@@ -1,0 +1,29 @@
+{
+  "name": "@formaui/button",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./spec": "./spec/contract.ts",
+    "./common": "./common/classes.ts",
+    "./react": "./react/index.ts",
+    "./vue3": "./vue3/index.ts",
+    "./styles/css": "./styles/button.css",
+    "./styles/scss": "./styles/button.scss"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "vue": ">=3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4"
+  }
+}

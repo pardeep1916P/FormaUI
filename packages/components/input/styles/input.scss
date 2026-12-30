@@ -1,0 +1,90 @@
+@use '../../../styles/src/scss/abstracts' as ab;
+
+.#{ab.$prefix}-input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: ab.token('space-1');
+    font-family: ab.token('font-sans');
+    font-size: ab.token('text-sm');
+    font-weight: ab.token('font-medium');
+    line-height: 1;
+    color: ab.token('color-fg');
+  }
+
+  &__required {
+    color: ab.token('color-error');
+  }
+
+  &__control {
+    @include ab.control-base;
+
+    width: 100%;
+    height: ab.$control-height-md;
+    padding: ab.token('space-1') ab.token('space-3');
+    color: ab.token('color-fg');
+    background-color: ab.token('color-surface');
+    border: 1px solid ab.token('color-border');
+    border-radius: ab.token('radius-md');
+    box-shadow: ab.token('shadow-sm');
+    transition:
+      border-color ab.token('duration-fast') ab.token('ease-standard'),
+      box-shadow ab.token('duration-fast') ab.token('ease-standard');
+
+    &::placeholder {
+      color: ab.token('color-fg-muted');
+      opacity: 0.8;
+    }
+
+    &:hover:not(:disabled):not(:focus-visible) {
+      border-color: ab.token('color-border-strong');
+    }
+
+    &:focus-visible {
+      @include ab.focus-ring;
+
+      border-color: ab.token('color-border-strong');
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      background-color: ab.token('color-surface-muted');
+    }
+
+    &:read-only:not(:disabled) {
+      background-color: ab.token('color-surface-muted');
+    }
+
+    @include ab.reduced-motion {
+      transition: none;
+    }
+  }
+
+  &__description {
+    margin: 0;
+    font-family: ab.token('font-sans');
+    font-size: 0.8125rem;
+    line-height: ab.token('leading-normal');
+    color: ab.token('color-fg-muted');
+  }
+
+  &__error {
+    margin: 0;
+    font-family: ab.token('font-sans');
+    font-size: 0.8125rem;
+    font-weight: ab.token('font-medium');
+    line-height: ab.token('leading-normal');
+    color: ab.token('color-error');
+  }
+
+  &--error &__control {
+    border-color: ab.token('color-error');
+    background-color: ab.token('color-error-bg');
+  }
+}

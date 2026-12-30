@@ -1,3 +1,5 @@
-# Select component
+# Select Component (Deferred)
 
-Not implemented. The proposed behavior is in [the Select specification](../../../requirements/03-components/component-specifications/select.md). Keep production source here and use showcase previews only after they can import this source.
+**Status:** Deferred / Not started.
+
+Implementation is intentionally held until **Button**, **Input**, **Checkbox**, and **Dialog** pass build, typecheck, lint, accessibility, and browser validation. The preserved draft specification is at [`requirements/03-components/specifications/select.md`](../../../requirements/03-components/specifications/select.md).
