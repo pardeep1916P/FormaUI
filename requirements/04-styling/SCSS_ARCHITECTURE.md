@@ -1,19 +1,38 @@
-# SCSS architecture
+# SCSS Architecture
 
-**Status: proposed**
+**Status: proposed** (initial SCSS structure authored in `packages/styles/src/scss/`; `sass` not yet installed)
 
-## Purpose and scope
+## Organization
 
-Describe how Sass source should be organized and compiled.
+```text
+packages/styles/src/scss/
+  abstracts/
+    _variables.scss      # Compile-time breakpoints, prefixes, sizing helpers
+    _functions.scss      # Helper functions (for example token() CSS var helper)
+    _mixins.scss         # focus-ring, sr-only, reduced-motion, control-reset
+    _index.scss          # @forward abstracts
+  base/
+    _tokens.scss         # Non-color CSS custom properties (:root)
+    _helpers.scss        # Scoped utility helper (.fu-sr-only)
+    _index.scss
+  themes/
+    _light.scss          # :root, [data-fu-theme='light']
+    _dark.scss           # [data-fu-theme='dark']
+    _index.scss
+  index.scss             # Main entry forwarding tokens, themes, and helpers
+```
 
-## Functional requirements
+Per-component styles live beside each component under `packages/components/<name>/styles/<name>.scss` so source-first CLI installation stays self-contained.
 
-Separate abstracts, base styles, themes, and component styles. Keep source under `packages/styles/src/scss/` and provide an intentional public build entry point.
+## Rules
 
-## Non-functional requirements and constraints
+- Use Dart Sass `@use` / `@forward` exclusively (never deprecated `@import`).
+- Prefix all classes with `fu-` and follow BEM (`.fu-block`, `.fu-block__element`, `.fu-block--modifier`).
+- Never emit bare global resets (`*`, `body`, `button`, `input`, `h1`).
+- Keep nesting at most 3 levels deep and avoid `!important`.
 
-Consumers must not need Sass to use distributed CSS. Avoid undocumented global selectors and costly build-time coupling.
+## Related documents
 
-## Dependencies and acceptance criteria
-
-See [CSS distribution](CSS_DISTRIBUTION.md) and [customization](CUSTOMIZATION.md). Acceptance: source can be built into documented CSS artifacts with no unintended framework dependency. Open: which Sass module/API conventions should be adopted?
+- [Design tokens](DESIGN_TOKENS.md)
+- [CSS distribution](CSS_DISTRIBUTION.md)
+- [ADR 0003](../../.agent/context/decisions/0003-scss-authoring-css-distribution.md)

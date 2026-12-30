@@ -1,19 +1,32 @@
-# Component previews
+# Component Previews
 
-**Status: proposed**
+**Status: implemented** (8 preview files authored under `apps/showcase/src/previews/`; not yet built or verified)
 
-## Purpose and scope
+## Organization
 
-Define how future component examples are organized and connected to product code.
+```text
+apps/showcase/src/previews/
+  button/
+    react/ButtonPreview.tsx
+    vue3/ButtonPreview.vue
+  input/
+    react/InputPreview.tsx
+    vue3/InputPreview.vue
+  checkbox/
+    react/CheckboxPreview.tsx
+    vue3/CheckboxPreview.vue
+  dialog/
+    react/DialogPreview.tsx
+    vue3/DialogPreview.vue
+```
 
-## Functional requirements
+## Rules
 
-Support React and Vue 3 previews, variants, sizes, states, responsive examples, source display, and installation guidance. Store preview code under `apps/showcase/src/previews/`.
+- Every preview imports the real production component from `packages/components/<name>/{react,vue3}/`.
+- Preview-only state, headings, and layout helpers belong inside `apps/showcase/src/previews/`, never inside `packages/components/`.
+- Currently uses relative imports so previews do not depend on uninstalled workspace symlinks; transition to `@formaui/*` package specifiers after `pnpm install` links workspace packages.
 
-## Non-functional requirements and constraints
+## Related documents
 
-Production source remains under `packages/components/`; previews import it and must not fork or duplicate its implementation. Reuse preview metadata for documentation where practical.
-
-## Dependencies and acceptance criteria
-
-See [interactive examples](INTERACTIVE_EXAMPLES.md) and [component architecture](../02-architecture/COMPONENT_ARCHITECTURE.md). Acceptance: displayed code and behavior correspond to distributable source. Open: what metadata format should be standardized?
+- [Interactive examples](INTERACTIVE_EXAMPLES.md)
+- [Component architecture](../02-architecture/COMPONENT_ARCHITECTURE.md)

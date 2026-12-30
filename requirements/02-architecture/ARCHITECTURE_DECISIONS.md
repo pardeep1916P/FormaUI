@@ -1,19 +1,18 @@
-# Architecture decisions
+# Architecture Decisions
 
 **Status: proposed**
 
 ## Purpose and scope
 
-Require material architecture choices to be explicit and reviewable.
+Require material architecture choices to be explicit, reviewable, and traceable.
 
-## Functional requirements
+## Requirements
 
-Record decision context, considered alternatives, selected option, consequences, status, and related requirements in an ADR under `context/decisions/`.
+- Record every consequential decision as `.agent/context/decisions/NNNN-short-title.md` with: **Context**, **Problem**, **Options**, **Decision**, **Consequences**, **Status**, and **Date**.
+- Index all records in [`.agent/context/decisions/INDEX.md`](../../.agent/context/decisions/INDEX.md).
+- Do not present proposed ADRs or requirements as accepted decisions.
+- Keep accepted ADRs immutable; supersede with a newer ADR rather than rewriting history silently.
 
-## Non-functional requirements and constraints
+## Open questions
 
-Do not describe a proposed direction as approved. Keep ADRs immutable after acceptance; supersede rather than silently rewrite accepted decisions.
-
-## Dependencies and acceptance criteria
-
-Index actual decisions in [`context/decisions/INDEX.md`](../../context/decisions/INDEX.md). Acceptance: consequential choices have an accepted record before dependent implementation. Open: what project review threshold approves an ADR?
+- Maintainer approval quorum required to move an ADR from `proposed` to `accepted`.

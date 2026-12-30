@@ -1,19 +1,25 @@
-# Framework support
+# Framework Support
 
 **Status: proposed**
 
-## Purpose and scope
+## Initial targets
 
-Define the initial and potential framework support policy.
+| Framework | Target range                                        | Notes                                                                                       |
+| --------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| **React** | 18.x / 19.x (untested; showcase pinned to `19.3.1`) | Uses `forwardRef` and `useId()` for React 18 & 19 compatibility.                            |
+| **Vue 3** | 3.5+ (untested; showcase pinned to `3.5.48`)        | Uses `<script setup lang="ts">`, typed props/emits, `modelValue`, and `useId()` (Vue 3.5+). |
 
-## Functional requirements
+## Deferred / out of scope
 
-Target React and Vue 3 initially, with framework-native implementations. Any supported version range must be published and tested.
+- Vue 2 (must remain completely separate from `vue3/` if ever explored)
+- Angular, Svelte, Web Components
 
-## Non-functional requirements and constraints
+## Constraints
 
-Vue 2, Angular, Svelte, and Web Components are future possibilities, not current targets. Do not claim support without compatibility evidence.
+Do not claim tested compatibility for any framework version until compatibility tests execute and pass.
 
-## Dependencies and acceptance criteria
+## Related documents
 
-See [build tools](BUILD_TOOL_SUPPORT.md), [SSR](SSR_AND_HYDRATION.md), and [browser support](BROWSER_SUPPORT.md). Acceptance: each release states supported versions and tested environments. Open: which framework versions define the first compatibility matrix?
+- [Build tool support](BUILD_TOOL_SUPPORT.md)
+- [SSR and hydration](SSR_AND_HYDRATION.md)
+- [Browser support](BROWSER_SUPPORT.md)

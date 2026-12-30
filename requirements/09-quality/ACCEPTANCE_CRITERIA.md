@@ -1,19 +1,14 @@
-# Acceptance criteria
+# Acceptance Criteria
 
 **Status: proposed**
 
-## Purpose and scope
+## Requirements to promote status
 
-Define evidence required to mark a requirement implemented.
+- **Proposed → Approved:** Maintainer reviews open questions and records acceptance in the doc (and ADR if architectural).
+- **Approved → Implemented:** Source code matches contract across stated targets; documentation and `.agent/context/COMPONENT_STATUS.md` updated.
+- **Implemented → Verified:** Lint, typecheck, context validator, real Sass CSS compile, build, and automated + manual accessibility/browser tests actually execute and pass with recorded evidence.
 
-## Functional requirements
+## Related documents
 
-Map each accepted requirement to tests, documentation, and observable behavior. Verify both React and Vue 3 where the requirement claims both.
-
-## Non-functional requirements and constraints
-
-Separate implementation evidence from release approval; document unsupported paths and residual risk. A build alone does not prove accessibility or behavior.
-
-## Dependencies and acceptance criteria
-
-See [testing strategy](TESTING_STRATEGY.md) and [governance](../10-governance/CONTRIBUTION_RULES.md). Acceptance: a reviewer can trace every implementation claim to evidence. Open: who approves release-level acceptance?
+- [Testing strategy](TESTING_STRATEGY.md)
+- [Contribution rules](../10-governance/CONTRIBUTION_RULES.md)

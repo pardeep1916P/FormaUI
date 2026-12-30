@@ -1,19 +1,18 @@
-# Browser support
+# Browser Support
 
 **Status: proposed**
 
-## Purpose and scope
+## Expectations
 
-Define browser compatibility for CSS and component behavior.
+- Target modern evergreen browsers supporting CSS custom properties, `:focus-visible`, and native HTML `<dialog>` (`showModal()` / `close()` / `::backdrop`).
+- Honor `prefers-reduced-motion: reduce`.
+- Do not claim verified support for any browser version until Playwright/manual testing executes.
 
-## Functional requirements
+## Open questions
 
-Publish a tested browser/version policy and document fallbacks for required platform features.
+- Formal minimum browser version matrix (Chrome, Edge, Firefox, Safari) for v0.1.0.
 
-## Non-functional requirements and constraints
+## Related documents
 
-Prefer standards and native behavior; do not imply support for browsers that are not tested.
-
-## Dependencies and acceptance criteria
-
-See [framework support](FRAMEWORK_SUPPORT.md), [build tools](BUILD_TOOL_SUPPORT.md), and [testing](../09-quality/TESTING_STRATEGY.md). Acceptance: critical supported interactions pass browser checks. Open: what minimum browser versions and assistive combinations are required?
+- [Testing strategy](../09-quality/TESTING_STRATEGY.md)
+- [Dialog specification](../03-components/specifications/dialog.md)

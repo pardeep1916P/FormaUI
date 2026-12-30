@@ -2,18 +2,14 @@
 
 **Status: proposed**
 
-## Purpose and scope
+## Supported customization surfaces
 
-Describe supported user customization of source and appearance.
+1. **Token overrides:** Redefine `--fu-*` custom properties in consumer CSS on `:root`, `[data-fu-theme='dark']`, or a local wrapper element.
+2. **Class extension:** Pass custom classes via `className` (React) or `class` / `wrapperClass` (Vue 3) to extend `.fu-*` components.
+3. **Source ownership:** Because FormaUI is source-first, consumers may modify copied component files directly once the CLI ships.
 
-## Functional requirements
+## Related documents
 
-Document token overrides, CSS hooks, and installed-source modification. Explain how updates interact with customized files.
-
-## Non-functional requirements and constraints
-
-Keep customization local and reviewable; do not overwrite user changes without clear consent and a recoverable diff.
-
-## Dependencies and acceptance criteria
-
-See [theming](THEMING.md), [safe updates](../05-cli/SAFE_UPDATES.md), and [developer experience](../01-product/DEVELOPER_EXPERIENCE.md). Acceptance: consumers can identify stable customization surfaces. Open: which update conflict strategies should the CLI support?
+- [Theming](THEMING.md)
+- [Safe updates](../05-cli/SAFE_UPDATES.md)
+- [Developer experience](../01-product/DEVELOPER_EXPERIENCE.md)

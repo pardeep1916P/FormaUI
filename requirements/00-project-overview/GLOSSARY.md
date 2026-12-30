@@ -2,19 +2,19 @@
 
 **Status: proposed**
 
-## Purpose and scope
-
-Use the following terms consistently across requirements and implementation.
-
 ## Terms
 
-- **Foundation:** framework-independent tokens, themes, specifications, utilities, or accessibility primitives.
-- **Native implementation:** component rendering and lifecycle behavior implemented idiomatically for one framework.
-- **Source-first:** component source is installed into a consumer project rather than used only as an opaque runtime dependency.
-- **Registry:** versioned metadata and distributable source artifacts; not the source-of-truth development tree.
-- **Preview:** showcase-only demonstration that consumes production component source and does not reimplement it.
-- **Context:** verified project state and work handoff; not a product requirement or Git history.
+- **Foundation:** Framework-independent tokens, theme helpers, constants, specifications, class builders, and pure SSR-safe accessibility utilities (`packages/core/`).
+- **Native implementation:** Component rendering, state, refs, and lifecycle behavior authored idiomatically in one framework (`react/` or `vue3/`).
+- **Source-first:** Component source code is copied/owned inside a consumer project rather than hidden exclusively inside an opaque runtime package.
+- **Registry:** Versioned metadata schemas, authored manifests, and reproducible generated source artifacts (`registry/`), distinct from authored source in `packages/`.
+- **Preview:** Showcase-only demonstration (`apps/showcase/src/previews/`) that imports production component source directly and never duplicates component internals.
+- **Context:** Persistent, factual repository state and handoffs stored under `.agent/context/`.
+- **Skill:** Reusable operational guide under `.agent/skills/` explaining _how_ agents perform a category of work.
+- **CSS mirror (temporary):** Hand-authored standalone `.css` file matching an `.scss` source file prior to running the real `sass` compiler; must be replaced by compiled output once `sass` is installed.
 
-## Constraints and acceptance criteria
+## Related documents
 
-Use these terms in their defined sense or define a narrower meaning locally. Open: add package-specific terms when architecture is approved. See [repository structure](../02-architecture/REPOSITORY_STRUCTURE.md).
+- [Repository architecture](../02-architecture/REPOSITORY_ARCHITECTURE.md)
+- [Component architecture](../02-architecture/COMPONENT_ARCHITECTURE.md)
+- [`.agent/README.md`](../../.agent/README.md)

@@ -1,19 +1,26 @@
-# Design tokens
+# Design Tokens
 
-**Status: proposed**
+**Status: proposed** (initial token set authored in `packages/core/src/tokens/` and `packages/styles/src/scss/base/_tokens.scss`; unvalidated)
 
-## Purpose and scope
+## Naming convention
 
-Define the shared design vocabulary for component and application styling.
+- Prefix: `--fu-<category>-<name>`
+- Categories:
+  - **Color (semantic):** `--fu-color-bg`, `--fu-color-surface`, `--fu-color-surface-muted`, `--fu-color-fg`, `--fu-color-fg-muted`, `--fu-color-border`, `--fu-color-border-strong`, `--fu-color-primary`, `--fu-color-primary-hover`, `--fu-color-primary-fg`, `--fu-color-secondary`, `--fu-color-secondary-hover`, `--fu-color-secondary-fg`, `--fu-color-destructive`, `--fu-color-destructive-hover`, `--fu-color-destructive-fg`, `--fu-color-accent`, `--fu-color-accent-fg`, `--fu-color-focus-ring`, `--fu-color-backdrop`, `--fu-color-error`, `--fu-color-error-bg`.
+  - **Typography:** `--fu-font-sans`, `--fu-font-mono`, `--fu-text-xs`..`--fu-text-xl`, `--fu-leading-tight`, `--fu-leading-normal`, `--fu-font-normal`, `--fu-font-medium`, `--fu-font-semibold`, `--fu-font-bold`.
+  - **Spacing:** `--fu-space-1` (`0.25rem`) through `--fu-space-8` (`2rem`).
+  - **Radii:** `--fu-radius-sm`, `--fu-radius-md`, `--fu-radius-lg`, `--fu-radius-full`.
+  - **Shadows:** `--fu-shadow-sm`, `--fu-shadow-md`, `--fu-shadow-lg`.
+  - **Motion & z-index:** `--fu-duration-fast`, `--fu-duration-normal`, `--fu-ease-standard`, `--fu-z-overlay`, `--fu-z-dialog`.
 
-## Functional requirements
+## Constraints
 
-Represent token names, values, semantic intent, theme mappings, and public customization points in a framework-independent source.
+- Expose semantic tokens, not raw palette hex codes, inside component styles.
+- Keep light and dark themes defining the exact same semantic color tokens.
+- Keep `packages/core` token metadata strictly aligned with `packages/styles` SCSS/CSS values.
 
-## Non-functional requirements and constraints
+## Related documents
 
-Keep tokens stable, accessible, and consumable from CSS; avoid exposing implementation-only values as public API.
-
-## Dependencies and acceptance criteria
-
-Coordinate with [themes](THEMING.md), [SCSS architecture](SCSS_ARCHITECTURE.md), and `packages/core`. Acceptance: token usage and generated CSS can be validated consistently. Open: which categories and naming scheme should be approved first?
+- [Theming](THEMING.md)
+- [SCSS architecture](SCSS_ARCHITECTURE.md)
+- [CSS distribution](CSS_DISTRIBUTION.md)

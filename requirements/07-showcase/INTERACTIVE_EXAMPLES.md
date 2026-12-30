@@ -1,19 +1,19 @@
-# Interactive examples
+# Interactive Examples
 
-**Status: proposed**
+**Status: proposed** (initial interactive variant/state/dialog demos authored; not yet runtime-tested)
 
-## Purpose and scope
+## Requirements
 
-Specify safe, understandable interaction in showcase demonstrations.
+- Exercise real component props and states (variants, sizes, loading, disabled, error, read-only, indeterminate, modal open/close, Escape, focus restoration).
+- Respect keyboard navigation and screen-reader labels on every preview control.
+- Never execute arbitrary user-supplied code inside previews.
 
-## Functional requirements
+## Open questions
 
-Let users exercise documented component props, states, themes, and framework selection, with a way to inspect/copy relevant source and installation instructions.
+- Interactive live prop-editor controls vs. curated state examples in v0.2.
+- Copyable syntax-highlighted source viewer integration once real build verification passes.
 
-## Non-functional requirements and constraints
+## Related documents
 
-Keep examples keyboard-accessible, responsive, isolated, and representative of production behavior. Do not execute arbitrary user-supplied code in previews.
-
-## Dependencies and acceptance criteria
-
-See [preview architecture](COMPONENT_PREVIEWS.md), [accessibility](../03-components/ACCESSIBILITY.md), and [performance](../09-quality/PERFORMANCE.md). Acceptance: each control has accessible labels and predictable state. Open: is a sandbox necessary for the first interactive preview?
+- [Component previews](COMPONENT_PREVIEWS.md)
+- [Accessibility](../03-components/ACCESSIBILITY.md)

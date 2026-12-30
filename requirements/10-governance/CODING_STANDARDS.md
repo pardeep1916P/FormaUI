@@ -1,19 +1,13 @@
-# Coding standards
+# Coding Standards
 
 **Status: proposed**
 
-## Purpose and scope
+## Requirements
 
-Establish baseline source quality across the monorepo.
+- Strict TypeScript (`tsconfig.base.json`, `verbatimModuleSyntax: true`), ESM, exact Prettier formatting (`prettier.config.js`), and ESLint compliance (`eslint.config.js`).
+- Operational React, Vue 3, SCSS/CSS, and testing conventions live in [`.agent/instructions/coding-standards.md`](../../.agent/instructions/coding-standards.md) so rules are not duplicated.
 
-## Functional requirements
+## Related documents
 
-Use TypeScript for authored application/package code; enable strict typing; keep framework-specific code idiomatic, shared code framework-neutral, and public APIs documented.
-
-## Non-functional requirements and constraints
-
-Prefer small dependencies and clear errors. Keep accessibility, security, and compatibility requirements testable. Avoid speculative abstractions.
-
-## Dependencies and acceptance criteria
-
-See root `eslint.config.js`, `prettier.config.js`, and [component standards](../03-components/COMPONENT_STANDARDS.md). Acceptance: supported checks are runnable from the root and pass on intended source. Open: what naming and API conventions need formal approval?
+- [Contribution rules](CONTRIBUTION_RULES.md)
+- [Component standards](../03-components/COMPONENT_STANDARDS.md)

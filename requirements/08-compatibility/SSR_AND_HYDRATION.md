@@ -1,19 +1,15 @@
-# SSR and hydration
+# SSR and Hydration
 
 **Status: proposed**
 
-## Purpose and scope
+## Requirements
 
-Clarify server rendering and hydration behavior for components and the showcase.
+- Generate deterministic initial markup between server and client using framework-native `useId()` rather than mutable module-level counters.
+- Guard all browser-only globals (`window`, `document`, `localStorage`, `HTMLElement.prototype.showModal`) inside client effects, watchers, or event handlers.
+- Avoid hydration mismatches on theme initialization (showcase runs a tiny synchronous `<head>` script before paint to apply saved `data-fu-theme`, leaving component DOM identical).
 
-## Functional requirements
+## Related documents
 
-Identify browser-only APIs, deterministic initial markup, client-only boundaries, and supported rendering modes for each implementation.
-
-## Non-functional requirements and constraints
-
-Avoid server/client markup divergence, hydration warnings, and unsafe reliance on browser globals during server rendering.
-
-## Dependencies and acceptance criteria
-
-See [framework support](FRAMEWORK_SUPPORT.md) and [dialog specification](../03-components/component-specifications/dialog.md). Acceptance: supported SSR paths build and hydrate without known errors. Open: which component classes must support SSR initially?
+- [Dialog specification](../03-components/specifications/dialog.md)
+- [Framework support](FRAMEWORK_SUPPORT.md)
+- [Theming](../04-styling/THEMING.md)

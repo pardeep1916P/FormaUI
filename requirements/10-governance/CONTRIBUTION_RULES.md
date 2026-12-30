@@ -1,19 +1,16 @@
-# Contribution rules
+# Contribution Rules
 
 **Status: proposed**
 
-## Purpose and scope
+## Requirements
 
-Set expectations for proposed and implemented work.
+- Follow root [`AGENTS.md`](../../AGENTS.md), [`CONTRIBUTING.md`](../../CONTRIBUTING.md), and [`.agent/instructions/contribution-rules.md`](../../.agent/instructions/contribution-rules.md).
+- Link every meaningful change to relevant requirements, update `.agent/context/`, and add a change record under `.agent/context/changes/`.
+- Preserve Apache-2.0 licensing and record provenance/attribution for any adapted open-source code.
+- Report exact validation results (distinguishing **Verified** vs. **Pending / Not run**).
 
-## Functional requirements
+## Related documents
 
-Link changes to requirements, explain scope and compatibility, provide focused tests, update relevant docs/context, and report exact validation.
-
-## Non-functional requirements and constraints
-
-Keep changes reviewable, avoid unrequested scope, and do not claim unverified behavior. Follow the repository's license and security policies.
-
-## Dependencies and acceptance criteria
-
-See root [CONTRIBUTING.md](../../CONTRIBUTING.md), [testing](../09-quality/TESTING_STRATEGY.md), and [coding standards](CODING_STANDARDS.md). Acceptance: reviewers can identify intent, impact, checks, and remaining work. Open: what review/approval rules should apply to releases?
+- [Coding standards](CODING_STANDARDS.md)
+- [Versioning policy](VERSIONING_POLICY.md)
+- [Release process](RELEASE_PROCESS.md)

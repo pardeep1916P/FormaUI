@@ -1,0 +1,7 @@
+# Agent Ownership and Coordination Records
+
+Record only durable, non-sensitive ownership metadata needed to coordinate work across developers and coding agents. Never store credentials, tokens, personal data, emails, private hostnames, or conversation transcripts.
+
+| Date       | Role / Agent Label                        | Scope                                                                                                                                                                        | Status                   | Next Handoff Action                                                                                                                                                     |
+| ---------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-30 | Repository Architect (no-command session) | `.agent/` consolidation, `requirements/` categorization, `packages/core`, `packages/styles`, initial 4 components (React + Vue 3), `apps/showcase` previews/pages, root docs | Handed off (unvalidated) | Maintainer or shell-enabled agent runs cleanup + validation commands per [`2026-12-30-post-restructure-handoff.md`](../handoffs/2026-12-30-post-restructure-handoff.md) |

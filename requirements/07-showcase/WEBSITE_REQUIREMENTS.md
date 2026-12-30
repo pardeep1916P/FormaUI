@@ -1,19 +1,30 @@
-# Showcase website
+# Showcase Website
 
-**Status: proposed**
+**Status: implemented** (static pages & foundation authored; not yet built or verified)
 
-## Purpose and scope
+## Requirements
 
-Define the public project and component documentation site.
+- Home page explaining FormaUI vision, honest early-stage status, and navigation to Components, Design Tokens, and Architecture.
+- Component gallery listing implemented components (`Button`, `Input`, `Checkbox`, `Dialog`) and clearly distinguishing deferred proposals (`Select`).
+- Dynamic component detail pages (`/components/<slug>/`) with:
+  - Accessible React / Vue 3 framework selector
+  - Live production-backed interactive previews
+  - Props / API table and React vs. Vue 3 differences
+  - Accessibility & styling tokens reference
+  - Clearly labeled _planned_ CLI installation snippet
+  - Source provenance note
+- Design tokens page rendering actual `--fu-*` CSS custom properties.
+- Architecture page summarizing boundaries and `.agent/` workflow.
+- Global light/dark theme switcher using `data-fu-theme`.
 
-## Functional requirements
+## Constraints
 
-Plan home, gallery, detail pages, framework selector, variants/states, themes, token docs, code samples, copyable install commands, accessibility, getting started, architecture, and contribution guidance.
+- Static Astro site (`apps/showcase/`) configured with `site: 'https://pardeep1916p.github.io'` and `base: '/forma-ui/'`.
+- Zero duplicated production component code inside `apps/showcase/`.
+- Prefix internal links with `import.meta.env.BASE_URL`.
 
-## Non-functional requirements and constraints
+## Related documents
 
-Use Astro as a static site with React and Vue 3 integrations. Keep initial homepage minimal; do not duplicate production components in the showcase.
-
-## Dependencies and acceptance criteria
-
-See [previews](COMPONENT_PREVIEWS.md), [interactive examples](INTERACTIVE_EXAMPLES.md), and [Pages deployment](GITHUB_PAGES_DEPLOYMENT.md). Acceptance: every example reflects real supported behavior. Open: what content needs a review/versioning process?
+- [Component previews](COMPONENT_PREVIEWS.md)
+- [Interactive examples](INTERACTIVE_EXAMPLES.md)
+- [GitHub Pages](GITHUB_PAGES.md)

@@ -1,21 +1,28 @@
-# Agent guidance
+# FormaUI Agent Entry Point
 
-FormaUI is an early-stage, source-first design system targeting native React and Vue 3 implementations. Do not build future frameworks or claim planned features are implemented.
+FormaUI is an open-source, source-first, multi-framework UI design system targeting native **React** and **Vue 3** implementations with shared framework-independent foundations.
 
-## Start here
+All repository-local agent instructions, skills, workflows, and persistent context live under **[`.agent/`](.agent/README.md)**.
 
-1. Read this file, applicable `.github/instructions/` guidance, `context/README.md`, `CURRENT_STATE.md`, `ACTIVE_TASKS.md`, and `NEXT_STEPS.md`.
-2. Read the relevant requirement and focused skill from `requirements/` and `skills/`.
-3. Inspect the working tree, recent commits, and actual source; verify context claims before relying on them.
+## Mandatory start-up
 
-## Boundaries
+Coding agents do **not** automatically discover `.agent/skills/`. Before modifying files:
 
-- `requirements/` is the product specification; `skills/` explains how agents work; `context/` records verified current state; Git records changes; tests provide evidence.
-- Keep shared foundations framework-independent. Put production component source under `packages/components/`; showcase examples belong under `apps/showcase/src/previews/` and must use production components rather than duplicate them.
-- Do not implement the complete CLI or registry as part of scaffolding.
+1. Read [`.agent/README.md`](.agent/README.md).
+2. Read [`.agent/context/README.md`](.agent/context/README.md), [`CURRENT_STATE.md`](.agent/context/CURRENT_STATE.md), [`ACTIVE_TASKS.md`](.agent/context/ACTIVE_TASKS.md), and [`NEXT_STEPS.md`](.agent/context/NEXT_STEPS.md).
+3. Read relevant product requirements under [`requirements/`](requirements/README.md).
+4. Explicitly select and read the relevant skill(s) from [`.agent/skills/README.md`](.agent/skills/README.md).
+5. Verify context claims against actual source files before editing.
 
-## Workflow
+## Non-negotiable boundaries
 
-Update task progress and relevant context. Before a meaningful project change is committed, update applicable context and add a change record in the same commit. Validate with existing commands (`pnpm lint`, `pnpm typecheck`, `pnpm validate:context`, `pnpm build`) and report exact results. Finish by updating current state, tasks, next steps, known issues, and handoff information as applicable.
+- `requirements/` — authoritative product requirements.
+- `.agent/` — authoritative agent instructions, skills, workflows, and context.
+- `packages/core/` — framework-independent foundation (zero React/Vue imports).
+- `packages/styles/` — SCSS authoring and standalone CSS distribution (no consumer Sass/Tailwind requirement).
+- `packages/components/<name>/` — native React and Vue 3 implementations (`button`, `input`, `checkbox`, `dialog`).
+- `apps/showcase/src/previews/` — demonstrations importing production components (never duplicates).
 
-Load the relevant skill explicitly; files in `skills/` are not automatically loaded by every agent. See `.github/copilot-instructions.md` for Copilot-specific entry guidance.
+## Closing workflow
+
+Update affected files under `.agent/context/` and add a dated change record under `.agent/context/changes/` before committing. Run existing checks (`pnpm lint`, `pnpm typecheck`, `pnpm validate:context`, `pnpm build`) when execution is allowed, and report exact verified vs. unrun status. See [`.github/copilot-instructions.md`](.github/copilot-instructions.md) for Copilot-specific entry guidance.

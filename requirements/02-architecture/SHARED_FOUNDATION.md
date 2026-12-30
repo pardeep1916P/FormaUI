@@ -1,19 +1,24 @@
-# Shared foundation
+# Shared Foundation
 
-**Status: proposed**
+**Status: proposed** (initial `packages/core` implemented on disk, unvalidated)
 
-## Purpose and scope
+## Allowed shared concerns (`packages/core/`)
 
-Define what may be shared across framework-specific implementations.
+- **Constants:** `FORMA_PREFIX` (`'fu'`), `THEME_DATA_ATTR` (`'data-fu-theme'`), `SUPPORTED_FRAMEWORKS` (`['react', 'vue3']`).
+- **Design tokens metadata:** Semantic token name map (`COLOR_TOKENS`, `SPACE_TOKENS`, `RADIUS_TOKENS`, `SHADOW_TOKENS`, `TYPOGRAPHY_TOKENS`) and `cssVar()` helper.
+- **Theme helpers:** `ThemeName` (`'light' | 'dark'`), `DEFAULT_THEME`, `isThemeName()`, `resolveTheme()` (SSR-safe).
+- **Pure utilities:** `cx()` (zero-dependency class joiner), `createIdPart()`, `joinDescribedBy()`.
+- **Accessibility DOM helpers:** `getFocusableElements()` and `trapFocusKeydown()` (guarded against missing `document`/SSR).
 
-## Functional requirements
+## Explicitly prohibited in `packages/core/`
 
-`packages/core` may contain tokens, themes, specifications, framework-neutral utilities, and accessibility foundations. `packages/styles` may contain SCSS source and compiled CSS.
+- Framework imports (`react`, `react-dom`, `vue`, `astro`).
+- Framework rendering, hooks, reactivity primitives, portals, or component lifecycle logic.
+- Runtime styling engines or Tailwind CSS dependencies.
+- Unbounded global state (such as mutable global ID counters that break SSR hydration).
 
-## Non-functional requirements and constraints
+## Related documents
 
-Core must not render framework-specific UI or import framework lifecycle APIs. Shared logic must be demonstrably reusable, not an abstraction that obscures native behavior.
-
-## Dependencies and acceptance criteria
-
-Coordinate with [component architecture](COMPONENT_ARCHITECTURE.md) and [design tokens](../04-styling/DESIGN_TOKENS.md). Open: which data formats and public foundation APIs are required?
+- [Design tokens](../04-styling/DESIGN_TOKENS.md)
+- [Component architecture](COMPONENT_ARCHITECTURE.md)
+- [ADR 0003](../../.agent/context/decisions/0003-scss-authoring-css-distribution.md)

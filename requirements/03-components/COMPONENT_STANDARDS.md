@@ -1,19 +1,26 @@
-# Component standards
+# Component Standards
 
 **Status: proposed**
 
-## Purpose and scope
+## Baseline requirements for every component
 
-Set baseline expectations for future components.
+1. Clear specification under `requirements/03-components/specifications/<name>.md` before expanding API surface.
+2. Public API, variants, sizes, defaults, controlled/uncontrolled semantics, events/callbacks, and styling hooks documented explicitly.
+3. Native HTML semantics preferred over synthetic ARIA widgets.
+4. Equivalent accessible user outcomes across React and Vue 3 without pretending framework APIs are identical.
+5. Explicit handling for disabled, loading, read-only, focus-visible, invalid/error, and empty/default states as applicable.
+6. Source provenance and license attribution recorded in the component `README.md`.
+7. Production-backed previews in `apps/showcase/src/previews/` only — never duplicated markup.
 
-## Functional requirements
+## Initial component set
 
-Specify purpose, public API, states, events, composition, styling hooks, framework-specific behavior, and error/empty states before implementation. Provide equivalent user outcomes across React and Vue 3 where appropriate.
+- [Button](specifications/button.md)
+- [Input](specifications/input.md)
+- [Checkbox](specifications/checkbox.md)
+- [Dialog](specifications/dialog.md)
 
-## Non-functional requirements and constraints
+## Related documents
 
-Meet semantic HTML and keyboard/screen-reader needs. Avoid unstable internal APIs and hidden global side effects.
-
-## Dependencies and acceptance criteria
-
-Use [contracts](COMPONENT_CONTRACTS.md), [accessibility](ACCESSIBILITY.md), and the component-specific [specifications](component-specifications/button.md). Acceptance: documented behavior is testable in each supported framework. Open: what API naming policy should be standardized?
+- [Component contracts](COMPONENT_CONTRACTS.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [Component architecture](../02-architecture/COMPONENT_ARCHITECTURE.md)

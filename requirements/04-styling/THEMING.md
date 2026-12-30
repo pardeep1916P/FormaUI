@@ -1,19 +1,20 @@
 # Theming
 
-**Status: proposed**
+**Status: proposed** (light and dark theme custom properties authored; visual/contrast verification pending)
 
-## Purpose and scope
+## Mechanism
 
-Specify supported theme behavior and customization boundaries.
+- Default light theme binds to `:root, [data-fu-theme='light']` (`color-scheme: light`).
+- Dark theme binds to `[data-fu-theme='dark']` (`color-scheme: dark`).
+- Consumers switch themes by setting `data-fu-theme="light"` or `data-fu-theme="dark"` on `<html>` (or any scoped container subtree).
+- The Astro showcase uses the exact same `data-fu-theme` attribute and distributed tokens.
 
-## Functional requirements
+## Non-functional constraints
 
-Support a documented default theme and a mechanism for consumers to select or override semantic tokens. Showcase theme switching must demonstrate the same distributed styles.
+- Respect `prefers-color-scheme` only as an initial default when the user has no explicit stored preference, avoiding hydration mismatches.
+- Verify WCAG AA contrast ratios (4.5:1 text, 3:1 UI/focus indicators) in both themes once visual tests run.
 
-## Non-functional requirements and constraints
+## Related documents
 
-Maintain readable contrast and avoid hydration mismatch if theme selection is persisted or environment-dependent.
-
-## Dependencies and acceptance criteria
-
-See [design tokens](DESIGN_TOKENS.md), [customization](CUSTOMIZATION.md), and [SSR](../08-compatibility/SSR_AND_HYDRATION.md). Acceptance: themes work without changing component semantics. Open: which themes and runtime switching behavior are in the first release?
+- [Design tokens](DESIGN_TOKENS.md)
+- [SSR and hydration](../08-compatibility/SSR_AND_HYDRATION.md)

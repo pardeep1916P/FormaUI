@@ -1,19 +1,26 @@
-# CSS distribution
+# CSS Distribution
 
-**Status: proposed**
+**Status: proposed** (temporary hand-authored CSS mirrors created; real Sass compilation pending)
 
-## Purpose and scope
+## Consumer requirements
 
-Define consumer-facing compiled CSS behavior.
+Consumers must **never** be required to install Sass or Tailwind CSS to use FormaUI styles.
 
-## Functional requirements
+## Entry points
 
-Distribute compiled CSS and document entry points, reset/base behavior, theme activation, component styles, and version compatibility.
+- Foundation bundle: `packages/styles/css/formaui.css` (plus modular `tokens.css`, `themes.css`, `helpers.css`).
+- Component stylesheets: `packages/components/<name>/styles/<name>.css`.
 
-## Non-functional requirements and constraints
+## Temporary mirror notice
 
-Consumers should not install Sass or receive unexpected global resets. Keep CSS and component source versions aligned.
+Because `sass` is not installed and command execution was prohibited on 2026-12-30, all `.css` files under `packages/styles/css/` and `packages/components/*/styles/` are **hand-authored reference mirrors** of the `.scss` sources. They are explicitly marked with a header comment and must be replaced by verified `sass` compiler output once `sass` is installed.
 
-## Dependencies and acceptance criteria
+## Open questions
 
-Coordinate with [SCSS](SCSS_ARCHITECTURE.md), [theming](THEMING.md), and [safe updates](../05-cli/SAFE_UPDATES.md). Acceptance: a consumer can import supported CSS without Sass tooling. Open: should styles be bundled or individually importable?
+- Should compiled CSS remain committed outside `dist/` or be generated exclusively during publish/build (with `.gitignore` adjusted)?
+- Should CSS `@layer formaui` be adopted once target consumer browser baseline is approved?
+
+## Related documents
+
+- [SCSS architecture](SCSS_ARCHITECTURE.md)
+- [Customization](CUSTOMIZATION.md)
