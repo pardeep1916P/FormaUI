@@ -1,6 +1,6 @@
 # FormaUI Showcase
 
-Static Astro documentation and preview site configured for GitHub Pages (`site: 'https://pardeep1916p.github.io'`, `base: '/forma-ui/'`).
+Static Astro documentation and preview site configured for GitHub Pages (`site: 'https://pardeep1916p.github.io'`, `base: '/FormaUI/'`).
 
 **Status:** Pages, theme switcher, component gallery, detail routes, token reference, architecture overview, and production-backed React + Vue 3 previews authored on disk. **Not yet typechecked, built, or browser-verified** after the 2026-12-30 restructuring.
 

@@ -8,32 +8,42 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 ---
 
 <BaseLayout
-  title="FormaUI — Build your component library"
+  title="FormaUI — The Foundation for your Design System"
   description="Open-source, source-first UI components for React and Vue 3. Built with SCSS and standalone CSS."
   currentPath="/"
 >
-  <section class="sc-hero">
+  <section class="sc-hero sc-hero--centered">
     <a class="sc-pill" href={`${base}components/`}>
       <span class="sc-pill__dot" aria-hidden="true"></span>
       <span>React &amp; Vue 3 · Zero Tailwind</span>
+      <span aria-hidden="true">→</span>
     </a>
-    <h1 class="sc-hero__title">Build your component library.</h1>
+    <h1 class="sc-hero__title">The Foundation for your<br />Design System</h1>
     <p class="sc-hero__lead">
-      Accessible, source-first UI primitives with native React and Vue 3 implementations, authored
-      in SCSS and shipped as standalone CSS.
+      A set of accessible, source-first UI primitives with native React and Vue 3 implementations.
+      Authored in SCSS, distributed as standalone CSS.
     </p>
-    <div class="sc-actions">
+    <div class="sc-actions sc-actions--centered">
       <a class="fu-button fu-button--primary fu-button--md" href={`${base}components/`}>
-        Browse components
+        Explore Components
       </a>
-      <a class="fu-button fu-button--outline fu-button--md" href={`${base}tokens/`}>
-        View tokens
+      <a class="fu-button fu-button--ghost fu-button--md" href={`${base}tokens/`}>
+        View Tokens
       </a>
     </div>
   </section>
 
   <section class="sc-workbench-section" aria-label="Interactive component examples">
-    <HomeWorkbench client:load />
+    <div class="sc-showcase-bar" role="navigation" aria-label="Quick component links">
+      <a class="sc-showcase-bar__link sc-showcase-bar__link--active" href={base}>Examples</a>
+      <a class="sc-showcase-bar__link" href={`${base}components/button/`}>Button</a>
+      <a class="sc-showcase-bar__link" href={`${base}components/input/`}>Input</a>
+      <a class="sc-showcase-bar__link" href={`${base}components/checkbox/`}>Checkbox</a>
+      <a class="sc-showcase-bar__link" href={`${base}components/dialog/`}>Dialog</a>
+    </div>
+    <div class="sc-workbench-frame">
+      <HomeWorkbench client:load />
+    </div>
   </section>
 
   <section class="sc-principles" aria-label="Architecture principles">

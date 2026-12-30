@@ -178,8 +178,61 @@
 
 /* Homepage Hero */
 .sc-hero {
-  padding: 4.5rem 0 3rem;
+  padding: 4.5rem 0 2.75rem;
   max-width: 48rem;
+}
+
+.sc-hero--centered {
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sc-actions--centered {
+  justify-content: center;
+}
+
+.sc-showcase-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.875rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.sc-showcase-bar__link {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--fu-radius-full);
+  color: var(--fu-color-fg-muted);
+  font-size: var(--fu-text-sm);
+  font-weight: var(--fu-font-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--fu-duration-fast) var(--fu-ease-standard),
+    color var(--fu-duration-fast) var(--fu-ease-standard);
+}
+
+.sc-showcase-bar__link:hover {
+  color: var(--fu-color-fg);
+  background-color: var(--fu-color-surface-muted);
+}
+
+.sc-showcase-bar__link--active {
+  color: var(--fu-color-fg);
+  background-color: var(--fu-color-surface-muted);
+}
+
+.sc-workbench-frame {
+  padding: 1.5rem;
+  border: 1px solid var(--fu-color-border);
+  border-radius: calc(var(--fu-radius-lg) + 0.25rem);
+  background-color: var(--fu-color-bg);
+  background-image: radial-gradient(var(--fu-color-border) 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
 }
 
 .sc-pill {
@@ -220,7 +273,7 @@
 
 .sc-hero__lead {
   margin: 0 0 1.75rem;
-  max-width: 36rem;
+  max-width: 38rem;
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--fu-color-fg-muted);
@@ -968,6 +1021,7 @@
   .sc-tab,
   .sc-fw-btn,
   .sc-copy-btn,
+  .sc-showcase-bar__link,
   .sc-card {
     transition: none;
   }
