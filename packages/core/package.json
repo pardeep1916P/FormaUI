@@ -1,0 +1,17 @@
+{
+  "name": "@formaui/core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./constants": "./src/constants/index.ts",
+    "./tokens": "./src/tokens/index.ts",
+    "./themes": "./src/themes/index.ts",
+    "./utils": "./src/utils/index.ts",
+    "./a11y": "./src/a11y/focus.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

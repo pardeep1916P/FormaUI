@@ -1,0 +1,9 @@
+@use 'variables' as vars;
+
+@function token($name, $fallback: null) {
+  @if $fallback != null {
+    @return var(--#{vars.$prefix}-#{$name}, #{$fallback});
+  }
+
+  @return var(--#{vars.$prefix}-#{$name});
+}

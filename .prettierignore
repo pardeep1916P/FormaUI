@@ -3,3 +3,5 @@ dist/
 .astro/
 coverage/
 pnpm-lock.yaml
+packages/styles/css/*.css
+packages/components/*/styles/*.css

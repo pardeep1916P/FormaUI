@@ -9,10 +9,11 @@
     "pnpm": ">=12.31.0"
   },
   "scripts": {
-    "build": "pnpm build:showcase",
+    "build": "pnpm build:styles && pnpm build:showcase",
+    "build:styles": "pnpm --filter @formaui/styles build",
     "build:showcase": "pnpm --filter @formaui/showcase build",
     "lint": "eslint . && prettier --check .",
-    "typecheck": "pnpm --filter @formaui/showcase typecheck",
+    "typecheck": "pnpm --filter @formaui/core typecheck && pnpm exec tsc -p packages/components/tsconfig.json && pnpm --filter @formaui/showcase typecheck",
     "validate:context": "python3 scripts/context/validate_context.py",
     "format": "prettier --write ."
   },

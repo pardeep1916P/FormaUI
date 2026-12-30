@@ -1,0 +1,5 @@
+@use '../abstracts' as ab;
+
+.#{ab.$prefix}-sr-only {
+  @include ab.sr-only;
+}
