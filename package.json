@@ -1,0 +1,27 @@
+{
+  "name": "formaui",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.23.4",
+    "pnpm": ">=12.31.0"
+  },
+  "scripts": {
+    "build": "pnpm build:showcase",
+    "build:showcase": "pnpm --filter @formaui/showcase build",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "pnpm --filter @formaui/showcase typecheck",
+    "validate:context": "python3 scripts/context/validate_context.py",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  }
+}
