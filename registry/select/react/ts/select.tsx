@@ -33,11 +33,7 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn(
-        'ui-select__trigger',
-        `ui-select__trigger--size-${size}`,
-        className,
-      )}
+      className={cn('ui-select__trigger', `ui-select__trigger--size-${size}`, className)}
       {...props}
     >
       {children}

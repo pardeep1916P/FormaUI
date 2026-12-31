@@ -42,9 +42,7 @@ export function DropdownMenuContent({
   );
 }
 
-export function DropdownMenuGroup(
-  props: React.ComponentProps<typeof DropdownMenuPrimitive.Group>,
-) {
+export function DropdownMenuGroup(props: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
   return <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />;
 }
 
@@ -181,11 +179,7 @@ export function DropdownMenuSubTrigger({
   return (
     <DropdownMenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
-      className={cn(
-        'ui-dropdown-menu__item',
-        inset && 'ui-dropdown-menu__item--inset',
-        className,
-      )}
+      className={cn('ui-dropdown-menu__item', inset && 'ui-dropdown-menu__item--inset', className)}
       {...props}
     >
       {children}

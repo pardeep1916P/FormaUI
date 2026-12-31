@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { BellIcon, MoreHorizontalIcon, SettingsIcon, SparklesIcon, TrashIcon, UserIcon } from 'lucide-react';
+import {
+  BellIcon,
+  MoreHorizontalIcon,
+  SettingsIcon,
+  SparklesIcon,
+  TrashIcon,
+  UserIcon,
+} from 'lucide-react';
 import { Button } from '@registry/button/react/ts/button';
 import { Input } from '@registry/input/react/ts/input';
 import { Textarea } from '@registry/textarea/react/ts/textarea';
@@ -252,8 +259,8 @@ export function HomeWorkbench() {
                 </TabsContent>
                 <TabsContent value="npm">
                   <p className="home-caption" style={{ paddingTop: '0.75rem' }}>
-                    <code>npm install @formaui/react @formaui/styles</code> ships tree-shakeable
-                    ESM modules with TypeScript declarations.
+                    <code>npm install @formaui/react @formaui/styles</code> ships tree-shakeable ESM
+                    modules with TypeScript declarations.
                   </p>
                 </TabsContent>
               </Tabs>

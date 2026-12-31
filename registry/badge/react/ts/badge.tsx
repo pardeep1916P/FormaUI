@@ -17,12 +17,7 @@ export function getBadgeClasses(variant: BadgeVariant = 'default', className?: s
   return cn('ui-badge', `ui-badge--${variant}`, className);
 }
 
-export function Badge({
-  className,
-  variant = 'default',
-  asChild = false,
-  ...props
-}: BadgeProps) {
+export function Badge({ className, variant = 'default', asChild = false, ...props }: BadgeProps) {
   const Comp = asChild ? Slot.Root : 'span';
 
   return (

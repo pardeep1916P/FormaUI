@@ -8,11 +8,5 @@ import { cn } from '@formaui/core';
 export type TextareaProps = React.ComponentProps<'textarea'>;
 
 export function Textarea({ className, ...props }: TextareaProps) {
-  return (
-    <textarea
-      data-slot="textarea"
-      className={cn('ui-textarea', className)}
-      {...props}
-    />
-  );
+  return <textarea data-slot="textarea" className={cn('ui-textarea', className)} {...props} />;
 }

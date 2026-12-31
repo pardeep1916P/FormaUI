@@ -8,12 +8,5 @@ import { cn } from '@formaui/core';
 export type InputProps = React.ComponentProps<'input'>;
 
 export function Input({ className, type = 'text', ...props }: InputProps) {
-  return (
-    <input
-      type={type}
-      data-slot="input"
-      className={cn('ui-input', className)}
-      {...props}
-    />
-  );
+  return <input type={type} data-slot="input" className={cn('ui-input', className)} {...props} />;
 }

@@ -3,12 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: [
-      '**/dist/**',
-      '**/.astro/**',
-      '**/node_modules/**',
-      'registry/*/react/js/**',
-    ],
+    ignores: ['**/dist/**', '**/.astro/**', '**/node_modules/**', 'registry/*/react/js/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
