@@ -1,7 +1,7 @@
 # Current State
 
-**Updated:** 2026-12-30  
-**Verification status:** Sass build, workspace typecheck (`core`, `components`, `showcase`), ESLint, Prettier, Astro static build (8 pages), and context validation all **passed** locally on 2026-12-30. Component unit tests and Playwright browser/a11y tests are **not yet installed or run**.
+**Updated:** 2026-12-31  
+**Live demo:** `https://pardeep1916p.github.io/FormaUI/` (verified HTTP 200 for HTML and compiled CSS bundle on 2026-12-31).
 
 ## What is implemented and verified
 
