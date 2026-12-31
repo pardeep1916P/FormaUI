@@ -1,0 +1,67 @@
+name: Deploy preview (FormaUI1)
+
+on:
+  push:
+    branches: [feat/shadcn-multiframework-architecture]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formaui1-preview
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  TARGET_REPO: pardeep1916P/FormaUI1
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (SHA-256 safe)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          AUTH=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          HDR="AUTHORIZATION: basic $AUTH"
+          git -c "http.https://github.com/.extraheader=$HDR" clone --no-checkout "https://github.com/${REPO}.git" .
+          if git cat-file -e "${SHA}^{commit}" 2>/dev/null; then
+            git checkout --force "$SHA"
+          else
+            git -c "http.https://github.com/.extraheader=$HDR" fetch --no-tags origin "+${REF}"
+            git checkout --force FETCH_HEAD
+          fi
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:showcase
+      - name: Deploy static output to FormaUI1 (gh-pages)
+        env:
+          DEPLOY_TOKEN: ${{ secrets.FORMAUI1_DEPLOY_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "::notice::FORMAUI1_DEPLOY_TOKEN secret is not configured. Create https://github.com/${TARGET_REPO}, enable Pages from the gh-pages branch, and add a fine-grained PAT (Contents: read & write on ${TARGET_REPO} only) as FORMAUI1_DEPLOY_TOKEN to publish https://pardeep1916p.github.io/FormaUI1/."
+            exit 0
+          fi
+          AUTH=$(printf 'x-access-token:%s' "$DEPLOY_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          HDR="AUTHORIZATION: basic $AUTH"
+          touch apps/showcase/dist/.nojekyll
+          cd apps/showcase/dist
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy FormaUI1 preview from ${GITHUB_SHA::7}"
+          git -c "http.https://github.com/.extraheader=$HDR" push --force "https://github.com/${TARGET_REPO}.git" HEAD:refs/heads/gh-pages

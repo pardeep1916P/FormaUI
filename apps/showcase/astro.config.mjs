@@ -4,6 +4,6 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://pardeep1916p.github.io',
-  base: '/forma-ui/',
+  base: '/FormaUI1/',
   integrations: [react(), vue()],
 });

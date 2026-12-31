@@ -1,0 +1,53 @@
+name: CI (Multi-framework branch)
+
+on:
+  push:
+    branches: [feat/shadcn-multiframework-architecture]
+  pull_request:
+    branches: [feat/shadcn-multiframework-architecture]
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (SHA-256 safe)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          REF: ${{ github.ref }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          AUTH=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          HDR="AUTHORIZATION: basic $AUTH"
+          git -c "http.https://github.com/.extraheader=$HDR" clone --no-checkout "https://github.com/${REPO}.git" .
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git -c "http.https://github.com/.extraheader=$HDR" fetch --no-tags origin "+${REF}:refs/remotes/origin/pr-head"
+            git checkout --force FETCH_HEAD
+          elif git cat-file -e "${SHA}^{commit}" 2>/dev/null; then
+            git checkout --force "$SHA"
+          else
+            git -c "http.https://github.com/.extraheader=$HDR" fetch --no-tags origin "+${REF}"
+            git checkout --force FETCH_HEAD
+          fi
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm validate:context
+      - run: pnpm build
