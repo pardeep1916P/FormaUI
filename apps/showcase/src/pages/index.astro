@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FrameworkGrid from '@/components/FrameworkGrid.astro';
+import { Logo3D } from '@/components/Logo3D';
 import { HomeWorkbench } from '@/previews/HomeWorkbench';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -11,25 +12,31 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   description="Accessible multi-framework UI components styled with SCSS, BEM, and CSS custom properties. TypeScript and JavaScript variants, zero Tailwind required."
 >
   <section class="home-hero">
-    <a class="home-pill" href={`${base}/components/`}>
-      <span class="home-pill__dot" aria-hidden="true"></span>
-      <span>14 interactive components · SCSS + BEM →</span>
-    </a>
-
-    <h1 class="home-title">Build your component library</h1>
-
-    <p class="home-subtitle">
-      Accessible UI components styled with SCSS, BEM, and CSS custom properties. TypeScript and
-      JavaScript variants, zero Tailwind required.
-    </p>
-
-    <div class="home-ctas">
-      <a class="ui-button ui-button--default ui-button--size-lg" href={`${base}/docs/installation/`}>
-        Get Started
+    <div class="home-hero__copy">
+      <a class="home-pill" href={`${base}/components/`}>
+        <span class="home-pill__dot" aria-hidden="true"></span>
+        <span>14 interactive components · SCSS + BEM →</span>
       </a>
-      <a class="ui-button ui-button--outline ui-button--size-lg" href={`${base}/components/`}>
-        Browse Components
-      </a>
+
+      <h1 class="home-title">Build your component library</h1>
+
+      <p class="home-subtitle">
+        Accessible UI components styled with SCSS, BEM, and CSS custom properties. TypeScript and
+        JavaScript variants, zero Tailwind required.
+      </p>
+
+      <div class="home-ctas">
+        <a class="ui-button ui-button--default ui-button--size-lg" href={`${base}/docs/installation/`}>
+          Get Started
+        </a>
+        <a class="ui-button ui-button--outline ui-button--size-lg" href={`${base}/components/`}>
+          Browse Components
+        </a>
+      </div>
+    </div>
+
+    <div class="home-hero__stage">
+      <Logo3D client:load basePath={base} />
     </div>
   </section>
 
