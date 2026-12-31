@@ -39,7 +39,11 @@ const promptText = encodeURIComponent(
     <button type="button" class="page-actions__item" data-copy-markdown={markdown}>
       Copy as Markdown
     </button>
-    <button type="button" class="page-actions__item" data-copy-markdown={`Please use this FormaUI component spec (SCSS + BEM + CSS custom properties, zero Tailwind required):\n\n${markdown}`}>
+    <button
+      type="button"
+      class="page-actions__item"
+      data-copy-markdown={`Please use this FormaUI component guide (SCSS + BEM + CSS custom properties, zero Tailwind required):\n\n${markdown}`}
+    >
       Copy for Coding Agent
     </button>
     <div class="page-actions__sep"></div>
@@ -61,19 +65,14 @@ const promptText = encodeURIComponent(
 
 <script is:inline>
   (() => {
-    document.querySelectorAll('[data-page-actions]').forEach((root) => {
-      const toggle = root.querySelector('[data-actions-toggle]');
-      const menu = root.querySelector('[data-actions-menu]');
-      if (!(toggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) return;
+    if (window.__formauiActionsInit) return;
+    window.__formauiActionsInit = true;
 
-      toggle.addEventListener('click', (event) => {
-        event.stopPropagation();
-        const open = menu.getAttribute('data-open') === 'true';
-        menu.setAttribute('data-open', String(!open));
-        toggle.setAttribute('aria-expanded', String(!open));
-      });
-
-      document.addEventListener('click', (event) => {
+    document.addEventListener('click', (event) => {
+      document.querySelectorAll('[data-page-actions]').forEach((root) => {
+        const menu = root.querySelector('[data-actions-menu]');
+        const toggle = root.querySelector('[data-actions-toggle]');
+        if (!menu || !toggle) return;
         if (!root.contains(event.target)) {
           menu.setAttribute('data-open', 'false');
           toggle.setAttribute('aria-expanded', 'false');
@@ -81,22 +80,41 @@ const promptText = encodeURIComponent(
       });
     });
 
-    document.querySelectorAll('[data-copy-markdown]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy-markdown') || '';
-        const span = btn.querySelector('span');
-        const original = span ? span.textContent : btn.textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          if (span) span.textContent = 'Copied!';
-          else btn.textContent = 'Copied!';
-          setTimeout(() => {
-            if (span) span.textContent = original;
-            else btn.textContent = original;
-          }, 1500);
-        } catch {
-          if (span) span.textContent = 'Failed';
+    document.addEventListener('astro:page-load', () => {
+      document.querySelectorAll('[data-page-actions]').forEach((root) => {
+        const toggle = root.querySelector('[data-actions-toggle]');
+        const menu = root.querySelector('[data-actions-menu]');
+        if (!(toggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) return;
+        if (!toggle.hasAttribute('data-bound')) {
+          toggle.setAttribute('data-bound', 'true');
+          toggle.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const open = menu.getAttribute('data-open') === 'true';
+            menu.setAttribute('data-open', String(!open));
+            toggle.setAttribute('aria-expanded', String(!open));
+          });
         }
+      });
+
+      document.querySelectorAll('[data-copy-markdown]').forEach((btn) => {
+        if (btn.hasAttribute('data-bound')) return;
+        btn.setAttribute('data-bound', 'true');
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy-markdown') || '';
+          const span = btn.querySelector('span');
+          const original = span ? span.textContent : btn.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+            if (span) span.textContent = 'Copied!';
+            else btn.textContent = 'Copied!';
+            setTimeout(() => {
+              if (span) span.textContent = original;
+              else btn.textContent = original;
+            }, 1400);
+          } catch {
+            if (span) span.textContent = 'Failed';
+          }
+        });
       });
     });
   })();

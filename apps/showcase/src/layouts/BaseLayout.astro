@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '@formaui/tokens/css';
 import '@formaui/styles/css/reset';
 import '@formaui/styles/css';
@@ -13,16 +14,16 @@ interface Props {
 
 const {
   title,
-  description = 'shadcn/ui-adapted components styled with SCSS, BEM, and CSS custom properties. Multi-framework ready, zero Tailwind required.',
+  description = 'Accessible multi-framework UI components styled with SCSS, BEM, and CSS custom properties. Zero Tailwind required.',
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pathname = Astro.url.pathname;
 const nav = [
   { label: 'Docs', href: `${base}/docs/`, match: '/docs' },
+  { label: 'Installation', href: `${base}/docs/installation/`, match: '/docs/installation' },
   { label: 'Components', href: `${base}/components/`, match: '/components' },
   { label: 'Themes', href: `${base}/themes/`, match: '/themes' },
-  { label: 'Frameworks', href: `${base}/docs/frameworks/`, match: '/docs/frameworks' },
 ];
 const comps = COMPONENT_SLUGS.map((slug) => loadComponent(slug));
 ---
@@ -35,32 +36,37 @@ const comps = COMPONENT_SLUGS.map((slug) => loadComponent(slug));
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{title}</title>
+    <ClientRouter />
     <script is:inline>
       (() => {
-        try {
-          const saved = localStorage.getItem('formaui-theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch {
-          document.documentElement.setAttribute('data-theme', 'light');
+        function applyTheme() {
+          try {
+            const saved = localStorage.getItem('formaui-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+          } catch {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
         }
+        applyTheme();
+        document.addEventListener('astro:after-swap', applyTheme);
       })();
     </script>
   </head>
   <body>
-    <header class="docs-header">
+    <header class="docs-header" transition:persist="site-header">
       <div class="docs-header__inner">
         <a class="docs-brand" href={`${base}/`}>
           <img
-            class="docs-brand__mark--light"
+            class="docs-brand__mark docs-brand__mark--light"
             src={`${base}/logo-mark-light.svg`}
             alt=""
             width="24"
             height="24"
           />
           <img
-            class="docs-brand__mark--dark"
+            class="docs-brand__mark docs-brand__mark--dark"
             src={`${base}/logo-mark-dark.svg`}
             alt=""
             width="24"
@@ -73,6 +79,7 @@ const comps = COMPONENT_SLUGS.map((slug) => loadComponent(slug));
           {nav.map((item) => (
             <a
               class:list={['docs-nav__link', pathname.includes(item.match) && 'docs-nav__link--active']}
+              data-nav-match={item.match}
               href={item.href}
             >
               {item.label}
@@ -110,7 +117,7 @@ const comps = COMPONENT_SLUGS.map((slug) => loadComponent(slug));
             </svg>
             <svg class="docs-theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
             </svg>
           </button>
 
@@ -135,16 +142,16 @@ const comps = COMPONENT_SLUGS.map((slug) => loadComponent(slug));
           <p class="sidebar-group__title">Docs</p>
           <ul class="sidebar-group__list">
             <li><a class="sidebar-link" href={`${base}/docs/`}>Introduction</a></li>
+            <li><a class="sidebar-link" href={`${base}/docs/installation/`}>Installation</a></li>
             <li><a class="sidebar-link" href={`${base}/docs/architecture/`}>Architecture</a></li>
             <li><a class="sidebar-link" href={`${base}/docs/styling/`}>Styling (SCSS &amp; BEM)</a></li>
             <li><a class="sidebar-link" href={`${base}/docs/frameworks/`}>Multi-Framework</a></li>
             <li><a class="sidebar-link" href={`${base}/docs/languages/`}>JS &amp; TS Support</a></li>
             <li><a class="sidebar-link" href={`${base}/themes/`}>Themes &amp; Tokens</a></li>
-            <li><a class="sidebar-link" href={`${base}/docs/licensing/`}>Licensing</a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group__title">Components (14)</p>
+          <p class="sidebar-group__title">Components ({comps.length})</p>
           <ul class="sidebar-group__list">
             {comps.map((c) => (
               <li><a class="sidebar-link" href={`${base}/components/${c.name}/`}>{c.title}</a></li>
@@ -158,11 +165,8 @@ const comps = COMPONENT_SLUGS.map((slug) => loadComponent(slug));
 
     <footer class="docs-footer">
       <div class="docs-footer__inner">
-        <span>
-          FormaUI (<code>feat/shadcn-multiframework-architecture</code>) · Apache-2.0. Components adapted from{' '}
-          <a href="https://ui.shadcn.com/" target="_blank" rel="noreferrer">shadcn/ui</a> (MIT).
-        </span>
-        <a href={`${base}/docs/licensing/`}>Attribution &amp; Licenses</a>
+        <span>Built with FormaUI · Apache-2.0</span>
+        <a href={`${base}/docs/licensing/`}>Licenses</a>
       </div>
     </footer>
 
@@ -170,42 +174,80 @@ const comps = COMPONENT_SLUGS.map((slug) => loadComponent(slug));
 
     <script is:inline>
       (() => {
-        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const current = document.documentElement.getAttribute('data-theme') || 'light';
-            const next = current === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', next);
-            try {
-              localStorage.setItem('formaui-theme', next);
-            } catch {
-              /* ignore storage errors */
-            }
-          });
-        });
+        if (window.__formauiShellInit) return;
+        window.__formauiShellInit = true;
 
-        const mobileToggle = document.querySelector('[data-mobile-toggle]');
-        const drawer = document.querySelector('[data-mobile-drawer]');
-        if (mobileToggle && drawer) {
-          mobileToggle.addEventListener('click', () => {
-            const open = drawer.getAttribute('data-open') === 'true';
-            drawer.setAttribute('data-open', String(!open));
-            mobileToggle.setAttribute('aria-expanded', String(!open));
+        function syncActiveLinks() {
+          const path = window.location.pathname.replace(/\/+$/, '') || '/';
+          document.querySelectorAll('[data-nav-match]').forEach((el) => {
+            const m = el.getAttribute('data-nav-match') || '';
+            const active =
+              m === '/docs'
+                ? path.includes('/docs') && !path.includes('/docs/installation')
+                : path.includes(m);
+            el.classList.toggle('docs-nav__link--active', active);
+          });
+          document.querySelectorAll('[data-sidebar-href]').forEach((el) => {
+            const href = (el.getAttribute('data-sidebar-href') || '').replace(/\/+$/, '') || '/';
+            el.classList.toggle('sidebar-link--active', path === href);
           });
         }
 
-        document.querySelectorAll('[data-copy-code]').forEach((btn) => {
-          btn.addEventListener('click', async () => {
-            const text = btn.getAttribute('data-copy-code') || '';
-            try {
-              await navigator.clipboard.writeText(text);
-              btn.textContent = 'Copied';
-              setTimeout(() => {
-                btn.textContent = 'Copy';
-              }, 1400);
-            } catch {
-              btn.textContent = 'Failed';
-            }
+        function bindHeader() {
+          const themeBtn = document.querySelector('[data-theme-toggle]');
+          if (themeBtn && !themeBtn.hasAttribute('data-bound')) {
+            themeBtn.setAttribute('data-bound', 'true');
+            themeBtn.addEventListener('click', () => {
+              const current = document.documentElement.getAttribute('data-theme') || 'light';
+              const next = current === 'dark' ? 'light' : 'dark';
+              document.documentElement.setAttribute('data-theme', next);
+              try {
+                localStorage.setItem('formaui-theme', next);
+              } catch {
+                /* ignore storage errors */
+              }
+            });
+          }
+
+          const mobileToggle = document.querySelector('[data-mobile-toggle]');
+          const drawer = document.querySelector('[data-mobile-drawer]');
+          if (mobileToggle && drawer && !mobileToggle.hasAttribute('data-bound')) {
+            mobileToggle.setAttribute('data-bound', 'true');
+            mobileToggle.addEventListener('click', () => {
+              const open = drawer.getAttribute('data-open') === 'true';
+              drawer.setAttribute('data-open', String(!open));
+              mobileToggle.setAttribute('aria-expanded', String(!open));
+            });
+          }
+          if (drawer) {
+            drawer.setAttribute('data-open', 'false');
+            if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        }
+
+        function bindCopyButtons() {
+          document.querySelectorAll('[data-copy-code]').forEach((btn) => {
+            if (btn.hasAttribute('data-bound')) return;
+            btn.setAttribute('data-bound', 'true');
+            btn.addEventListener('click', async () => {
+              const text = btn.getAttribute('data-copy-code') || '';
+              try {
+                await navigator.clipboard.writeText(text);
+                btn.textContent = 'Copied';
+                setTimeout(() => {
+                  btn.textContent = 'Copy';
+                }, 1400);
+              } catch {
+                btn.textContent = 'Failed';
+              }
+            });
           });
+        }
+
+        document.addEventListener('astro:page-load', () => {
+          bindHeader();
+          syncActiveLinks();
+          bindCopyButtons();
         });
       })();
     </script>

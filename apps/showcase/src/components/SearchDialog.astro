@@ -5,12 +5,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const items = [
   { title: 'Introduction', href: `${base}/docs/`, category: 'Docs' },
+  { title: 'Installation', href: `${base}/docs/installation/`, category: 'Docs' },
   { title: 'Architecture', href: `${base}/docs/architecture/`, category: 'Docs' },
   { title: 'Styling (SCSS & BEM)', href: `${base}/docs/styling/`, category: 'Docs' },
   { title: 'Multi-Framework', href: `${base}/docs/frameworks/`, category: 'Docs' },
   { title: 'JS & TS Support', href: `${base}/docs/languages/`, category: 'Docs' },
   { title: 'Themes & Tokens', href: `${base}/themes/`, category: 'Docs' },
-  { title: 'Licensing & Attribution', href: `${base}/docs/licensing/`, category: 'Docs' },
   ...COMPONENT_SLUGS.map((slug) => {
     const comp = loadComponent(slug);
     return {
@@ -44,38 +44,64 @@ const items = [
 
 <script is:inline>
   (() => {
-    const dialog = document.getElementById('forma-search-dialog');
-    const input = document.getElementById('forma-search-input');
-    const openButtons = document.querySelectorAll('[data-open-search]');
-    const rows = Array.from(document.querySelectorAll('[data-search-item]'));
-    if (!(dialog instanceof HTMLDialogElement) || !(input instanceof HTMLInputElement)) return;
+    if (window.__formauiSearchInit) return;
+    window.__formauiSearchInit = true;
 
-    function openSearch() {
-      if (!dialog.open) dialog.showModal();
-      input.focus();
-      input.select();
+    function getDialog() {
+      const dialog = document.getElementById('forma-search-dialog');
+      const input = document.getElementById('forma-search-input');
+      if (!(dialog instanceof HTMLDialogElement) || !(input instanceof HTMLInputElement)) {
+        return null;
+      }
+      return { dialog, input };
     }
 
-    openButtons.forEach((btn) => btn.addEventListener('click', openSearch));
+    function openSearch() {
+      const els = getDialog();
+      if (!els) return;
+      if (!els.dialog.open) els.dialog.showModal();
+      els.input.focus();
+      els.input.select();
+    }
 
     window.addEventListener('keydown', (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        const els = getDialog();
+        if (!els) return;
         event.preventDefault();
-        if (dialog.open) dialog.close();
+        if (els.dialog.open) els.dialog.close();
         else openSearch();
       }
     });
 
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-
-    input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      rows.forEach((row) => {
-        const hay = row.getAttribute('data-search-item') || '';
-        row.toggleAttribute('hidden', q !== '' && !hay.includes(q));
+    document.addEventListener('astro:page-load', () => {
+      document.querySelectorAll('[data-open-search]').forEach((btn) => {
+        if (btn.hasAttribute('data-bound')) return;
+        btn.setAttribute('data-bound', 'true');
+        btn.addEventListener('click', openSearch);
       });
+
+      const els = getDialog();
+      if (!els) return;
+      if (!els.dialog.hasAttribute('data-bound')) {
+        els.dialog.setAttribute('data-bound', 'true');
+        els.dialog.addEventListener('click', (event) => {
+          if (event.target === els.dialog) els.dialog.close();
+        });
+        els.dialog.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => els.dialog.close());
+        });
+      }
+      if (!els.input.hasAttribute('data-bound')) {
+        els.input.setAttribute('data-bound', 'true');
+        els.input.addEventListener('input', () => {
+          const q = els.input.value.trim().toLowerCase();
+          document.querySelectorAll('[data-search-item]').forEach((row) => {
+            const hay = row.getAttribute('data-search-item') || '';
+            row.toggleAttribute('hidden', q !== '' && !hay.includes(q));
+          });
+        });
+      }
     });
   })();
 </script>

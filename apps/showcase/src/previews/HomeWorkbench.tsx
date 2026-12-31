@@ -143,7 +143,7 @@ export function HomeWorkbench() {
           <Card>
             <CardHeader>
               <CardTitle>Variants &amp; Badges</CardTitle>
-              <CardDescription>Adapted from shadcn/ui new-york-v4 (MIT).</CardDescription>
+              <CardDescription>Styled with BEM classes and CSS tokens.</CardDescription>
             </CardHeader>
             <CardContent className="home-stack">
               <div className="home-row">

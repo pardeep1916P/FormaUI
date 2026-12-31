@@ -1,0 +1,82 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+interface Props {
+  hrefPrefix?: string;
+}
+
+const { hrefPrefix = `${base}/docs/installation/` } = Astro.props;
+
+const frameworks = [
+  { id: 'react', name: 'React', meta: '14 components' },
+  { id: 'nextjs', name: 'Next.js', meta: 'Reuses React' },
+  { id: 'vue', name: 'Vue', meta: 'Planned' },
+  { id: 'nuxt', name: 'Nuxt', meta: 'Planned' },
+  { id: 'svelte', name: 'Svelte', meta: 'Planned' },
+  { id: 'sveltekit', name: 'SvelteKit', meta: 'Planned' },
+  { id: 'angular', name: 'Angular', meta: 'Planned' },
+  { id: 'solid', name: 'SolidJS', meta: 'Planned' },
+];
+---
+
+<div class="fw-grid">
+  {frameworks.map((fw) => (
+    <a class="fw-card" href={`${hrefPrefix}#${fw.id}`}>
+      <span class="fw-card__logo" aria-hidden="true">
+        {fw.id === 'react' && (
+          <svg width="34" height="34" viewBox="-11.5 -10.23174 23 20.46348" fill="none">
+            <circle cx="0" cy="0" r="2.05" fill="currentColor" />
+            <g stroke="currentColor" stroke-width="1">
+              <ellipse rx="11" ry="4.2" />
+              <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+              <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+            </g>
+          </svg>
+        )}
+        {fw.id === 'nextjs' && (
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10c1.92 0 3.713-.54 5.236-1.478L9.6 10.6V16H8V8h1.8l8.63 11.24A9.97 9.97 0 0 0 22 12c0-5.523-4.477-10-10-10Zm2.4 6h1.6v5.2l-1.6-2.08V8Z" />
+          </svg>
+        )}
+        {fw.id === 'vue' && (
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <path d="M2 3h4.2L12 13l5.8-10H22L12 20.5 2 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M7.6 3 12 10.6 16.4 3h-2.5L12 6.3 10.1 3H7.6Z" fill="currentColor" />
+          </svg>
+        )}
+        {fw.id === 'nuxt' && (
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M2 19h11.5L7.75 8 2 19Z" />
+            <path d="M11 19h11L16.5 6 11 19Z" />
+          </svg>
+        )}
+        {fw.id === 'svelte' && (
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16.5 4.2a4.5 4.5 0 0 0-6.2 1L6.6 10a4.5 4.5 0 0 0 1 6.3l.4.3a4.5 4.5 0 0 0-.5 2.4 4.5 4.5 0 0 0 7.1 3l3.7-4.8a4.5 4.5 0 0 0-1-6.3l-.4-.3a4.5 4.5 0 0 0-.4-6.4Z" />
+            <path d="M9.5 14.5c-.8-.6-.9-1.8-.3-2.6l2.8-3.6" />
+          </svg>
+        )}
+        {fw.id === 'sveltekit' && (
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="4" />
+            <path d="M9 15.5 12 8.5l3 7M10.1 13.4h3.8" stroke-linecap="round" />
+          </svg>
+        )}
+        {fw.id === 'angular' && (
+          <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M12 2.5 3.5 5.6l1.3 11L12 21.5l7.2-4.9 1.3-11L12 2.5Z" />
+            <path d="M8.7 16 12 7.5l3.3 8.5M9.9 13.4h4.2" stroke-linecap="round" />
+          </svg>
+        )}
+        {fw.id === 'solid' && (
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M19.5 6.5 11 4 4.5 9.5l8.5 2.5 6.5-5.5Z" fill="currentColor" fill-opacity="0.2" />
+            <path d="M19.5 14.5 11 12l-6.5 5.5L13 20l6.5-5.5Z" />
+          </svg>
+        )}
+      </span>
+      <span class="fw-card__name">{fw.name}</span>
+      <span class="fw-card__meta">{fw.meta}</span>
+    </a>
+  ))}
+</div>

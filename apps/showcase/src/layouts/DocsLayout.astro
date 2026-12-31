@@ -8,19 +8,12 @@ interface TocItem {
   label: string;
 }
 
-interface PagerLink {
-  label: string;
-  href: string;
-}
-
 interface Props {
   title: string;
   description: string;
   section?: string;
   toc?: TocItem[];
   markdown?: string;
-  prev?: PagerLink;
-  next?: PagerLink;
 }
 
 const {
@@ -29,8 +22,6 @@ const {
   section = 'Docs',
   toc = [],
   markdown = `# ${title}\n\n${description}`,
-  prev,
-  next,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -42,12 +33,12 @@ const interactive = all.filter((c) => c.category === 'interactive');
 
 const guideLinks = [
   { label: 'Introduction', href: `${base}/docs/` },
+  { label: 'Installation', href: `${base}/docs/installation/` },
   { label: 'Architecture', href: `${base}/docs/architecture/` },
   { label: 'Styling (SCSS & BEM)', href: `${base}/docs/styling/` },
   { label: 'Multi-Framework', href: `${base}/docs/frameworks/` },
   { label: 'JS & TS Support', href: `${base}/docs/languages/` },
   { label: 'Themes & Tokens', href: `${base}/themes/` },
-  { label: 'Licensing & Attribution', href: `${base}/docs/licensing/` },
 ];
 
 function isActive(href: string): boolean {
@@ -58,7 +49,7 @@ function isActive(href: string): boolean {
 
 <BaseLayout title={`${title} — FormaUI`} description={description}>
   <div class="docs-shell">
-    <aside class="docs-sidebar" aria-label="Documentation navigation">
+    <aside class="docs-sidebar" aria-label="Documentation navigation" transition:persist="docs-sidebar">
       <div class="sidebar-group">
         <p class="sidebar-group__title">Getting Started</p>
         <ul class="sidebar-group__list">
@@ -66,6 +57,7 @@ function isActive(href: string): boolean {
             <li>
               <a
                 class:list={['sidebar-link', isActive(item.href) && 'sidebar-link--active']}
+                data-sidebar-href={item.href}
                 href={item.href}
               >
                 {item.label}
@@ -85,6 +77,7 @@ function isActive(href: string): boolean {
                   'sidebar-link',
                   isActive(`${base}/components/${comp.name}/`) && 'sidebar-link--active',
                 ]}
+                data-sidebar-href={`${base}/components/${comp.name}/`}
                 href={`${base}/components/${comp.name}/`}
               >
                 <span>{comp.title}</span>
@@ -104,6 +97,7 @@ function isActive(href: string): boolean {
                   'sidebar-link',
                   isActive(`${base}/components/${comp.name}/`) && 'sidebar-link--active',
                 ]}
+                data-sidebar-href={`${base}/components/${comp.name}/`}
                 href={`${base}/components/${comp.name}/`}
               >
                 <span>{comp.title}</span>
@@ -132,25 +126,6 @@ function isActive(href: string): boolean {
       </div>
 
       <slot />
-
-      {(prev || next) && (
-        <nav class="docs-pager" aria-label="Page navigation">
-          {prev ? (
-            <a class="pager-link" href={prev.href}>
-              <span class="pager-link__dir">← Previous</span>
-              <strong>{prev.label}</strong>
-            </a>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <a class="pager-link" style="text-align: right;" href={next.href}>
-              <span class="pager-link__dir">Next →</span>
-              <strong>{next.label}</strong>
-            </a>
-          )}
-        </nav>
-      )}
     </main>
 
     <aside class="docs-toc" aria-label="On this page">
@@ -173,27 +148,43 @@ function isActive(href: string): boolean {
 
   <script is:inline>
     (() => {
-      const links = Array.from(document.querySelectorAll('[data-toc-link]'));
-      if (links.length === 0) return;
-      const targets = links
-        .map((link) => document.getElementById(link.getAttribute('data-toc-link') || ''))
-        .filter(Boolean);
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              links.forEach((l) =>
-                l.classList.toggle(
-                  'docs-toc__link--active',
-                  l.getAttribute('data-toc-link') === entry.target.id,
-                ),
-              );
+      if (window.__formauiTocInit) return;
+      window.__formauiTocInit = true;
+      let activeObserver = null;
+
+      function initToc() {
+        if (activeObserver) {
+          activeObserver.disconnect();
+          activeObserver = null;
+        }
+        const links = Array.from(document.querySelectorAll('[data-toc-link]'));
+        if (links.length === 0) return;
+
+        const targets = links
+          .map((link) => document.getElementById(link.getAttribute('data-toc-link') || ''))
+          .filter(Boolean);
+
+        links[0].classList.add('docs-toc__link--active');
+
+        activeObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                links.forEach((l) =>
+                  l.classList.toggle(
+                    'docs-toc__link--active',
+                    l.getAttribute('data-toc-link') === entry.target.id,
+                  ),
+                );
+              }
             }
-          }
-        },
-        { rootMargin: '-80px 0px -65% 0px' },
-      );
-      targets.forEach((t) => observer.observe(t));
+          },
+          { rootMargin: '-88px 0px -65% 0px' },
+        );
+        targets.forEach((t) => activeObserver.observe(t));
+      }
+
+      document.addEventListener('astro:page-load', initToc);
     })();
   </script>
 </BaseLayout>

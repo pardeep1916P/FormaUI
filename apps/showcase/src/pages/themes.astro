@@ -2,8 +2,6 @@
 import DocsLayout from '@/layouts/DocsLayout.astro';
 import CodeBlock from '@/components/CodeBlock.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
 const colorTokens = [
   '--ui-color-background',
   '--ui-color-foreground',
@@ -36,10 +34,8 @@ const overrideSnippet = `:root {
 
 <DocsLayout
   title="Themes & Design Tokens"
-  description="CSS custom properties in packages/tokens/tokens.css are the single source of truth for light, dark, and custom themes."
+  description="CSS custom properties are the single source of truth for light, dark, and custom themes."
   section="Docs"
-  prev={{ label: 'JS & TS Support', href: `${base}/docs/languages/` }}
-  next={{ label: 'Licensing & Attribution', href: `${base}/docs/licensing/` }}
   toc={[
     { id: 'colors', label: 'Semantic Colors' },
     { id: 'custom-theme', label: 'Custom Theme Override' },

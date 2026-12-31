@@ -2,8 +2,6 @@
 import DocsLayout from '@/layouts/DocsLayout.astro';
 import CodeBlock from '@/components/CodeBlock.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
 const cmd = `node scripts/registry/generate-js.mjs
 node scripts/registry/validate.mjs`;
 ---
@@ -12,8 +10,6 @@ node scripts/registry/validate.mjs`;
   title="JavaScript & TypeScript Support"
   description="Users are never forced to adopt TypeScript. Every canonical TSX component generates clean, valid JSX via the TypeScript Compiler API."
   section="Docs"
-  prev={{ label: 'Multi-Framework', href: `${base}/docs/frameworks/` }}
-  next={{ label: 'Themes & Tokens', href: `${base}/themes/` }}
   toc={[
     { id: 'strategy', label: 'AST Generation Strategy' },
     { id: 'validation', label: 'Validation Gate' },

@@ -1,29 +1,30 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import FrameworkGrid from '@/components/FrameworkGrid.astro';
 import { HomeWorkbench } from '@/previews/HomeWorkbench';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <BaseLayout
-  title="FormaUI — Multi-Framework shadcn/ui-Adapted Design System"
-  description="14 shadcn/ui-adapted components styled with SCSS, BEM, and CSS custom properties. TypeScript and JavaScript variants, zero Tailwind required."
+  title="FormaUI — Multi-Framework Design System"
+  description="Accessible multi-framework UI components styled with SCSS, BEM, and CSS custom properties. TypeScript and JavaScript variants, zero Tailwind required."
 >
   <section class="home-hero">
     <a class="home-pill" href={`${base}/components/`}>
       <span class="home-pill__dot" aria-hidden="true"></span>
-      <span>14 adapted shadcn/ui components · SCSS + BEM →</span>
+      <span>14 interactive components · SCSS + BEM →</span>
     </a>
 
     <h1 class="home-title">Build your component library</h1>
 
     <p class="home-subtitle">
-      Accessible shadcn/ui-adapted components styled with SCSS, BEM, and CSS custom properties.
-      TypeScript and JavaScript variants, zero Tailwind required.
+      Accessible UI components styled with SCSS, BEM, and CSS custom properties. TypeScript and
+      JavaScript variants, zero Tailwind required.
     </p>
 
     <div class="home-ctas">
-      <a class="ui-button ui-button--default ui-button--size-lg" href={`${base}/docs/`}>
+      <a class="ui-button ui-button--default ui-button--size-lg" href={`${base}/docs/installation/`}>
         Get Started
       </a>
       <a class="ui-button ui-button--outline ui-button--size-lg" href={`${base}/components/`}>
@@ -38,27 +39,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
   </section>
 
-  <section class="home-features" aria-label="Architecture highlights">
-    <div class="home-feature">
-      <h3>SCSS + BEM + CSS Tokens</h3>
-      <p>
-        Author in modular Sass with strict <code>.ui-*</code> BEM classes and single-source{' '}
-        <code>--ui-*</code> CSS custom properties. Ship plain CSS with zero Tailwind dependency.
+  <section class="home-section" aria-label="Supported and planned frameworks">
+    <div class="home-section__head">
+      <h2 class="home-section__title">Works with your favorite frameworks</h2>
+      <p class="home-section__desc">
+        Pick your framework. Next.js reuses React, Nuxt reuses Vue, and SvelteKit reuses Svelte.
       </p>
     </div>
-    <div class="home-feature">
-      <h3>TypeScript &amp; JavaScript</h3>
-      <p>
-        Canonical <code>.tsx</code> sources automatically emit clean, Prettier-formatted{' '}
-        <code>.jsx</code> via the TypeScript compiler API — never blind file renaming.
-      </p>
-    </div>
-    <div class="home-feature">
-      <h3>Multi-Framework Roadmap</h3>
-      <p>
-        React (14 live adapted components; reused by Next.js) today. Native Vue/Nuxt, Svelte,
-        Angular, and SolidJS adapters planned next over the same registry contracts.
-      </p>
-    </div>
+    <FrameworkGrid />
   </section>
 </BaseLayout>

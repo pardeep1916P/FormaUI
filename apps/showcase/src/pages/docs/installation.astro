@@ -1,0 +1,66 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import FrameworkGrid from '@/components/FrameworkGrid.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const tokensImport = `/* 1. Import single-source CSS tokens & compiled component styles */
+import '@formaui/tokens/css';
+import '@formaui/styles/css';`;
+
+const cliPlan = `# Planned CLI installer (Phase 4)
+npx formaui init
+npx formaui add button dialog`;
+---
+
+<DocsLayout
+  title="Installation"
+  description="How to install dependencies and structure your app. Pick your framework below."
+  section="Docs"
+  toc={[
+    { id: 'frameworks', label: 'Frameworks' },
+    { id: 'styles', label: 'Styles & Tokens' },
+    { id: 'react', label: 'React' },
+    { id: 'nextjs', label: 'Next.js' },
+    { id: 'planned', label: 'Other Frameworks' },
+  ]}
+>
+  <section class="docs-section" id="frameworks">
+    <h2>Pick a framework</h2>
+    <FrameworkGrid hrefPrefix="" />
+  </section>
+
+  <section class="docs-section" id="styles">
+    <h2>Styles &amp; Tokens</h2>
+    <p>
+      Import the compiled CSS bundles directly — no Tailwind CSS or Sass required in your app.
+    </p>
+    <CodeBlock code={tokensImport} lang="css" filename="app.css / main.tsx" />
+  </section>
+
+  <section class="docs-section" id="react">
+    <h2>React</h2>
+    <p>14 components are adapted and live in this preview (TypeScript + AST-generated JavaScript).</p>
+    <CodeBlock code="npm install radix-ui lucide-react" lang="bash" filename="Terminal" />
+    <div style="margin-top: 0.75rem;">
+      <CodeBlock code={cliPlan} lang="bash" filename="Planned CLI" />
+    </div>
+  </section>
+
+  <section class="docs-section" id="nextjs">
+    <h2>Next.js</h2>
+    <p>
+      Next.js reuses the React components directly. Interactive components include{' '}
+      <code>'use client'</code> at the top of the file for App Router compatibility.
+    </p>
+  </section>
+
+  <section class="docs-section" id="planned">
+    <h2 id="vue">Vue / Nuxt, Svelte / SvelteKit, Angular &amp; SolidJS</h2>
+    <p id="nuxt">
+      Native adapters for <strong id="svelte">Vue</strong>, <strong id="sveltekit">Nuxt</strong>,{' '}
+      <strong id="angular">Svelte</strong>, <strong id="solid">SvelteKit</strong>,{' '}
+      <strong>Angular</strong>, and <strong>SolidJS</strong> are scheduled for Phase 3 over the same{' '}
+      <code>--ui-*</code> CSS custom properties and BEM contracts.
+    </p>
+  </section>
+</DocsLayout>

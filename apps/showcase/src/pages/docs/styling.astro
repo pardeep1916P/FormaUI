@@ -2,8 +2,6 @@
 import DocsLayout from '@/layouts/DocsLayout.astro';
 import CodeBlock from '@/components/CodeBlock.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
 const bemExample = `.ui-button {
   display: inline-flex;
   align-items: center;
@@ -40,8 +38,6 @@ const optionalTailwind = `/* Optional Tailwind CSS v4 bridge (never required) */
   title="Styling (SCSS & BEM)"
   description="Author in modular SCSS with strict .ui-* BEM naming and --ui-* CSS custom properties. Distribute plain compiled CSS."
   section="Docs"
-  prev={{ label: 'Architecture', href: `${base}/docs/architecture/` }}
-  next={{ label: 'Multi-Framework', href: `${base}/docs/frameworks/` }}
   toc={[
     { id: 'bem', label: 'BEM Convention' },
     { id: 'distribution', label: 'Standalone CSS' },
