@@ -26,7 +26,9 @@ export function Dialog(props: DialogProps) {
 
   return (
     <dialog
-      ref={dialogEl}
+      ref={(el) => {
+        dialogEl = el;
+      }}
       data-slot="dialog-content"
       aria-labelledby={props.title ? titleId : undefined}
       aria-describedby={props.description ? descId : undefined}

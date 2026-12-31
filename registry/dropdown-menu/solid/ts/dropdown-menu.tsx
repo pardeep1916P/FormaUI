@@ -37,7 +37,12 @@ export function DropdownMenu(props: DropdownMenuProps) {
   });
 
   return (
-    <div ref={rootEl} style={{ position: 'relative', display: 'inline-block' }}>
+    <div
+      ref={(el) => {
+        rootEl = el;
+      }}
+      style={{ position: 'relative', display: 'inline-block' }}
+    >
       {props.trigger({ toggle: () => setOpen((v) => !v), open: open() })}
       <Show when={open()}>
         <div

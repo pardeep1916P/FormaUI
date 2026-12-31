@@ -30,7 +30,12 @@ export interface TabItem {
       </div>
       @for (tab of tabs(); track tab.value) {
         @if (active() === tab.value) {
-          <div role="tabpanel" data-slot="tabs-content" data-state="active" class="ui-tabs__content">
+          <div
+            role="tabpanel"
+            data-slot="tabs-content"
+            data-state="active"
+            class="ui-tabs__content"
+          >
             <div class="ui-card" style="padding: 1rem">{{ tab.content }}</div>
           </div>
         }
