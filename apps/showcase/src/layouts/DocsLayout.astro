@@ -2,20 +2,27 @@
 import BaseLayout from './BaseLayout.astro';
 import { SHOWCASE_COMPONENTS } from '../data/components';
 
+export interface TocItem {
+  id: string;
+  label: string;
+  depth?: 2 | 3;
+}
+
 interface Props {
   title: string;
   description?: string;
   currentPath: string;
+  toc?: TocItem[];
 }
 
-const { title, description, currentPath } = Astro.props;
+const { title, description, currentPath, toc = [] } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 ---
 
 <BaseLayout title={title} description={description} currentPath={currentPath}>
-  <div class="sc-docs">
+  <div class:list={['sc-docs', toc.length > 0 && 'sc-docs--with-toc']}>
     <aside class="sc-sidebar" aria-label="Documentation navigation">
       <div class="sc-sidebar__group">
         <p class="sc-sidebar__heading">Overview</p>
@@ -58,8 +65,61 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         </span>
       </div>
     </aside>
+
     <article class="sc-docs__article">
       <slot />
     </article>
+
+    {toc.length > 0 && (
+      <aside class="sc-toc" aria-label="On this page">
+        <p class="sc-toc__heading">On This Page</p>
+        <nav class="sc-toc__nav">
+          {toc.map((item, idx) => (
+            <a
+              href={`#${item.id}`}
+              class:list={['sc-toc__link', item.depth === 3 && 'sc-toc__link--nested']}
+              data-toc-link={item.id}
+              aria-current={idx === 0 ? 'location' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </aside>
+    )}
   </div>
+
+  {toc.length > 0 && (
+    <script is:inline>
+      const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+      const ids = tocLinks.map((link) => link.getAttribute('data-toc-link')).filter(Boolean);
+      const targets = ids.map((id) => document.getElementById(id)).filter(Boolean);
+
+      if (targets.length > 0 && 'IntersectionObserver' in window) {
+        const setCurrent = (activeId) => {
+          tocLinks.forEach((link) => {
+            if (link.getAttribute('data-toc-link') === activeId) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              setCurrent(visible[0].target.id);
+            }
+          },
+          { rootMargin: '-80px 0px -65% 0px', threshold: 0.1 },
+        );
+
+        targets.forEach((el) => observer.observe(el));
+      }
+    </script>
+  )}
 </BaseLayout>

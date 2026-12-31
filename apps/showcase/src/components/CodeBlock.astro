@@ -1,0 +1,30 @@
+---
+import { Code } from 'astro:components';
+import CopyButton from './CopyButton.astro';
+
+interface Props {
+  code: string;
+  lang?: 'tsx' | 'vue' | 'bash' | 'ts' | 'css' | 'html';
+  filename?: string;
+  id: string;
+}
+
+const { code, lang = 'tsx', filename, id } = Astro.props;
+---
+
+<div class="sc-code-block">
+  {filename && (
+    <div class="sc-demo__code-header">
+      <span>{filename}</span>
+      <CopyButton target={id} />
+    </div>
+  )}
+  <div class="sc-code-surface" id={id}>
+    <Code
+      code={code}
+      lang={lang}
+      themes={{ light: 'github-light', dark: 'github-dark' }}
+      defaultColor="light"
+    />
+  </div>
+</div>

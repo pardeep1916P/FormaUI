@@ -1,7 +1,10 @@
 ---
-import DocsLayout from '../../layouts/DocsLayout.astro';
+import DocsLayout, { type TocItem } from '../../layouts/DocsLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
 import CopyButton from '../../components/CopyButton.astro';
+import PageActions from '../../components/PageActions.astro';
 import { SHOWCASE_COMPONENTS, type ComponentShowcaseMeta } from '../../data/components';
+import { buildComponentMarkdown } from '../../data/markdown';
 import ReactButtonPreview, {
   type ButtonExample,
 } from '../../previews/button/react/ButtonPreview';
@@ -32,6 +35,21 @@ const { component } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://pardeep1916p.github.io';
+const pageUrl = `${site}${base}components/${component.slug}/`;
+const markdown = buildComponentMarkdown(component, pageUrl);
+
+const toc: TocItem[] = [
+  { id: 'installation', label: 'Installation' },
+  { id: 'usage', label: 'Usage' },
+  { id: 'examples', label: 'Examples' },
+  ...component.examples.map((ex) => ({ id: ex.id, label: ex.title, depth: 3 as const })),
+  { id: 'api-reference', label: 'API Reference' },
+  { id: 'framework-differences', label: 'Framework Differences' },
+  { id: 'accessibility', label: 'Accessibility' },
+  { id: 'styling-hooks', label: 'Styling Hooks' },
+  { id: 'provenance', label: 'Provenance' },
+];
 
 const currentIndex = SHOWCASE_COMPONENTS.findIndex((item) => item.slug === component.slug);
 const prevComponent = currentIndex > 0 ? SHOWCASE_COMPONENTS[currentIndex - 1] : undefined;
@@ -45,17 +63,24 @@ const nextComponent =
   title={`${component.name} — FormaUI`}
   description={component.summary}
   currentPath={`/components/${component.slug}`}
+  toc={toc}
 >
   <nav class="sc-breadcrumb" aria-label="Breadcrumb">
     <a href={`${base}components/`}>Components</a>
     <span aria-hidden="true">/</span>
     <span>{component.name}</span>
   </nav>
-  <div class="sc-docs__title-row">
-    <h1 class="sc-h1">{component.name}</h1>
-    <span class="sc-badge">{component.status}</span>
+
+  <div class="sc-docs__header">
+    <div>
+      <div class="sc-docs__title-row">
+        <h1 class="sc-h1">{component.name}</h1>
+        <span class="sc-badge">{component.status}</span>
+      </div>
+      <p class="sc-lead">{component.summary}</p>
+    </div>
+    <PageActions title={component.name} markdown={markdown} pageUrl={pageUrl} />
   </div>
-  <p class="sc-lead">{component.summary}</p>
 
   <!-- Primary hero demo -->
   <section class="sc-demo" data-demo-card aria-label={`${component.name} preview and code`}>
@@ -124,24 +149,26 @@ const nextComponent =
       hidden
     >
       <div data-fw-pane="react">
-        <div class="sc-demo__code-header">
-          <span>{component.name}Demo.tsx</span>
-          <CopyButton target="hero-code-react" />
-        </div>
-        <pre class="sc-code"><code id="hero-code-react">{component.heroReactCode}</code></pre>
+        <CodeBlock
+          id="hero-code-react"
+          code={component.heroReactCode}
+          lang="tsx"
+          filename={`${component.name}Demo.tsx`}
+        />
       </div>
       <div data-fw-pane="vue3" hidden>
-        <div class="sc-demo__code-header">
-          <span>{component.name}Demo.vue</span>
-          <CopyButton target="hero-code-vue3" />
-        </div>
-        <pre class="sc-code"><code id="hero-code-vue3">{component.heroVueCode}</code></pre>
+        <CodeBlock
+          id="hero-code-vue3"
+          code={component.heroVueCode}
+          lang="vue"
+          filename={`${component.name}Demo.vue`}
+        />
       </div>
     </div>
   </section>
 
   <!-- Installation -->
-  <h2 class="sc-h2">Installation</h2>
+  <h2 id="installation" class="sc-h2">Installation</h2>
   <p class="sc-example-desc">Planned CLI command concept (CLI not yet published).</p>
   <div class="sc-command">
     <div class="sc-command__left">
@@ -166,28 +193,20 @@ const nextComponent =
   </div>
 
   <!-- Usage -->
-  <h2 class="sc-h2">Usage</h2>
+  <h2 id="usage" class="sc-h2">Usage</h2>
   <div class="sc-demo">
     <div data-fw-pane="react">
-      <div class="sc-demo__code-header">
-        <span>React</span>
-        <CopyButton target="usage-code-react" />
-      </div>
-      <pre class="sc-code"><code id="usage-code-react">{component.usageReact}</code></pre>
+      <CodeBlock id="usage-code-react" code={component.usageReact} lang="tsx" filename="React" />
     </div>
     <div data-fw-pane="vue3" hidden>
-      <div class="sc-demo__code-header">
-        <span>Vue 3</span>
-        <CopyButton target="usage-code-vue3" />
-      </div>
-      <pre class="sc-code"><code id="usage-code-vue3">{component.usageVue}</code></pre>
+      <CodeBlock id="usage-code-vue3" code={component.usageVue} lang="vue" filename="Vue 3" />
     </div>
   </div>
 
   <!-- Examples -->
-  <h2 class="sc-h2">Examples</h2>
+  <h2 id="examples" class="sc-h2">Examples</h2>
   {component.examples.map((ex) => (
-    <section id={ex.id}>
+    <section id={ex.id} class="sc-example-section">
       <h3 class="sc-h3">{ex.title}</h3>
       <p class="sc-example-desc">{ex.description}</p>
       <div class="sc-demo" data-demo-card>
@@ -270,18 +289,20 @@ const nextComponent =
           hidden
         >
           <div data-fw-pane="react">
-            <div class="sc-demo__code-header">
-              <span>{`${component.name}-${ex.id}.tsx`}</span>
-              <CopyButton target={`${ex.id}-code-react`} />
-            </div>
-            <pre class="sc-code"><code id={`${ex.id}-code-react`}>{ex.reactCode}</code></pre>
+            <CodeBlock
+              id={`${ex.id}-code-react`}
+              code={ex.reactCode}
+              lang="tsx"
+              filename={`${component.name}-${ex.id}.tsx`}
+            />
           </div>
           <div data-fw-pane="vue3" hidden>
-            <div class="sc-demo__code-header">
-              <span>{`${component.name}-${ex.id}.vue`}</span>
-              <CopyButton target={`${ex.id}-code-vue3`} />
-            </div>
-            <pre class="sc-code"><code id={`${ex.id}-code-vue3`}>{ex.vueCode}</code></pre>
+            <CodeBlock
+              id={`${ex.id}-code-vue3`}
+              code={ex.vueCode}
+              lang="vue"
+              filename={`${component.name}-${ex.id}.vue`}
+            />
           </div>
         </div>
       </div>
@@ -289,7 +310,7 @@ const nextComponent =
   ))}
 
   <!-- API Reference -->
-  <h2 class="sc-h2">API reference</h2>
+  <h2 id="api-reference" class="sc-h2">API reference</h2>
   <div class="sc-table-wrap">
     <table class="sc-table">
       <thead>
@@ -313,21 +334,21 @@ const nextComponent =
     </table>
   </div>
 
-  <h2 class="sc-h2">Framework differences</h2>
+  <h2 id="framework-differences" class="sc-h2">Framework differences</h2>
   <ul class="sc-list">
     {component.frameworkDifferences.map((item) => (
       <li>{item}</li>
     ))}
   </ul>
 
-  <h2 class="sc-h2">Accessibility</h2>
+  <h2 id="accessibility" class="sc-h2">Accessibility</h2>
   <ul class="sc-list">
     {component.accessibility.map((item) => (
       <li>{item}</li>
     ))}
   </ul>
 
-  <h2 class="sc-h2">Styling hooks</h2>
+  <h2 id="styling-hooks" class="sc-h2">Styling hooks</h2>
   <div class="sc-grid">
     <div class="sc-card">
       <h3>Classes</h3>
@@ -347,7 +368,7 @@ const nextComponent =
     </div>
   </div>
 
-  <h2 class="sc-h2">Provenance</h2>
+  <h2 id="provenance" class="sc-h2">Provenance</h2>
   <p class="sc-example-desc">{component.provenance}</p>
 
   <nav class="sc-pager" aria-label="Component pagination">
@@ -366,7 +387,6 @@ const nextComponent =
   </nav>
 
   <script is:inline>
-    // Per-card Preview / Code tab switching
     document.querySelectorAll('[data-demo-card]').forEach((card) => {
       const tabs = Array.from(card.querySelectorAll('[role="tab"]'));
       const selectTab = (target) => {
@@ -398,7 +418,6 @@ const nextComponent =
       });
     });
 
-    // Global synced React / Vue 3 switcher
     const fwButtons = Array.from(document.querySelectorAll('[data-fw]'));
     const fwPanes = Array.from(document.querySelectorAll('[data-fw-pane]'));
     const applyFramework = (fw) => {

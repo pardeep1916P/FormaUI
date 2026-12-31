@@ -1,11 +1,19 @@
 ---
-import DocsLayout from '../layouts/DocsLayout.astro';
+import DocsLayout, { type TocItem } from '../layouts/DocsLayout.astro';
+import PageActions from '../components/PageActions.astro';
 import {
   COLOR_TOKENS,
   RADIUS_TOKENS,
   SHADOW_TOKENS,
   SPACE_TOKENS,
 } from '@formaui/core';
+import { buildGenericPageMarkdown } from '../data/markdown';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://pardeep1916p.github.io';
+const pageUrl = `${site}${base}tokens/`;
 
 const spaceWidths: Record<string, string> = {
   '--fu-space-1': '0.5rem',
@@ -16,20 +24,57 @@ const spaceWidths: Record<string, string> = {
   '--fu-space-6': '3rem',
   '--fu-space-8': '4rem',
 };
+
+const toc: TocItem[] = [
+  { id: 'colors', label: 'Semantic Colors' },
+  { id: 'spacing', label: 'Spacing Scale' },
+  { id: 'radii', label: 'Radii' },
+  { id: 'elevation', label: 'Elevation' },
+];
+
+const markdown = buildGenericPageMarkdown(
+  'Design Tokens',
+  'Semantic CSS custom properties powering FormaUI light and dark Zinc themes.',
+  [
+    {
+      heading: 'Semantic Colors',
+      body: Object.values(COLOR_TOKENS).map((t) => `- \`${t}\``).join('\n'),
+    },
+    {
+      heading: 'Spacing Scale',
+      body: Object.values(SPACE_TOKENS).map((t) => `- \`${t}\``).join('\n'),
+    },
+    {
+      heading: 'Radii',
+      body: Object.values(RADIUS_TOKENS).map((t) => `- \`${t}\``).join('\n'),
+    },
+    {
+      heading: 'Elevation',
+      body: Object.values(SHADOW_TOKENS).map((t) => `- \`${t}\``).join('\n'),
+    },
+  ],
+  pageUrl,
+);
 ---
 
 <DocsLayout
   title="Design Tokens — FormaUI"
   description="Semantic CSS custom properties powering FormaUI light and dark themes."
   currentPath="/tokens"
+  toc={toc}
 >
-  <h1 class="sc-h1">Design Tokens</h1>
-  <p class="sc-lead">
-    Authored in <code>packages/styles/src/scss/</code> and exposed as <code>--fu-*</code> custom
-    properties. Toggle the theme icon in the header to inspect light and dark Zinc surfaces live.
-  </p>
+  <div class="sc-docs__header">
+    <div>
+      <h1 class="sc-h1">Design Tokens</h1>
+      <p class="sc-lead">
+        Authored in <code>packages/styles/src/scss/</code> and exposed as <code>--fu-*</code> custom
+        properties. Toggle the theme icon in the header to inspect light and dark Zinc surfaces live.
+      </p>
+    </div>
+    <PageActions title="Design Tokens" markdown={markdown} pageUrl={pageUrl} />
+  </div>
 
-  <h2 class="sc-h2">Semantic colors</h2>
+  <h2 id="colors" class="sc-h2">Semantic colors</h2>
   <div class="sc-swatch-grid">
     {Object.values(COLOR_TOKENS).map((token) => (
       <div class="sc-swatch">
@@ -39,7 +84,7 @@ const spaceWidths: Record<string, string> = {
     ))}
   </div>
 
-  <h2 class="sc-h2">Spacing scale</h2>
+  <h2 id="spacing" class="sc-h2">Spacing scale</h2>
   <div class="sc-space-list">
     {Object.values(SPACE_TOKENS).map((token) => (
       <div class="sc-space-row">
@@ -53,7 +98,7 @@ const spaceWidths: Record<string, string> = {
     ))}
   </div>
 
-  <h2 class="sc-h2">Radii</h2>
+  <h2 id="radii" class="sc-h2">Radii</h2>
   <div class="sc-radius-grid">
     {Object.values(RADIUS_TOKENS).map((token) => (
       <div class="sc-radius-box" style={`border-radius: var(${token});`}>
@@ -62,7 +107,7 @@ const spaceWidths: Record<string, string> = {
     ))}
   </div>
 
-  <h2 class="sc-h2">Elevation</h2>
+  <h2 id="elevation" class="sc-h2">Elevation</h2>
   <div class="sc-grid">
     {Object.values(SHADOW_TOKENS).map((token) => (
       <div class="sc-card" style={`box-shadow: var(${token});`}>

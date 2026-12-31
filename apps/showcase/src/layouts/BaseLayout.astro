@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import SearchDialog from '../components/SearchDialog.astro';
 import { SHOWCASE_COMPONENTS } from '../data/components';
 
 interface Props {
@@ -72,6 +73,7 @@ const navItems = [
           </nav>
         </div>
         <div class="sc-header__right">
+          <SearchDialog />
           <a
             class="sc-icon-btn"
             href="https://github.com/pardeep1916P/FormaUI"
@@ -252,14 +254,7 @@ const navItems = [
           try {
             await navigator.clipboard.writeText(text);
           } catch {
-            const area = document.createElement('textarea');
-            area.value = text;
-            area.style.position = 'fixed';
-            area.style.opacity = '0';
-            document.body.appendChild(area);
-            area.select();
-            document.execCommand('copy');
-            document.body.removeChild(area);
+            return;
           }
           btn.setAttribute('data-copied', 'true');
           btn.setAttribute('aria-label', 'Copied');

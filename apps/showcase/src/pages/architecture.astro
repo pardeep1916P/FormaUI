@@ -1,19 +1,61 @@
 ---
-import DocsLayout from '../layouts/DocsLayout.astro';
+import DocsLayout, { type TocItem } from '../layouts/DocsLayout.astro';
+import PageActions from '../components/PageActions.astro';
+import { buildGenericPageMarkdown } from '../data/markdown';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://pardeep1916p.github.io';
+const pageUrl = `${site}${base}architecture/`;
+
+const toc: TocItem[] = [
+  { id: 'dependency-direction', label: 'Dependency Direction' },
+  { id: 'workspace-boundaries', label: 'Workspace Boundaries' },
+];
+
+const markdown = buildGenericPageMarkdown(
+  'Architecture',
+  'One design system, multiple native implementations. Shared foundations never import React or Vue.',
+  [
+    {
+      heading: 'Dependency Direction',
+      body: '`packages/core` -> `packages/components/*/common` -> `react` & `vue3` -> `apps/showcase`',
+    },
+    {
+      heading: 'Workspace Boundaries',
+      body: [
+        '- `packages/core/` — Pure TypeScript tokens metadata, theme helpers, constants, `cx()`, ID/ARIA helpers, and SSR-safe focus utilities.',
+        '- `packages/styles/` — Dart Sass modules authoring Zinc light/dark themes compiled to standalone CSS.',
+        '- `packages/components/` — Each component separates `spec/`, `common/`, `react/`, `vue3/`, `styles/`, and `tests/`.',
+        '- `apps/showcase/` — Static Astro docs site hosted at `/FormaUI/`.',
+        '- `requirements/` — Product specifications (`00`–`10`).',
+        '- `.agent/` — Consolidated instructions, 12 skills, 6 workflows, and persistent context.',
+      ].join('\n'),
+    },
+  ],
+  pageUrl,
+);
 ---
 
 <DocsLayout
   title="Architecture — FormaUI"
   description="FormaUI monorepo boundaries, framework isolation, and styling flow."
   currentPath="/architecture"
+  toc={toc}
 >
-  <h1 class="sc-h1">Architecture</h1>
-  <p class="sc-lead">
-    One design system, multiple native implementations. Shared foundations never import React or
-    Vue, and consumers never need Sass or Tailwind CSS.
-  </p>
+  <div class="sc-docs__header">
+    <div>
+      <h1 class="sc-h1">Architecture</h1>
+      <p class="sc-lead">
+        One design system, multiple native implementations. Shared foundations never import React or
+        Vue, and consumers never need Sass or Tailwind CSS.
+      </p>
+    </div>
+    <PageActions title="Architecture" markdown={markdown} pageUrl={pageUrl} />
+  </div>
 
-  <h2 class="sc-h2">Dependency direction</h2>
+  <h2 id="dependency-direction" class="sc-h2">Dependency direction</h2>
   <div class="sc-flow" aria-label="Package dependency flow">
     <span class="sc-flow__node">packages/core</span>
     <span class="sc-flow__arrow" aria-hidden="true">→</span>
@@ -24,7 +66,7 @@ import DocsLayout from '../layouts/DocsLayout.astro';
     <span class="sc-flow__node">apps/showcase</span>
   </div>
 
-  <h2 class="sc-h2">Workspace boundaries</h2>
+  <h2 id="workspace-boundaries" class="sc-h2">Workspace boundaries</h2>
   <div class="sc-grid">
     <article class="sc-card">
       <h3><code>packages/core/</code></h3>
