@@ -1,4 +1,12 @@
-# FormaUI
+<p>
+  <a href="https://pardeep1916p.github.io/FormaUI/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./apps/showcase/public/logo-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./apps/showcase/public/logo-light.svg" />
+      <img alt="FormaUI" src="./apps/showcase/public/logo-light.svg" height="40" />
+    </picture>
+  </a>
+</p>
 
 An open-source, source-first, multi-framework UI design system providing native **React** and **Vue 3** components with shared design foundations, SCSS authoring, and standalone compiled CSS.
 

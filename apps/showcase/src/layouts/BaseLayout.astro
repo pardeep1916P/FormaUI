@@ -32,6 +32,7 @@ const navItems = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{title}</title>
     <script is:inline>
       try {
@@ -53,10 +54,11 @@ const navItems = [
         <div class="sc-header__left">
           <a class="sc-brand" href={base}>
             <span class="sc-brand__mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <rect x="2" y="2" width="16" height="5" rx="1.5" fill="currentColor" />
-                <rect x="2" y="9" width="10" height="5" rx="1.5" fill="currentColor" />
-                <rect x="2" y="16" width="5" height="2" rx="1" fill="currentColor" />
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="8" fill="var(--fu-color-primary)" />
+                <rect x="8" y="7.5" width="16" height="4.5" rx="1.5" fill="var(--fu-color-primary-fg)" />
+                <rect x="8" y="14" width="11.5" height="4.5" rx="1.5" fill="var(--fu-color-primary-fg)" />
+                <rect x="8" y="20.5" width="5.5" height="4.5" rx="1.5" fill="var(--fu-color-primary-fg)" />
               </svg>
             </span>
             <span>FormaUI</span>
@@ -196,8 +198,16 @@ const navItems = [
     </main>
     <footer class="sc-footer">
       <div class="sc-footer__inner">
-        <span>
-          FormaUI · Open-source under <a href="https://github.com/pardeep1916P/FormaUI/blob/main/LICENSE">Apache-2.0</a> · Source on <a href="https://github.com/pardeep1916P/FormaUI">GitHub</a>.
+        <span class="sc-footer__brand">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="var(--fu-color-primary)" />
+            <rect x="8" y="7.5" width="16" height="4.5" rx="1.5" fill="var(--fu-color-primary-fg)" />
+            <rect x="8" y="14" width="11.5" height="4.5" rx="1.5" fill="var(--fu-color-primary-fg)" />
+            <rect x="8" y="20.5" width="5.5" height="4.5" rx="1.5" fill="var(--fu-color-primary-fg)" />
+          </svg>
+          <span>
+            FormaUI · Open-source under <a href="https://github.com/pardeep1916P/FormaUI/blob/main/LICENSE">Apache-2.0</a> · Source on <a href="https://github.com/pardeep1916P/FormaUI">GitHub</a>.
+          </span>
         </span>
         <span>One design system. Multiple native implementations.</span>
       </div>

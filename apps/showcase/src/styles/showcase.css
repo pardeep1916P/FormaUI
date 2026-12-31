@@ -1169,6 +1169,12 @@ html {
   gap: 0.75rem;
 }
 
+.sc-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .sc-footer a {
   color: var(--fu-color-fg);
   text-decoration: underline;
