@@ -9,6 +9,7 @@ export default tseslint.config(
       '**/node_modules/**',
       'registry/*/react/js/**',
       'registry/*/vue/js/**',
+      'registry/*/solid/js/**',
     ],
   },
   js.configs.recommended,
