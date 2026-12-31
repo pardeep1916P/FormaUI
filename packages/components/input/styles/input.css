@@ -1,8 +1,12 @@
+/* Visual proportions and states adapted from shadcn/ui new-york-v4 (MIT License).
+ * Reimplemented in standalone SCSS/CSS without Tailwind CSS dependencies.
+ */
 .fu-input-field {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 0.5rem;
   width: 100%;
+  min-width: 0;
 }
 .fu-input-field__label {
   display: inline-flex;
@@ -23,30 +27,51 @@
   font-size: var(--fu-text-sm);
   line-height: var(--fu-leading-tight);
   width: 100%;
+  min-width: 0;
   height: 2.25rem;
-  padding: var(--fu-space-1) var(--fu-space-3);
+  padding: 0.25rem 0.75rem;
+  font-size: 1rem;
   color: var(--fu-color-fg);
-  background-color: var(--fu-color-surface);
+  background-color: transparent;
   border: 1px solid var(--fu-color-border);
   border-radius: var(--fu-radius-md);
   box-shadow: var(--fu-shadow-sm);
-  transition: border-color var(--fu-duration-fast) var(--fu-ease-standard), box-shadow var(--fu-duration-fast) var(--fu-ease-standard);
+  transition: color var(--fu-duration-fast) var(--fu-ease-standard), border-color var(--fu-duration-fast) var(--fu-ease-standard), box-shadow var(--fu-duration-fast) var(--fu-ease-standard);
+}
+@media (min-width: 48rem) {
+  .fu-input-field__control {
+    font-size: var(--fu-text-sm);
+  }
+}
+.fu-input-field__control::selection {
+  background-color: var(--fu-color-primary);
+  color: var(--fu-color-primary-fg);
 }
 .fu-input-field__control::placeholder {
   color: var(--fu-color-fg-muted);
-  opacity: 0.8;
+  opacity: 0.85;
 }
-.fu-input-field__control:hover:not(:disabled):not(:focus-visible) {
-  border-color: var(--fu-color-border-strong);
+.fu-input-field__control::file-selector-button {
+  display: inline-flex;
+  height: 1.75rem;
+  border: 0;
+  background-color: transparent;
+  font-size: var(--fu-text-sm);
+  font-weight: var(--fu-font-medium);
+  color: var(--fu-color-fg);
+  margin-right: 0.5rem;
+  cursor: pointer;
 }
 .fu-input-field__control:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--fu-color-bg), 0 0 0 4px var(--fu-color-focus-ring);
-  border-color: var(--fu-color-border-strong);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fu-color-focus-ring) 38%, transparent);
+  border-color: var(--fu-color-focus-ring);
 }
 .fu-input-field__control:disabled {
+  pointer-events: none;
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.5;
   background-color: var(--fu-color-surface-muted);
 }
 .fu-input-field__control:read-only:not(:disabled) {
@@ -74,5 +99,7 @@
 }
 .fu-input-field--error .fu-input-field__control {
   border-color: var(--fu-color-error);
-  background-color: var(--fu-color-error-bg);
+}
+.fu-input-field--error .fu-input-field__control:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fu-color-error) 24%, transparent);
 }

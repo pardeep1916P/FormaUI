@@ -39,7 +39,7 @@
 
 ## Source provenance
 
-Original FormaUI implementation inspired by shadcn/ui input ergonomics and WAI-ARIA form labeling guidance. No upstream source files were copied. Licensed under Apache-2.0.
+Visual proportions, focus/invalid rings, responsive font sizing (`16px` mobile / `14px` desktop), and file-button styles are adapted from [shadcn/ui `new-york-v4`](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/input.tsx) (MIT License, Copyright (c) shadcn). Extended with integrated accessible `<label>`, description, and `role="alert"` error association in standalone SCSS/CSS with zero Tailwind CSS dependency. Project licensed under Apache-2.0.
 
 ## Known limitations
 

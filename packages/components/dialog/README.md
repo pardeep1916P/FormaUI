@@ -34,7 +34,7 @@
 
 ## Source provenance
 
-Original FormaUI implementation inspired by shadcn/ui compound dialog anatomy and WAI-ARIA modal dialog guidelines, built on native HTML `<dialog>`. No upstream source files were copied. Licensed under Apache-2.0.
+Compound anatomy, spacing, backdrop dim, close button, and responsive footer layout are adapted from [shadcn/ui `new-york-v4`](https://github.com/shadcn-ui/ui) (MIT License, Copyright (c) shadcn). Reimplemented on native HTML `<dialog>` (`showModal()`/`close()`) with standalone SCSS/CSS — zero Radix UI or Tailwind CSS dependencies. Project licensed under Apache-2.0.
 
 ## Known limitations
 

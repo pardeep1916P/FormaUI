@@ -6,6 +6,9 @@
   }
 }
 
+/* Visual proportions and states adapted from shadcn/ui new-york-v4 (MIT License).
+ * Reimplemented in standalone SCSS/CSS without Tailwind CSS or Radix UI dependencies.
+ */
 .#{ab.$prefix}-button {
   @include ab.control-base;
 
@@ -19,6 +22,7 @@
   border-radius: ab.token('radius-md');
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   user-select: none;
   text-decoration: none;
   transition:
@@ -26,35 +30,44 @@
     border-color ab.token('duration-fast') ab.token('ease-standard'),
     color ab.token('duration-fast') ab.token('ease-standard'),
     box-shadow ab.token('duration-fast') ab.token('ease-standard'),
-    transform 80ms ab.token('ease-standard'),
     opacity ab.token('duration-fast') ab.token('ease-standard');
+
+  svg {
+    pointer-events: none;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
 
   &:focus-visible {
     @include ab.focus-ring;
   }
 
-  &:active:not(:disabled) {
-    transform: scale(0.985);
-  }
-
   &:disabled {
+    pointer-events: none;
     cursor: not-allowed;
     opacity: 0.5;
   }
 
   &--sm {
-    min-height: ab.$control-height-sm;
+    height: ab.$control-height-sm;
+    gap: 0.375rem;
     padding: 0 ab.token('space-3');
     font-size: ab.token('text-xs');
+
+    svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
   }
 
   &--md {
-    min-height: ab.$control-height-md;
+    height: ab.$control-height-md;
     padding: 0 ab.token('space-4');
   }
 
   &--lg {
-    min-height: ab.$control-height-lg;
+    height: 2.5rem;
     padding: 0 ab.token('space-6');
     font-size: ab.token('text-sm');
   }
@@ -71,7 +84,7 @@
     box-shadow: ab.token('shadow-sm');
 
     &:hover:not(:disabled) {
-      background-color: ab.token('color-primary-hover');
+      background-color: color-mix(in srgb, #{ab.token('color-primary')} 90%, transparent);
     }
   }
 
@@ -81,19 +94,19 @@
     box-shadow: ab.token('shadow-sm');
 
     &:hover:not(:disabled) {
-      background-color: ab.token('color-secondary-hover');
+      background-color: color-mix(in srgb, #{ab.token('color-secondary')} 80%, transparent);
     }
   }
 
   &--outline {
-    background-color: ab.token('color-surface');
+    background-color: ab.token('color-bg');
     border-color: ab.token('color-border');
     color: ab.token('color-fg');
     box-shadow: ab.token('shadow-sm');
 
     &:hover:not(:disabled) {
-      background-color: ab.token('color-surface-muted');
-      border-color: ab.token('color-border-strong');
+      background-color: ab.token('color-accent');
+      color: ab.token('color-accent-fg');
     }
   }
 
@@ -102,7 +115,8 @@
     color: ab.token('color-fg');
 
     &:hover:not(:disabled) {
-      background-color: ab.token('color-surface-muted');
+      background-color: ab.token('color-accent');
+      color: ab.token('color-accent-fg');
     }
   }
 
@@ -112,15 +126,20 @@
     box-shadow: ab.token('shadow-sm');
 
     &:hover:not(:disabled) {
-      background-color: ab.token('color-destructive-hover');
+      background-color: color-mix(in srgb, #{ab.token('color-destructive')} 90%, transparent);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px color-mix(in srgb, #{ab.token('color-destructive')} 30%, transparent);
     }
   }
 
   &--link {
     background-color: transparent;
-    color: ab.token('color-fg');
+    color: ab.token('color-primary');
     padding-inline: ab.token('space-1');
-    text-underline-offset: 0.25em;
+    height: auto;
+    text-underline-offset: 4px;
 
     &:hover:not(:disabled) {
       text-decoration: underline;
@@ -138,12 +157,12 @@
   }
 
   &__spinner {
-    width: 0.875em;
-    height: 0.875em;
-    border: 1.75px solid currentColor;
+    width: 0.9375rem;
+    height: 0.9375rem;
+    border: 2px solid currentColor;
     border-right-color: transparent;
     border-radius: ab.token('radius-full');
-    animation: fu-button-spin 0.65s linear infinite;
+    animation: fu-button-spin 0.7s linear infinite;
 
     @include ab.reduced-motion {
       animation: none;
@@ -153,9 +172,5 @@
 
   @include ab.reduced-motion {
     transition: none;
-
-    &:active:not(:disabled) {
-      transform: none;
-    }
   }
 }

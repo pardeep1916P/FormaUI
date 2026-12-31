@@ -38,7 +38,7 @@
 
 ## Source provenance
 
-Original FormaUI implementation inspired by shadcn/ui checkbox visuals and WAI-ARIA tri-state checkbox semantics. No upstream source files were copied. Licensed under Apache-2.0.
+Visual proportions and checked/focus states are adapted from [shadcn/ui `new-york-v4`](https://github.com/shadcn-ui/ui) (MIT License, Copyright (c) shadcn). Reimplemented on native `<input type="checkbox">` semantics with tri-state `indeterminate` support and standalone SCSS/CSS — zero Radix UI or Tailwind CSS dependencies. Project licensed under Apache-2.0.
 
 ## Known limitations
 

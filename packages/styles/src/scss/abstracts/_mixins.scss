@@ -1,10 +1,9 @@
 @use 'functions' as fn;
 
 @mixin focus-ring {
-  outline: none;
-  box-shadow:
-    0 0 0 2px fn.token('color-bg'),
-    0 0 0 4px fn.token('color-focus-ring');
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #{fn.token('color-focus-ring')} 38%, transparent);
 }
 
 @mixin sr-only {

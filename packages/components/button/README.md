@@ -34,7 +34,7 @@
 
 ## Source provenance
 
-Original FormaUI implementation inspired by shadcn/ui button variant/size ergonomics and WAI-ARIA button guidelines. No upstream shadcn/ui or shadcn-vue source files were copied. Licensed under Apache-2.0.
+Visual proportions, spacing, and variant states are adapted from [shadcn/ui `new-york-v4`](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/button.tsx) (MIT License, Copyright (c) shadcn). Reimplemented in FormaUI standalone SCSS/CSS with native React and Vue 3 — zero Tailwind CSS, `class-variance-authority`, or Radix UI dependencies. Project licensed under Apache-2.0.
 
 ## Known limitations
 
