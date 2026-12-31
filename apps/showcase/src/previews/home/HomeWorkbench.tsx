@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from '@formaui/dialog/react';
 import { Input } from '@formaui/input/react';
+import { Check, Download, Mail, Plus, Trash2 } from 'lucide-react';
 
 export default function HomeWorkbench() {
   const [email, setEmail] = useState('');
@@ -75,10 +76,12 @@ export default function HomeWorkbench() {
             error={!terms ? 'Required to continue.' : false}
           />
           <Button type="submit" variant="primary">
+            <Mail aria-hidden="true" />
             Create account
           </Button>
           {submitted && (
             <p className="sc-tile__status" role="status">
+              <Check size={14} aria-hidden="true" />
               Account preview submitted for {email}.
             </p>
           )}
@@ -89,35 +92,39 @@ export default function HomeWorkbench() {
         <div className="sc-tile__header">
           <h2 className="sc-tile__title">Button system</h2>
           <p className="sc-tile__desc">
-            Six variants, four sizes, accessible focus rings, and loading state.
+            Six variants, four sizes, icon support, focus halos, and loading state.
           </p>
         </div>
         <div className="sc-preview-stack">
           <div>
             <p className="sc-preview-label">Variants</p>
-            <div className="sc-preview-row">
+            <div className="sc-preview-row sc-preview-row--start">
               <Button variant="primary">Primary</Button>
               <Button variant="secondary">Secondary</Button>
               <Button variant="outline">Outline</Button>
               <Button variant="ghost">Ghost</Button>
-              <Button variant="destructive">Destructive</Button>
+              <Button variant="destructive">
+                <Trash2 aria-hidden="true" />
+                Delete
+              </Button>
               <Button variant="link">Link</Button>
             </div>
           </div>
           <div>
-            <p className="sc-preview-label">Sizes &amp; states</p>
-            <div className="sc-preview-row">
+            <p className="sc-preview-label">Sizes &amp; icons</p>
+            <div className="sc-preview-row sc-preview-row--start">
               <Button size="sm" variant="outline">
                 Small
               </Button>
               <Button size="md" variant="outline">
-                Default
+                <Download aria-hidden="true" />
+                Export
               </Button>
               <Button size="lg" variant="outline">
                 Large
               </Button>
               <Button size="icon" variant="outline" aria-label="Add item">
-                +
+                <Plus aria-hidden="true" />
               </Button>
               <Button loading={saving} loadingLabel="Saving changes" onClick={handleSavePulse}>
                 {saving ? 'Saving' : 'Test loading'}
@@ -171,7 +178,7 @@ export default function HomeWorkbench() {
         <p className="sc-tile__desc">
           Current profile name: <strong>{profileName}</strong>
         </p>
-        <div className="sc-preview-row">
+        <div className="sc-preview-row sc-preview-row--start">
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger className="fu-button fu-button--primary fu-button--md">
               Edit profile

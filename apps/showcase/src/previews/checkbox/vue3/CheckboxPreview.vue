@@ -2,6 +2,17 @@
 import { computed, ref } from 'vue';
 import { Checkbox } from '@formaui/checkbox/vue3';
 
+export type CheckboxExample = 'demo' | 'indeterminate' | 'validation' | 'disabled';
+
+withDefaults(
+  defineProps<{
+    example?: CheckboxExample;
+  }>(),
+  {
+    example: 'demo',
+  },
+);
+
 const itemOne = ref(true);
 const itemTwo = ref(false);
 const accepted = ref(false);
@@ -16,7 +27,7 @@ function toggleAll(next: boolean): void {
 </script>
 
 <template>
-  <div class="sc-preview-stack">
+  <div v-if="example === 'indeterminate'" class="sc-preview-stack sc-preview-stack--narrow">
     <Checkbox
       label="Select all notifications"
       description="Demonstrates checked, unchecked, and indeterminate states."
@@ -26,13 +37,27 @@ function toggleAll(next: boolean): void {
     />
     <Checkbox v-model="itemOne" label="Release announcements" />
     <Checkbox v-model="itemTwo" label="Security advisories" />
+  </div>
+
+  <div v-else-if="example === 'validation'" class="sc-preview-stack sc-preview-stack--narrow">
     <Checkbox
       v-model="accepted"
       label="Accept terms of use"
       required
       :error="!accepted ? 'Please accept the terms before continuing.' : false"
     />
+  </div>
+
+  <div v-else-if="example === 'disabled'" class="sc-preview-stack sc-preview-stack--narrow">
     <Checkbox label="Disabled unchecked" disabled />
     <Checkbox label="Disabled checked" default-checked disabled />
+  </div>
+
+  <div v-else class="sc-preview-stack sc-preview-stack--narrow">
+    <Checkbox
+      label="Accept terms and conditions"
+      description="You agree to our terms of service and privacy policy."
+      default-checked
+    />
   </div>
 </template>

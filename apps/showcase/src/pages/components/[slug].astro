@@ -1,13 +1,20 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
+import CopyButton from '../../components/CopyButton.astro';
 import { SHOWCASE_COMPONENTS, type ComponentShowcaseMeta } from '../../data/components';
-import ReactButtonPreview from '../../previews/button/react/ButtonPreview';
+import ReactButtonPreview, {
+  type ButtonExample,
+} from '../../previews/button/react/ButtonPreview';
 import VueButtonPreview from '../../previews/button/vue3/ButtonPreview.vue';
-import ReactInputPreview from '../../previews/input/react/InputPreview';
+import ReactInputPreview, { type InputExample } from '../../previews/input/react/InputPreview';
 import VueInputPreview from '../../previews/input/vue3/InputPreview.vue';
-import ReactCheckboxPreview from '../../previews/checkbox/react/CheckboxPreview';
+import ReactCheckboxPreview, {
+  type CheckboxExample,
+} from '../../previews/checkbox/react/CheckboxPreview';
 import VueCheckboxPreview from '../../previews/checkbox/vue3/CheckboxPreview.vue';
-import ReactDialogPreview from '../../previews/dialog/react/DialogPreview';
+import ReactDialogPreview, {
+  type DialogExample,
+} from '../../previews/dialog/react/DialogPreview';
 import VueDialogPreview from '../../previews/dialog/vue3/DialogPreview.vue';
 
 export function getStaticPaths() {
@@ -25,6 +32,13 @@ const { component } = Astro.props;
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+
+const currentIndex = SHOWCASE_COMPONENTS.findIndex((item) => item.slug === component.slug);
+const prevComponent = currentIndex > 0 ? SHOWCASE_COMPONENTS[currentIndex - 1] : undefined;
+const nextComponent =
+  currentIndex < SHOWCASE_COMPONENTS.length - 1
+    ? SHOWCASE_COMPONENTS[currentIndex + 1]
+    : undefined;
 ---
 
 <DocsLayout
@@ -37,93 +51,244 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     <span aria-hidden="true">/</span>
     <span>{component.name}</span>
   </nav>
-  <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-    <h1 class="sc-h1" style="margin:0;">{component.name}</h1>
+  <div class="sc-docs__title-row">
+    <h1 class="sc-h1">{component.name}</h1>
     <span class="sc-badge">{component.status}</span>
   </div>
   <p class="sc-lead">{component.summary}</p>
 
-  <section class="sc-demo" aria-label={`${component.name} preview and code`}>
+  <!-- Primary hero demo -->
+  <section class="sc-demo" data-demo-card aria-label={`${component.name} preview and code`}>
     <div class="sc-demo__toolbar">
       <div class="sc-tabs" role="tablist" aria-label="View mode">
         <button
-          id="tab-preview"
+          id="hero-tab-preview"
           class="sc-tab"
           type="button"
           role="tab"
           aria-selected="true"
-          aria-controls="panel-preview"
+          aria-controls="hero-panel-preview"
           tabindex="0"
         >
           Preview
         </button>
         <button
-          id="tab-code"
+          id="hero-tab-code"
           class="sc-tab"
           type="button"
           role="tab"
           aria-selected="false"
-          aria-controls="panel-code"
+          aria-controls="hero-panel-code"
           tabindex="-1"
         >
           Code
         </button>
       </div>
-      <div class="sc-fw-switch" role="group" aria-label="Framework">
-        <button type="button" class="sc-fw-btn" data-fw="react" aria-pressed="true">
-          React
-        </button>
-        <button type="button" class="sc-fw-btn" data-fw="vue3" aria-pressed="false">
-          Vue 3
-        </button>
-      </div>
-    </div>
-
-    <div id="panel-preview" class="sc-demo__canvas" role="tabpanel" aria-labelledby="tab-preview">
-      <div data-fw-pane="react">
-        {component.slug === 'button' && <ReactButtonPreview client:load />}
-        {component.slug === 'input' && <ReactInputPreview client:load />}
-        {component.slug === 'checkbox' && <ReactCheckboxPreview client:load />}
-        {component.slug === 'dialog' && <ReactDialogPreview client:load />}
-      </div>
-      <div data-fw-pane="vue3" hidden>
-        {component.slug === 'button' && <VueButtonPreview client:load />}
-        {component.slug === 'input' && <VueInputPreview client:load />}
-        {component.slug === 'checkbox' && <VueCheckboxPreview client:load />}
-        {component.slug === 'dialog' && <VueDialogPreview client:load />}
+      <div class="sc-demo__toolbar-right">
+        <div class="sc-fw-switch" role="group" aria-label="Framework">
+          <button type="button" class="sc-fw-btn" data-fw="react" aria-pressed="true">
+            React
+          </button>
+          <button type="button" class="sc-fw-btn" data-fw="vue3" aria-pressed="false">
+            Vue 3
+          </button>
+        </div>
       </div>
     </div>
 
     <div
-      id="panel-code"
+      id="hero-panel-preview"
+      class="sc-demo__canvas"
+      role="tabpanel"
+      aria-labelledby="hero-tab-preview"
+    >
+      <div data-fw-pane="react">
+        {component.slug === 'button' && <ReactButtonPreview client:load example="demo" />}
+        {component.slug === 'input' && <ReactInputPreview client:load example="demo" />}
+        {component.slug === 'checkbox' && <ReactCheckboxPreview client:load example="demo" />}
+        {component.slug === 'dialog' && <ReactDialogPreview client:load example="demo" />}
+      </div>
+      <div data-fw-pane="vue3" hidden>
+        {component.slug === 'button' && <VueButtonPreview client:load example="demo" />}
+        {component.slug === 'input' && <VueInputPreview client:load example="demo" />}
+        {component.slug === 'checkbox' && <VueCheckboxPreview client:load example="demo" />}
+        {component.slug === 'dialog' && <VueDialogPreview client:load example="demo" />}
+      </div>
+    </div>
+
+    <div
+      id="hero-panel-code"
       class="sc-demo__code-wrap"
       role="tabpanel"
-      aria-labelledby="tab-code"
+      aria-labelledby="hero-tab-code"
       hidden
     >
       <div data-fw-pane="react">
         <div class="sc-demo__code-header">
-          <span>{component.name}Example.tsx</span>
-          <button type="button" class="sc-copy-btn" data-copy-target="code-react">Copy</button>
+          <span>{component.name}Demo.tsx</span>
+          <CopyButton target="hero-code-react" />
         </div>
-        <pre class="sc-code"><code id="code-react">{component.reactCode}</code></pre>
+        <pre class="sc-code"><code id="hero-code-react">{component.heroReactCode}</code></pre>
       </div>
       <div data-fw-pane="vue3" hidden>
         <div class="sc-demo__code-header">
-          <span>{component.name}Example.vue</span>
-          <button type="button" class="sc-copy-btn" data-copy-target="code-vue3">Copy</button>
+          <span>{component.name}Demo.vue</span>
+          <CopyButton target="hero-code-vue3" />
         </div>
-        <pre class="sc-code"><code id="code-vue3">{component.vueCode}</code></pre>
+        <pre class="sc-code"><code id="hero-code-vue3">{component.heroVueCode}</code></pre>
       </div>
     </div>
   </section>
 
-  <h2 class="sc-h2">Installation (planned CLI concept)</h2>
+  <!-- Installation -->
+  <h2 class="sc-h2">Installation</h2>
+  <p class="sc-example-desc">Planned CLI command concept (CLI not yet published).</p>
   <div class="sc-command">
-    <code id="sc-install-cmd">{component.plannedCli}</code>
-    <button type="button" class="sc-copy-btn" data-copy-target="sc-install-cmd">Copy</button>
+    <div class="sc-command__left">
+      <svg
+        class="sc-command__icon"
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="4 17 10 11 4 5" />
+        <line x1="12" y1="19" x2="20" y2="19" />
+      </svg>
+      <code id="sc-install-cmd">{component.plannedCli}</code>
+    </div>
+    <CopyButton target="sc-install-cmd" label="Copy install command" />
   </div>
 
+  <!-- Usage -->
+  <h2 class="sc-h2">Usage</h2>
+  <div class="sc-demo">
+    <div data-fw-pane="react">
+      <div class="sc-demo__code-header">
+        <span>React</span>
+        <CopyButton target="usage-code-react" />
+      </div>
+      <pre class="sc-code"><code id="usage-code-react">{component.usageReact}</code></pre>
+    </div>
+    <div data-fw-pane="vue3" hidden>
+      <div class="sc-demo__code-header">
+        <span>Vue 3</span>
+        <CopyButton target="usage-code-vue3" />
+      </div>
+      <pre class="sc-code"><code id="usage-code-vue3">{component.usageVue}</code></pre>
+    </div>
+  </div>
+
+  <!-- Examples -->
+  <h2 class="sc-h2">Examples</h2>
+  {component.examples.map((ex) => (
+    <section id={ex.id}>
+      <h3 class="sc-h3">{ex.title}</h3>
+      <p class="sc-example-desc">{ex.description}</p>
+      <div class="sc-demo" data-demo-card>
+        <div class="sc-demo__toolbar">
+          <div class="sc-tabs" role="tablist" aria-label={`${ex.title} view mode`}>
+            <button
+              id={`${ex.id}-tab-preview`}
+              class="sc-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls={`${ex.id}-panel-preview`}
+              tabindex="0"
+            >
+              Preview
+            </button>
+            <button
+              id={`${ex.id}-tab-code`}
+              class="sc-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls={`${ex.id}-panel-code`}
+              tabindex="-1"
+            >
+              Code
+            </button>
+          </div>
+          <div class="sc-demo__toolbar-right">
+            <div class="sc-fw-switch" role="group" aria-label="Framework">
+              <button type="button" class="sc-fw-btn" data-fw="react" aria-pressed="true">
+                React
+              </button>
+              <button type="button" class="sc-fw-btn" data-fw="vue3" aria-pressed="false">
+                Vue 3
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          id={`${ex.id}-panel-preview`}
+          class="sc-demo__canvas"
+          role="tabpanel"
+          aria-labelledby={`${ex.id}-tab-preview`}
+        >
+          <div data-fw-pane="react">
+            {component.slug === 'button' && (
+              <ReactButtonPreview client:load example={ex.id as ButtonExample} />
+            )}
+            {component.slug === 'input' && (
+              <ReactInputPreview client:load example={ex.id as InputExample} />
+            )}
+            {component.slug === 'checkbox' && (
+              <ReactCheckboxPreview client:load example={ex.id as CheckboxExample} />
+            )}
+            {component.slug === 'dialog' && (
+              <ReactDialogPreview client:load example={ex.id as DialogExample} />
+            )}
+          </div>
+          <div data-fw-pane="vue3" hidden>
+            {component.slug === 'button' && (
+              <VueButtonPreview client:load example={ex.id as ButtonExample} />
+            )}
+            {component.slug === 'input' && (
+              <VueInputPreview client:load example={ex.id as InputExample} />
+            )}
+            {component.slug === 'checkbox' && (
+              <VueCheckboxPreview client:load example={ex.id as CheckboxExample} />
+            )}
+            {component.slug === 'dialog' && (
+              <VueDialogPreview client:load example={ex.id as DialogExample} />
+            )}
+          </div>
+        </div>
+        <div
+          id={`${ex.id}-panel-code`}
+          class="sc-demo__code-wrap"
+          role="tabpanel"
+          aria-labelledby={`${ex.id}-tab-code`}
+          hidden
+        >
+          <div data-fw-pane="react">
+            <div class="sc-demo__code-header">
+              <span>{`${component.name}-${ex.id}.tsx`}</span>
+              <CopyButton target={`${ex.id}-code-react`} />
+            </div>
+            <pre class="sc-code"><code id={`${ex.id}-code-react`}>{ex.reactCode}</code></pre>
+          </div>
+          <div data-fw-pane="vue3" hidden>
+            <div class="sc-demo__code-header">
+              <span>{`${component.name}-${ex.id}.vue`}</span>
+              <CopyButton target={`${ex.id}-code-vue3`} />
+            </div>
+            <pre class="sc-code"><code id={`${ex.id}-code-vue3`}>{ex.vueCode}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- API Reference -->
   <h2 class="sc-h2">API reference</h2>
   <div class="sc-table-wrap">
     <table class="sc-table">
@@ -183,41 +348,60 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   </div>
 
   <h2 class="sc-h2">Provenance</h2>
-  <p class="sc-lead">{component.provenance}</p>
+  <p class="sc-example-desc">{component.provenance}</p>
+
+  <nav class="sc-pager" aria-label="Component pagination">
+    {prevComponent ? (
+      <a class="sc-pager__link" href={`${base}components/${prevComponent.slug}/`}>
+        ← {prevComponent.name}
+      </a>
+    ) : (
+      <span />
+    )}
+    {nextComponent && (
+      <a class="sc-pager__link" href={`${base}components/${nextComponent.slug}/`}>
+        {nextComponent.name} →
+      </a>
+    )}
+  </nav>
 
   <script is:inline>
-    const modeTabs = Array.from(document.querySelectorAll('[role="tab"]'));
-    const selectModeTab = (target) => {
-      modeTabs.forEach((tab) => {
-        const active = tab === target;
-        tab.setAttribute('aria-selected', active ? 'true' : 'false');
-        tab.setAttribute('tabindex', active ? '0' : '-1');
-        const panelId = tab.getAttribute('aria-controls');
-        if (panelId) {
-          const panel = document.getElementById(panelId);
-          if (panel) panel.hidden = !active;
-        }
-      });
-    };
-    modeTabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => selectModeTab(tab));
-      tab.addEventListener('keydown', (event) => {
-        let nextIndex = -1;
-        if (event.key === 'ArrowRight') nextIndex = (index + 1) % modeTabs.length;
-        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + modeTabs.length) % modeTabs.length;
-        if (event.key === 'Home') nextIndex = 0;
-        if (event.key === 'End') nextIndex = modeTabs.length - 1;
-        if (nextIndex >= 0) {
-          event.preventDefault();
-          modeTabs[nextIndex].focus();
-          selectModeTab(modeTabs[nextIndex]);
-        }
+    // Per-card Preview / Code tab switching
+    document.querySelectorAll('[data-demo-card]').forEach((card) => {
+      const tabs = Array.from(card.querySelectorAll('[role="tab"]'));
+      const selectTab = (target) => {
+        tabs.forEach((tab) => {
+          const active = tab === target;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+          const panelId = tab.getAttribute('aria-controls');
+          if (panelId) {
+            const panel = document.getElementById(panelId);
+            if (panel) panel.hidden = !active;
+          }
+        });
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', (event) => {
+          let nextIndex = -1;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = tabs.length - 1;
+          if (nextIndex >= 0) {
+            event.preventDefault();
+            tabs[nextIndex].focus();
+            selectTab(tabs[nextIndex]);
+          }
+        });
       });
     });
 
+    // Global synced React / Vue 3 switcher
     const fwButtons = Array.from(document.querySelectorAll('[data-fw]'));
     const fwPanes = Array.from(document.querySelectorAll('[data-fw-pane]'));
-    const selectFramework = (fw) => {
+    const applyFramework = (fw) => {
       fwButtons.forEach((btn) => {
         btn.setAttribute('aria-pressed', btn.getAttribute('data-fw') === fw ? 'true' : 'false');
       });
@@ -225,27 +409,21 @@ const base = import.meta.env.BASE_URL.endsWith('/')
         pane.hidden = pane.getAttribute('data-fw-pane') !== fw;
       });
     };
+    try {
+      const savedFw = localStorage.getItem('formaui-framework');
+      if (savedFw === 'react' || savedFw === 'vue3') applyFramework(savedFw);
+    } catch {
+      // Ignore storage failures.
+    }
     fwButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const fw = btn.getAttribute('data-fw');
-        if (fw) selectFramework(fw);
-      });
-    });
-
-    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const id = btn.getAttribute('data-copy-target');
-        const target = id ? document.getElementById(id) : null;
-        if (!target) return;
+        if (!fw) return;
+        applyFramework(fw);
         try {
-          await navigator.clipboard.writeText(target.textContent || '');
-          const prev = btn.textContent;
-          btn.textContent = 'Copied';
-          window.setTimeout(() => {
-            btn.textContent = prev || 'Copy';
-          }, 1400);
+          localStorage.setItem('formaui-framework', fw);
         } catch {
-          btn.textContent = 'Copy failed';
+          // Ignore storage failures.
         }
       });
     });

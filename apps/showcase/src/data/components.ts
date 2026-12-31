@@ -5,6 +5,14 @@ export interface ComponentPropDoc {
   notes: string;
 }
 
+export interface ComponentExampleMeta {
+  id: string;
+  title: string;
+  description: string;
+  reactCode: string;
+  vueCode: string;
+}
+
 export interface ComponentShowcaseMeta {
   slug: 'button' | 'input' | 'checkbox' | 'dialog';
   name: string;
@@ -17,15 +25,18 @@ export interface ComponentShowcaseMeta {
   frameworkDifferences: string[];
   accessibility: string[];
   provenance: string;
-  reactCode: string;
-  vueCode: string;
+  usageReact: string;
+  usageVue: string;
+  heroReactCode: string;
+  heroVueCode: string;
+  examples: ComponentExampleMeta[];
 }
 
 export const SHOWCASE_COMPONENTS: ComponentShowcaseMeta[] = [
   {
     slug: 'button',
     name: 'Button',
-    summary: 'Accessible semantic action button with 6 variants, 4 sizes, and loading state.',
+    summary: 'Displays a button or action trigger with 6 variants, 4 sizes, icons, and loading.',
     status: 'v0.1 alpha',
     plannedCli: 'forma add button',
     classes: [
@@ -92,40 +103,144 @@ export const SHOWCASE_COMPONENTS: ComponentShowcaseMeta[] = [
       'Screen-reader-only loading text announces status while busy.',
     ],
     provenance:
-      'Original FormaUI implementation inspired by shadcn/ui button ergonomics. No upstream source files copied.',
-    reactCode: `import { Button } from '@formaui/button/react';
+      'Visual proportions adapted from shadcn/ui new-york-v4 (MIT License, Copyright (c) shadcn), reimplemented in standalone SCSS/CSS without Tailwind CSS or Radix UI.',
+    usageReact: `import { Button } from '@formaui/button/react';
 import '@formaui/styles/css';
 import '@formaui/button/styles/css';
 
-export function Actions() {
-  return (
-    <div style={{ display: 'flex', gap: '0.5rem' }}>
-      <Button variant="primary">Save changes</Button>
-      <Button variant="outline">Cancel</Button>
-      <Button variant="destructive">Delete</Button>
-      <Button loading loadingLabel="Saving">Saving</Button>
-    </div>
-  );
+export function Example() {
+  return <Button variant="outline">Button</Button>;
 }`,
-    vueCode: `<script setup lang="ts">
+    usageVue: `<script setup lang="ts">
 import { Button } from '@formaui/button/vue3';
 import '@formaui/styles/css';
 import '@formaui/button/styles/css';
 </script>
 
 <template>
-  <div style="display: flex; gap: 0.5rem">
-    <Button variant="primary">Save changes</Button>
-    <Button variant="outline">Cancel</Button>
-    <Button variant="destructive">Delete</Button>
-    <Button loading loading-label="Saving">Saving</Button>
+  <Button variant="outline">Button</Button>
+</template>`,
+    heroReactCode: `import { Button } from '@formaui/button/react';
+import { Plus } from 'lucide-react';
+
+export function ButtonDemo() {
+  return (
+    <div style={{ display: 'flex', gap: '0.625rem' }}>
+      <Button variant="primary">Button</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="outline" size="icon" aria-label="Add item">
+        <Plus aria-hidden="true" />
+      </Button>
+    </div>
+  );
+}`,
+    heroVueCode: `<script setup lang="ts">
+import { Button } from '@formaui/button/vue3';
+import { Plus } from '@lucide/vue';
+</script>
+
+<template>
+  <div style="display: flex; gap: 0.625rem">
+    <Button variant="primary">Button</Button>
+    <Button variant="outline">Outline</Button>
+    <Button variant="outline" size="icon" aria-label="Add item">
+      <Plus aria-hidden="true" />
+    </Button>
   </div>
 </template>`,
+    examples: [
+      {
+        id: 'variants',
+        title: 'Variants',
+        description: 'All six visual emphasis levels using semantic --fu-* tokens.',
+        reactCode: `<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="destructive">Destructive</Button>
+<Button variant="link">Link</Button>`,
+        vueCode: `<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="destructive">Destructive</Button>
+<Button variant="link">Link</Button>`,
+      },
+      {
+        id: 'sizes',
+        title: 'Sizes',
+        description: 'Small, default, large, and square icon-only sizing.',
+        reactCode: `<Button size="sm" variant="outline">Small</Button>
+<Button size="md" variant="outline">Default</Button>
+<Button size="lg" variant="outline">Large</Button>
+<Button size="icon" variant="outline" aria-label="Add item">
+  <Plus aria-hidden="true" />
+</Button>`,
+        vueCode: `<Button size="sm" variant="outline">Small</Button>
+<Button size="md" variant="outline">Default</Button>
+<Button size="lg" variant="outline">Large</Button>
+<Button size="icon" variant="outline" aria-label="Add item">
+  <Plus aria-hidden="true" />
+</Button>`,
+      },
+      {
+        id: 'with-icon',
+        title: 'With Icon',
+        description: 'Icons placed inside Button automatically size to 16px and align cleanly.',
+        reactCode: `<Button variant="primary">
+  <Mail aria-hidden="true" />
+  Login with Email
+</Button>
+<Button variant="outline">
+  <Download aria-hidden="true" />
+  Export CSV
+</Button>
+<Button variant="destructive">
+  <Trash2 aria-hidden="true" />
+  Delete
+</Button>`,
+        vueCode: `<Button variant="primary">
+  <Mail aria-hidden="true" />
+  Login with Email
+</Button>
+<Button variant="outline">
+  <Download aria-hidden="true" />
+  Export CSV
+</Button>
+<Button variant="destructive">
+  <Trash2 aria-hidden="true" />
+  Delete
+</Button>`,
+      },
+      {
+        id: 'loading',
+        title: 'Loading',
+        description:
+          'Applies aria-busy="true", native disabled, a reduced-motion spinner, and SR-only label.',
+        reactCode: `<Button loading loadingLabel="Please wait">
+  Please wait
+</Button>`,
+        vueCode: `<Button loading loading-label="Please wait">
+  Please wait
+</Button>`,
+      },
+      {
+        id: 'disabled',
+        title: 'Disabled',
+        description: 'Uses native disabled attribute to block pointer and keyboard activation.',
+        reactCode: `<Button disabled>Primary</Button>
+<Button variant="outline" disabled>Outline</Button>
+<Button variant="destructive" disabled>Destructive</Button>`,
+        vueCode: `<Button disabled>Primary</Button>
+<Button variant="outline" disabled>Outline</Button>
+<Button variant="destructive" disabled>Destructive</Button>`,
+      },
+    ],
   },
   {
     slug: 'input',
     name: 'Input',
-    summary: 'Accessible text-entry control with label, description, and validation messaging.',
+    summary: 'Displays a form input field with label, description, and accessible error messaging.',
     status: 'v0.1 alpha',
     plannedCli: 'forma add input',
     classes: [
@@ -189,61 +304,111 @@ import '@formaui/button/styles/css';
     accessibility: [
       'Programmatic label, description, and error association via useId() and aria-describedby.',
       'String errors render inside <p role="alert"> and pair color with border and text.',
-      'Vue 3.5+ is required for built-in useId() when callers omit id.',
+      'Uses 16px font size on mobile to avoid iOS Safari focus auto-zoom, scaling to 14px on desktop.',
     ],
     provenance:
-      'Original FormaUI implementation inspired by shadcn/ui input ergonomics and WAI-ARIA labeling guidance.',
-    reactCode: `import { useState } from 'react';
-import { Input } from '@formaui/input/react';
+      'Visual proportions adapted from shadcn/ui new-york-v4 (MIT License, Copyright (c) shadcn), extended with built-in accessible labeling and error wiring in standalone SCSS/CSS.',
+    usageReact: `import { Input } from '@formaui/input/react';
 import '@formaui/styles/css';
 import '@formaui/input/styles/css';
 
-export function EmailField() {
-  const [email, setEmail] = useState('');
-  const error = email && !email.includes('@') ? 'Enter a valid email address.' : false;
-
-  return (
-    <Input
-      type="email"
-      label="Email address"
-      placeholder="name@example.com"
-      description="We never share your email."
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-      error={error}
-      required
-    />
-  );
+export function Example() {
+  return <Input type="email" label="Email" placeholder="name@example.com" />;
 }`,
-    vueCode: `<script setup lang="ts">
-import { computed, ref } from 'vue';
+    usageVue: `<script setup lang="ts">
 import { Input } from '@formaui/input/vue3';
 import '@formaui/styles/css';
 import '@formaui/input/styles/css';
-
-const email = ref('');
-const error = computed(() =>
-  email.value && !email.value.includes('@') ? 'Enter a valid email address.' : false,
-);
 </script>
 
 <template>
-  <Input
-    v-model="email"
-    type="email"
-    label="Email address"
-    placeholder="name@example.com"
-    description="We never share your email."
-    :error="error"
-    required
-  />
+  <Input type="email" label="Email" placeholder="name@example.com" />
 </template>`,
+    heroReactCode: `<Input type="email" label="Email" hideLabel placeholder="Email" />`,
+    heroVueCode: `<Input type="email" label="Email" hide-label placeholder="Email" />`,
+    examples: [
+      {
+        id: 'with-label',
+        title: 'With Label & Description',
+        description: 'Links helper text automatically through aria-describedby.',
+        reactCode: `<Input
+  type="email"
+  label="Email address"
+  placeholder="name@example.com"
+  description="We will never share your email with third parties."
+  required
+/>`,
+        vueCode: `<Input
+  type="email"
+  label="Email address"
+  placeholder="name@example.com"
+  description="We will never share your email with third parties."
+  required
+/>`,
+      },
+      {
+        id: 'validation',
+        title: 'Validation & Error',
+        description: 'Sets aria-invalid="true" and announces error text inside role="alert".',
+        reactCode: `<Input
+  type="email"
+  label="Work email"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+  error={email && !email.includes('@') ? 'Please enter a valid email address.' : false}
+/>`,
+        vueCode: `<Input
+  v-model="email"
+  type="email"
+  label="Work email"
+  :error="email && !email.includes('@') ? 'Please enter a valid email address.' : false"
+/>`,
+      },
+      {
+        id: 'with-icon',
+        title: 'With Search Icon',
+        description: 'Compose with any icon library using a simple positioned wrapper.',
+        reactCode: `<div className="search-field">
+  <Search size={16} aria-hidden="true" />
+  <Input type="search" label="Search components" hideLabel placeholder="Search docs..." />
+</div>`,
+        vueCode: `<div class="search-field">
+  <Search :size="16" aria-hidden="true" />
+  <Input type="search" label="Search components" hide-label placeholder="Search docs..." />
+</div>`,
+      },
+      {
+        id: 'states',
+        title: 'States & Input Types',
+        description: 'Supports read-only, disabled, password, and number inputs cleanly.',
+        reactCode: `<Input type="text" label="Read-only value" defaultValue="fu-readonly-token" readOnly />
+<Input type="text" label="Disabled field" placeholder="Unavailable" disabled />
+<Input type="password" label="Password" placeholder="Enter passphrase" />
+<Input type="number" label="Seats" defaultValue="4" min={1} max={100} />`,
+        vueCode: `<Input type="text" label="Read-only value" model-value="fu-readonly-token" readonly />
+<Input type="text" label="Disabled field" placeholder="Unavailable" disabled />
+<Input type="password" label="Password" placeholder="Enter passphrase" />
+<Input type="number" label="Seats" :model-value="4" min="1" max="100" />`,
+      },
+      {
+        id: 'with-button',
+        title: 'With Button',
+        description: 'Responsive inline form that stacks smoothly on narrow screens.',
+        reactCode: `<form onSubmit={handleSubscribe}>
+  <Input type="email" label="Email" hideLabel placeholder="Email" required />
+  <Button type="submit" variant="primary">Subscribe</Button>
+</form>`,
+        vueCode: `<form @submit.prevent="handleSubscribe">
+  <Input v-model="email" type="email" label="Email" hide-label placeholder="Email" required />
+  <Button type="submit" variant="primary">Subscribe</Button>
+</form>`,
+      },
+    ],
   },
   {
     slug: 'checkbox',
     name: 'Checkbox',
-    summary:
-      'Binary and indeterminate checkbox preserving native input semantics and form behavior.',
+    summary: 'Binary and tri-state checkbox preserving native input semantics and form behavior.',
     status: 'v0.1 alpha',
     plannedCli: 'forma add checkbox',
     classes: [
@@ -304,42 +469,79 @@ const error = computed(() =>
       'Indeterminate updates both DOM property and aria-checked="mixed".',
     ],
     provenance:
-      'Original FormaUI implementation inspired by shadcn/ui checkbox styling and WAI-ARIA tri-state semantics.',
-    reactCode: `import { useState } from 'react';
-import { Checkbox } from '@formaui/checkbox/react';
+      'Visual proportions adapted from shadcn/ui new-york-v4 (MIT License, Copyright (c) shadcn), preserving native checkbox semantics with tri-state indeterminate support.',
+    usageReact: `import { Checkbox } from '@formaui/checkbox/react';
 import '@formaui/styles/css';
 import '@formaui/checkbox/styles/css';
 
-export function TermsField() {
-  const [accepted, setAccepted] = useState(false);
-
-  return (
-    <Checkbox
-      label="Accept terms and conditions"
-      description="You agree to our terms of service and privacy policy."
-      checked={accepted}
-      onCheckedChange={setAccepted}
-      required
-    />
-  );
+export function Example() {
+  return <Checkbox label="Accept terms and conditions" />;
 }`,
-    vueCode: `<script setup lang="ts">
-import { ref } from 'vue';
+    usageVue: `<script setup lang="ts">
 import { Checkbox } from '@formaui/checkbox/vue3';
 import '@formaui/styles/css';
 import '@formaui/checkbox/styles/css';
-
-const accepted = ref(false);
 </script>
 
 <template>
-  <Checkbox
-    v-model="accepted"
-    label="Accept terms and conditions"
-    description="You agree to our terms of service and privacy policy."
-    required
-  />
+  <Checkbox label="Accept terms and conditions" />
 </template>`,
+    heroReactCode: `<Checkbox
+  label="Accept terms and conditions"
+  description="You agree to our terms of service and privacy policy."
+  defaultChecked
+/>`,
+    heroVueCode: `<Checkbox
+  label="Accept terms and conditions"
+  description="You agree to our terms of service and privacy policy."
+  default-checked
+/>`,
+    examples: [
+      {
+        id: 'indeterminate',
+        title: 'Indeterminate',
+        description: 'Parent checkbox reflects partial selection using DOM indeterminate state.',
+        reactCode: `<Checkbox
+  label="Select all notifications"
+  checked={allChecked}
+  indeterminate={someChecked}
+  onCheckedChange={(next) => setItems([next, next])}
+/>`,
+        vueCode: `<Checkbox
+  label="Select all notifications"
+  :model-value="allChecked"
+  :indeterminate="someChecked"
+  @update:model-value="toggleAll"
+/>`,
+      },
+      {
+        id: 'validation',
+        title: 'Required & Error',
+        description: 'Displays an accessible inline error alert when unchecked.',
+        reactCode: `<Checkbox
+  label="Accept terms of use"
+  required
+  checked={accepted}
+  onCheckedChange={setAccepted}
+  error={!accepted ? 'Please accept the terms before continuing.' : false}
+/>`,
+        vueCode: `<Checkbox
+  v-model="accepted"
+  label="Accept terms of use"
+  required
+  :error="!accepted ? 'Please accept the terms before continuing.' : false"
+/>`,
+      },
+      {
+        id: 'disabled',
+        title: 'Disabled',
+        description: 'Prevents toggling while keeping checked state visibly clear.',
+        reactCode: `<Checkbox label="Disabled unchecked" disabled />
+<Checkbox label="Disabled checked" defaultChecked disabled />`,
+        vueCode: `<Checkbox label="Disabled unchecked" disabled />
+<Checkbox label="Disabled checked" default-checked disabled />`,
+      },
+    ],
   },
   {
     slug: 'dialog',
@@ -405,72 +607,142 @@ const accepted = ref(false);
     accessibility: [
       'Uses native dialog.showModal() for top-layer stacking, inert background, and Tab focus trapping.',
       'Intercepts cancel event so Escape stays synchronized with controlled state.',
-      'Restores previously focused element and body scroll lock on close/unmount.',
+      'Footer stacks vertically on small phones and aligns right on wider screens.',
     ],
     provenance:
-      'Original FormaUI implementation inspired by shadcn/ui compound dialog anatomy, built on native HTML <dialog>.',
-    reactCode: `import {
+      'Compound anatomy and spacing adapted from shadcn/ui new-york-v4 (MIT License, Copyright (c) shadcn), built on native HTML <dialog> with zero Radix UI dependency.',
+    usageReact: `import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@formaui/dialog/react';
-
-export function ConfirmModal() {
-  return (
-    <Dialog>
-      <DialogTrigger className="fu-button fu-button--outline fu-button--md">
-        Edit profile
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>Make changes to your profile here.</DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose className="fu-button fu-button--primary fu-button--md">
-            Save changes
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}`,
-    vueCode: `<script setup lang="ts">
-import {
+} from '@formaui/dialog/react';`,
+    usageVue: `import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@formaui/dialog/vue3';
-</script>
-
-<template>
-  <Dialog>
-    <DialogTrigger class="fu-button fu-button--outline fu-button--md">
-      Edit profile
-    </DialogTrigger>
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>Edit profile</DialogTitle>
-        <DialogDescription>Make changes to your profile here.</DialogDescription>
-      </DialogHeader>
-      <DialogFooter>
-        <DialogClose class="fu-button fu-button--primary fu-button--md">
-          Save changes
-        </DialogClose>
-      </DialogFooter>
-    </DialogContent>
-  </Dialog>
-</template>`,
+} from '@formaui/dialog/vue3';`,
+    heroReactCode: `<Dialog open={open} onOpenChange={setOpen}>
+  <DialogTrigger className="fu-button fu-button--outline fu-button--md">
+    Edit Profile
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Edit profile</DialogTitle>
+      <DialogDescription>
+        Make changes to your profile here. Click save when you are done.
+      </DialogDescription>
+    </DialogHeader>
+    <DialogBody>
+      <Input label="Name" value={name} onChange={(e) => setName(e.target.value)} />
+      <Input label="Username" value={username} onChange={(e) => setUsername(e.target.value)} />
+    </DialogBody>
+    <DialogFooter>
+      <DialogClose className="fu-button fu-button--outline fu-button--md">Cancel</DialogClose>
+      <Button variant="primary" onClick={() => setOpen(false)}>Save changes</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
+    heroVueCode: `<Dialog v-model:open="open">
+  <DialogTrigger class="fu-button fu-button--outline fu-button--md">
+    Edit Profile
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Edit profile</DialogTitle>
+      <DialogDescription>
+        Make changes to your profile here. Click save when you are done.
+      </DialogDescription>
+    </DialogHeader>
+    <DialogBody>
+      <Input v-model="name" label="Name" />
+      <Input v-model="username" label="Username" />
+    </DialogBody>
+    <DialogFooter>
+      <DialogClose class="fu-button fu-button--outline fu-button--md">Cancel</DialogClose>
+      <Button variant="primary" @click="open = false">Save changes</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
+    examples: [
+      {
+        id: 'destructive',
+        title: 'Destructive Confirmation',
+        description: 'Controlled confirmation dialog paired with destructive Button actions.',
+        reactCode: `<Dialog open={open} onOpenChange={setOpen}>
+  <DialogTrigger className="fu-button fu-button--destructive fu-button--md">
+    <Trash2 aria-hidden="true" />
+    Delete project
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Delete project?</DialogTitle>
+      <DialogDescription>This action cannot be undone.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+      <Button variant="destructive" onClick={() => setOpen(false)}>Confirm delete</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
+        vueCode: `<Dialog v-model:open="open">
+  <DialogTrigger class="fu-button fu-button--destructive fu-button--md">
+    <Trash2 aria-hidden="true" />
+    Delete project
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Delete project?</DialogTitle>
+      <DialogDescription>This action cannot be undone.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <Button variant="outline" @click="open = false">Cancel</Button>
+      <Button variant="destructive" @click="open = false">Confirm delete</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
+      },
+      {
+        id: 'locked',
+        title: 'Custom Close Policy',
+        description: 'Disable backdrop dismissal and the corner close icon for explicit choices.',
+        reactCode: `<Dialog>
+  <DialogTrigger className="fu-button fu-button--outline fu-button--md">
+    Open persistent dialog
+  </DialogTrigger>
+  <DialogContent closeOnBackdrop={false} showCloseButton={false}>
+    <DialogHeader>
+      <DialogTitle>Unsaved changes</DialogTitle>
+      <DialogDescription>Choose an explicit action below.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose className="fu-button fu-button--outline fu-button--md">Discard</DialogClose>
+      <DialogClose className="fu-button fu-button--primary fu-button--md">Keep editing</DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
+        vueCode: `<Dialog>
+  <DialogTrigger class="fu-button fu-button--outline fu-button--md">
+    Open persistent dialog
+  </DialogTrigger>
+  <DialogContent :close-on-backdrop="false" :show-close-button="false">
+    <DialogHeader>
+      <DialogTitle>Unsaved changes</DialogTitle>
+      <DialogDescription>Choose an explicit action below.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <DialogClose class="fu-button fu-button--outline fu-button--md">Discard</DialogClose>
+      <DialogClose class="fu-button fu-button--primary fu-button--md">Keep editing</DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>`,
+      },
+    ],
   },
 ];
 

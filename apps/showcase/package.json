@@ -18,7 +18,9 @@
     "@formaui/dialog": "workspace:*",
     "@formaui/input": "workspace:*",
     "@formaui/styles": "workspace:*",
+    "@lucide/vue": "^1.96.0",
     "astro": "7.5.5",
+    "lucide-react": "^1.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vue": "3.5.48"

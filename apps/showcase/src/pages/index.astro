@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyButton from '../components/CopyButton.astro';
 import HomeWorkbench from '../previews/home/HomeWorkbench';
 
 const base = import.meta.env.BASE_URL.endsWith('/')
@@ -77,28 +78,25 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       React or Vue 3 projects. It is not yet published.
     </p>
     <div class="sc-command">
-      <code id="sc-cli-cmd">forma add button input checkbox dialog</code>
-      <button type="button" class="sc-copy-btn" data-copy-target="sc-cli-cmd">Copy</button>
+      <div class="sc-command__left">
+        <svg
+          class="sc-command__icon"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="4 17 10 11 4 5" />
+          <line x1="12" y1="19" x2="20" y2="19" />
+        </svg>
+        <code id="sc-cli-cmd">forma add button input checkbox dialog</code>
+      </div>
+      <CopyButton target="sc-cli-cmd" label="Copy command" />
     </div>
   </section>
-
-  <script is:inline>
-    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const id = btn.getAttribute('data-copy-target');
-        const target = id ? document.getElementById(id) : null;
-        if (!target) return;
-        try {
-          await navigator.clipboard.writeText(target.textContent || '');
-          const prev = btn.textContent;
-          btn.textContent = 'Copied';
-          window.setTimeout(() => {
-            btn.textContent = prev || 'Copy';
-          }, 1400);
-        } catch {
-          btn.textContent = 'Copy failed';
-        }
-      });
-    });
-  </script>
 </BaseLayout>
