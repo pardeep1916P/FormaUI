@@ -1,0 +1,34 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "version": "0.1.0",
+  "category": "interactive",
+  "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+  "bemBlock": "ui-accordion",
+  "license": "Apache-2.0",
+  "attribution": {
+    "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/accordion.tsx",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 shadcn"
+  },
+  "dependencies": ["radix-ui", "lucide-react"],
+  "registryDependencies": [],
+  "styles": {
+    "scss": "registry/accordion/styles/accordion.scss",
+    "css": "registry/accordion/styles/accordion.css"
+  },
+  "frameworks": {
+    "react": {
+      "status": "adapted-live",
+      "ts": "registry/accordion/react/ts/accordion.tsx",
+      "js": "registry/accordion/react/js/accordion.jsx"
+    },
+    "nextjs": { "status": "reuses-react", "adapter": "react" },
+    "vue": { "status": "planned" },
+    "nuxt": { "status": "reuses-vue", "adapter": "vue" },
+    "svelte": { "status": "planned" },
+    "sveltekit": { "status": "reuses-svelte", "adapter": "svelte" },
+    "angular": { "status": "planned" },
+    "solid": { "status": "planned" }
+  }
+}

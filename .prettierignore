@@ -1,5 +1,9 @@
-node_modules/
-dist/
-.astro/
-coverage/
+node_modules
+dist
+.astro
+coverage
+playwright-report
+test-results
 pnpm-lock.yaml
+packages/styles/css/*.css
+registry/*/styles/*.css

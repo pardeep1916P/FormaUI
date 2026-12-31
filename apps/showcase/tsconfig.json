@@ -2,10 +2,18 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "baseUrl": ".",
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@registry/*": ["../../registry/*"],
+      "@formaui/core": ["../../packages/core/src/index.ts"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "radix-ui": ["./node_modules/radix-ui"],
+      "lucide-react": ["./node_modules/lucide-react"]
     }
   },
-  "include": [".astro/types.d.ts", "**/*"],
+  "include": [".astro/types.d.ts", "**/*", "../../registry/*/react/ts/*.tsx"],
   "exclude": ["dist"]
 }

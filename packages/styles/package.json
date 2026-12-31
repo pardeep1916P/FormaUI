@@ -1,0 +1,18 @@
+{
+  "name": "@formaui/styles",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./css": "./css/formaui.css",
+    "./css/reset": "./css/reset.css",
+    "./css/components": "./css/components.css",
+    "./scss/abstracts": "./src/scss/abstracts/_index.scss"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build/compile-styles.mjs"
+  },
+  "devDependencies": {
+    "sass": "^2.3.0"
+  }
+}

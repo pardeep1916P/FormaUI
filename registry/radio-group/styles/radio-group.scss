@@ -1,0 +1,52 @@
+@use 'abstracts' as ab;
+
+.#{ab.$prefix}-radio-group {
+  display: grid;
+  gap: var(--ui-spacing-3);
+
+  &__item {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    padding: 0;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--ui-color-input);
+    border-radius: var(--ui-radius-full);
+    background-color: var(--ui-color-input-bg);
+    color: var(--ui-color-primary);
+    box-shadow: var(--ui-shadow-xs);
+    cursor: pointer;
+    outline: none;
+    transition:
+      border-color var(--ui-transition-fast) var(--ui-ease-standard),
+      box-shadow var(--ui-transition-fast) var(--ui-ease-standard);
+
+    &:focus-visible {
+      @include ab.focus-ring;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &[aria-invalid='true'] {
+      @include ab.focus-ring-invalid;
+    }
+  }
+
+  &__indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__dot {
+    @include ab.svg-reset(0.5rem);
+    fill: var(--ui-color-primary);
+  }
+}

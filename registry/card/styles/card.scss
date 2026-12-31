@@ -1,0 +1,57 @@
+@use 'abstracts' as ab;
+
+.#{ab.$prefix}-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-spacing-6);
+  padding: var(--ui-spacing-6) 0;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-xl);
+  background-color: var(--ui-color-card);
+  color: var(--ui-color-card-foreground);
+  box-shadow: var(--ui-shadow-sm);
+
+  &__header {
+    display: grid;
+    grid-auto-rows: min-content;
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: var(--ui-spacing-2);
+    padding: 0 var(--ui-spacing-6);
+
+    &:has([data-slot='card-action']) {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  &__title {
+    font-size: var(--ui-text-base);
+    font-weight: var(--ui-font-semibold);
+    line-height: var(--ui-leading-none);
+    letter-spacing: -0.015em;
+  }
+
+  &__description {
+    color: var(--ui-color-muted-foreground);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-normal);
+  }
+
+  &__action {
+    grid-column-start: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    justify-self: end;
+  }
+
+  &__content {
+    padding: 0 var(--ui-spacing-6);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-spacing-2);
+    padding: 0 var(--ui-spacing-6);
+  }
+}

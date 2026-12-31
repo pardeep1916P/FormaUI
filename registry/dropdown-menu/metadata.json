@@ -1,0 +1,34 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "version": "0.1.0",
+  "category": "interactive",
+  "description": "Displays a menu of actions or options triggered by a button.",
+  "bemBlock": "ui-dropdown-menu",
+  "license": "Apache-2.0",
+  "attribution": {
+    "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/dropdown-menu.tsx",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 shadcn"
+  },
+  "dependencies": ["radix-ui", "lucide-react"],
+  "registryDependencies": [],
+  "styles": {
+    "scss": "registry/dropdown-menu/styles/dropdown-menu.scss",
+    "css": "registry/dropdown-menu/styles/dropdown-menu.css"
+  },
+  "frameworks": {
+    "react": {
+      "status": "adapted-live",
+      "ts": "registry/dropdown-menu/react/ts/dropdown-menu.tsx",
+      "js": "registry/dropdown-menu/react/js/dropdown-menu.jsx"
+    },
+    "nextjs": { "status": "reuses-react", "adapter": "react" },
+    "vue": { "status": "planned" },
+    "nuxt": { "status": "reuses-vue", "adapter": "vue" },
+    "svelte": { "status": "planned" },
+    "sveltekit": { "status": "reuses-svelte", "adapter": "svelte" },
+    "angular": { "status": "planned" },
+    "solid": { "status": "planned" }
+  }
+}

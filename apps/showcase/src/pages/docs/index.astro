@@ -1,0 +1,61 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<DocsLayout
+  title="Introduction"
+  description="FormaUI adapts official shadcn/ui components into a customizable, SCSS + BEM, multi-framework design system."
+  section="Docs"
+  next={{ label: 'Architecture', href: `${base}/docs/architecture/` }}
+  toc={[
+    { id: 'overview', label: 'Overview' },
+    { id: 'principles', label: 'Principles' },
+    { id: 'current-state', label: 'Current Branch Status' },
+  ]}
+>
+  <section class="docs-section" id="overview">
+    <h2>Overview</h2>
+    <p>
+      This branch (<code>feat/shadcn-multiframework-architecture</code>) explores a shadcn/ui-based
+      architecture completely isolated from <code>main</code> and its live site at{' '}
+      <a href="https://pardeep1916p.github.io/FormaUI/"><code>/FormaUI/</code></a>.
+    </p>
+    <p>
+      Every one of the 14 initial components adapts the official{' '}
+      <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noreferrer">shadcn/ui</a>{' '}
+      <code>new-york-v4</code> implementation (MIT License) with unified <code>radix-ui</code>{' '}
+      accessibility primitives, strict BEM styling (<code>.ui-*</code>), and CSS custom property
+      tokens (<code>--ui-*</code>).
+    </p>
+  </section>
+
+  <section class="docs-section" id="principles">
+    <h2>Principles</h2>
+    <ul>
+      <li><strong>SCSS + BEM default:</strong> Standalone compiled CSS with zero mandatory Tailwind CSS or Sass dependency for consumers.</li>
+      <li><strong>Single-source tokens:</strong> <code>packages/tokens/tokens.css</code> owns all <code>--ui-*</code> light and dark theme values.</li>
+      <li><strong>JS + TS equality:</strong> Canonical <code>.tsx</code> files generate clean, Prettier-formatted <code>.jsx</code> via the TypeScript Compiler API.</li>
+      <li><strong>Source ownership:</strong> Install and customize component logic, markup, ARIA behavior, and SCSS directly.</li>
+    </ul>
+  </section>
+
+  <section class="docs-section" id="current-state">
+    <h2>Current Branch Status</h2>
+    <div class="docs-callout">
+      <strong>Adapted &amp; live in this preview:</strong> 14 React components (<code>.tsx</code> +
+      AST-generated <code>.jsx</code>) with compiled SCSS/BEM CSS.<br />
+      <strong>Planned next:</strong> native Vue/Nuxt, Svelte/SvelteKit, Angular, and SolidJS
+      adapters, CLI installer (<code>npx formaui</code>), npm packages, and automated test suites.
+    </div>
+    <div style="margin-top: 1rem;">
+      <CodeBlock
+        code={`# Build styles, generate JSX, validate registry, and build docs\npnpm run build:styles\npnpm run generate:js\npnpm run validate:registry\npnpm run build:showcase`}
+        lang="bash"
+        filename="Terminal"
+      />
+    </div>
+  </section>
+</DocsLayout>

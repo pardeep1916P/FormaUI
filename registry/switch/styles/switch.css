@@ -1,0 +1,61 @@
+.ui-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 1px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-full);
+  background-color: var(--ui-color-input);
+  box-shadow: var(--ui-shadow-xs);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--ui-transition-fast) var(--ui-ease-standard), box-shadow var(--ui-transition-fast) var(--ui-ease-standard);
+}
+.ui-switch:focus-visible {
+  outline: none;
+  border-color: var(--ui-color-ring);
+  box-shadow: 0 0 0 3px var(--ui-color-ring-soft);
+}
+.ui-switch[data-state=checked] {
+  background-color: var(--ui-color-primary);
+}
+.ui-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.ui-switch--size-default {
+  width: 2rem;
+  height: 1.15rem;
+}
+.ui-switch--size-default .ui-switch__thumb {
+  width: 1rem;
+  height: 1rem;
+}
+.ui-switch--size-default[data-state=checked] .ui-switch__thumb {
+  transform: translateX(0.75rem);
+}
+.ui-switch--size-sm {
+  width: 1.5rem;
+  height: 0.875rem;
+}
+.ui-switch--size-sm .ui-switch__thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.ui-switch--size-sm[data-state=checked] .ui-switch__thumb {
+  transform: translateX(0.5rem);
+}
+.ui-switch__thumb {
+  display: block;
+  border-radius: var(--ui-radius-full);
+  background-color: var(--ui-color-background);
+  pointer-events: none;
+  transition: transform var(--ui-transition-fast) var(--ui-ease-standard);
+}
+
+[data-theme=dark] .ui-switch[data-state=checked] .ui-switch__thumb {
+  background-color: var(--ui-color-primary-foreground);
+}
+[data-theme=dark] .ui-switch[data-state=unchecked] .ui-switch__thumb {
+  background-color: var(--ui-color-foreground);
+}

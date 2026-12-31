@@ -1,0 +1,66 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const colorTokens = [
+  '--ui-color-background',
+  '--ui-color-foreground',
+  '--ui-color-card',
+  '--ui-color-popover',
+  '--ui-color-primary',
+  '--ui-color-primary-foreground',
+  '--ui-color-secondary',
+  '--ui-color-muted',
+  '--ui-color-muted-foreground',
+  '--ui-color-accent',
+  '--ui-color-destructive',
+  '--ui-color-border',
+  '--ui-color-input',
+  '--ui-color-ring',
+];
+
+const overrideSnippet = `:root {
+  --ui-color-primary: #0f766e;
+  --ui-color-primary-hover: #115e59;
+  --ui-color-primary-foreground: #f0fdfa;
+  --ui-radius: 0.375rem;
+}
+
+[data-theme='dark'] {
+  --ui-color-primary: #2dd4bf;
+  --ui-color-primary-foreground: #042f2e;
+}`;
+---
+
+<DocsLayout
+  title="Themes & Design Tokens"
+  description="CSS custom properties in packages/tokens/tokens.css are the single source of truth for light, dark, and custom themes."
+  section="Docs"
+  prev={{ label: 'JS & TS Support', href: `${base}/docs/languages/` }}
+  next={{ label: 'Licensing & Attribution', href: `${base}/docs/licensing/` }}
+  toc={[
+    { id: 'colors', label: 'Semantic Colors' },
+    { id: 'custom-theme', label: 'Custom Theme Override' },
+  ]}
+>
+  <section class="docs-section" id="colors">
+    <h2>Semantic Colors</h2>
+    <p>Toggle the sun/moon icon in the header to watch every swatch switch live.</p>
+    <div class="token-grid">
+      {colorTokens.map((token) => (
+        <div class="token-card">
+          <span class="token-swatch" style={`background: var(${token});`}></span>
+          <span class="token-meta">{token}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="docs-section" id="custom-theme">
+    <h2>Custom Theme Override</h2>
+    <p>Override any <code>--ui-*</code> token after importing <code>@formaui/tokens/css</code> — zero rebuild required.</p>
+    <CodeBlock code={overrideSnippet} lang="css" filename="custom-theme.css" />
+  </section>
+</DocsLayout>

@@ -1,0 +1,82 @@
+@use 'abstracts' as ab;
+
+.#{ab.$prefix}-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-spacing-1);
+  width: fit-content;
+  padding: 0.125rem var(--ui-spacing-2);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-full);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-xs);
+  font-weight: var(--ui-font-medium);
+  line-height: 1.25;
+  white-space: nowrap;
+  text-decoration: none;
+  outline: none;
+  transition:
+    color var(--ui-transition-fast) var(--ui-ease-standard),
+    background-color var(--ui-transition-fast) var(--ui-ease-standard),
+    box-shadow var(--ui-transition-fast) var(--ui-ease-standard);
+
+  &:focus-visible {
+    @include ab.focus-ring;
+  }
+
+  &[aria-invalid='true'] {
+    @include ab.focus-ring-invalid;
+  }
+
+  svg {
+    @include ab.svg-reset(0.75rem);
+  }
+
+  &--default {
+    background-color: var(--ui-color-primary);
+    color: var(--ui-color-primary-foreground);
+  }
+
+  &--secondary {
+    background-color: var(--ui-color-secondary);
+    color: var(--ui-color-secondary-foreground);
+  }
+
+  &--destructive {
+    background-color: var(--ui-color-destructive);
+    color: var(--ui-color-destructive-foreground);
+
+    &:focus-visible {
+      @include ab.focus-ring-invalid;
+    }
+  }
+
+  &--outline {
+    border-color: var(--ui-color-border);
+    background-color: transparent;
+    color: var(--ui-color-foreground);
+  }
+
+  &--ghost {
+    background-color: transparent;
+    color: var(--ui-color-foreground);
+
+    &:hover {
+      background-color: var(--ui-color-accent);
+      color: var(--ui-color-accent-foreground);
+    }
+  }
+
+  &--link {
+    background-color: transparent;
+    color: var(--ui-color-primary);
+    text-underline-offset: 4px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

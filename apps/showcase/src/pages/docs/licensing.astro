@@ -1,0 +1,50 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<DocsLayout
+  title="Licensing & Attribution"
+  description="FormaUI is Apache-2.0 licensed and preserves full upstream copyright notices for shadcn/ui, Radix UI, and Lucide."
+  section="Docs"
+  prev={{ label: 'Themes & Tokens', href: `${base}/themes/` }}
+  toc={[{ id: 'notices', label: 'Third-Party Notices' }]}
+>
+  <section class="docs-section" id="notices">
+    <h2>Third-Party Notices</h2>
+    <div class="docs-table-wrap">
+      <table class="docs-table">
+        <thead>
+          <tr><th>Project</th><th>License</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>FormaUI</strong></td>
+            <td>Apache-2.0</td>
+            <td>Architecture, SCSS + BEM styling, CSS custom properties, AST generator, showcase.</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noreferrer"><strong>shadcn/ui</strong></a></td>
+            <td>MIT (Copyright (c) 2023 shadcn)</td>
+            <td>Source architecture and proportions for all 14 adapted <code>new-york-v4</code> components.</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.radix-ui.com/" target="_blank" rel="noreferrer"><strong>Radix UI</strong></a></td>
+            <td>MIT (WorkOS)</td>
+            <td>Unified <code>radix-ui</code> accessible interactive primitives.</td>
+          </tr>
+          <tr>
+            <td><a href="https://lucide.dev/" target="_blank" rel="noreferrer"><strong>Lucide Icons</strong></a></td>
+            <td>ISC</td>
+            <td>UI icons (<code>lucide-react</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top: 1rem;">
+      Full license text is tracked in <code>THIRD_PARTY_NOTICES.md</code> and referenced inside
+      every component's <code>registry/&lt;name&gt;/metadata.json</code>.
+    </p>
+  </section>
+</DocsLayout>

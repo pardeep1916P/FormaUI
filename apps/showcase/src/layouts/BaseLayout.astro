@@ -1,0 +1,213 @@
+---
+import '@formaui/tokens/css';
+import '@formaui/styles/css/reset';
+import '@formaui/styles/css';
+import '@/styles/docs.css';
+import SearchDialog from '@/components/SearchDialog.astro';
+import { COMPONENT_SLUGS, loadComponent } from '@/data/registry';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'shadcn/ui-adapted components styled with SCSS, BEM, and CSS custom properties. Multi-framework ready, zero Tailwind required.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pathname = Astro.url.pathname;
+const nav = [
+  { label: 'Docs', href: `${base}/docs/`, match: '/docs' },
+  { label: 'Components', href: `${base}/components/`, match: '/components' },
+  { label: 'Themes', href: `${base}/themes/`, match: '/themes' },
+  { label: 'Frameworks', href: `${base}/docs/frameworks/`, match: '/docs/frameworks' },
+];
+const comps = COMPONENT_SLUGS.map((slug) => loadComponent(slug));
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('formaui-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="docs-header">
+      <div class="docs-header__inner">
+        <a class="docs-brand" href={`${base}/`}>
+          <img
+            class="docs-brand__mark--light"
+            src={`${base}/logo-mark-light.svg`}
+            alt=""
+            width="24"
+            height="24"
+          />
+          <img
+            class="docs-brand__mark--dark"
+            src={`${base}/logo-mark-dark.svg`}
+            alt=""
+            width="24"
+            height="24"
+          />
+          <span>FormaUI</span>
+        </a>
+
+        <nav class="docs-nav" aria-label="Primary navigation">
+          {nav.map((item) => (
+            <a
+              class:list={['docs-nav__link', pathname.includes(item.match) && 'docs-nav__link--active']}
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="docs-header__actions">
+          <button type="button" class="docs-search-btn" data-open-search aria-label="Search documentation">
+            <span class="home-row" style="gap: 0.4rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <span class="docs-search-btn__label">Search documentation...</span>
+            </span>
+            <kbd class="docs-kbd">⌘K</kbd>
+          </button>
+
+          <a
+            class="docs-icon-btn"
+            href="https://github.com/pardeep1916P/FormaUI/tree/feat/shadcn-multiframework-architecture"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub repository"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.13-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+          </a>
+
+          <button type="button" class="docs-icon-btn" data-theme-toggle aria-label="Toggle color theme">
+            <svg class="docs-theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg class="docs-theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="docs-icon-btn docs-mobile-toggle"
+            data-mobile-toggle
+            aria-label="Toggle menu"
+            aria-expanded="false"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="7" y2="7"></line>
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="17" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="docs-mobile-drawer" data-mobile-drawer data-open="false">
+        <div class="sidebar-group">
+          <p class="sidebar-group__title">Docs</p>
+          <ul class="sidebar-group__list">
+            <li><a class="sidebar-link" href={`${base}/docs/`}>Introduction</a></li>
+            <li><a class="sidebar-link" href={`${base}/docs/architecture/`}>Architecture</a></li>
+            <li><a class="sidebar-link" href={`${base}/docs/styling/`}>Styling (SCSS &amp; BEM)</a></li>
+            <li><a class="sidebar-link" href={`${base}/docs/frameworks/`}>Multi-Framework</a></li>
+            <li><a class="sidebar-link" href={`${base}/docs/languages/`}>JS &amp; TS Support</a></li>
+            <li><a class="sidebar-link" href={`${base}/themes/`}>Themes &amp; Tokens</a></li>
+            <li><a class="sidebar-link" href={`${base}/docs/licensing/`}>Licensing</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group__title">Components (14)</p>
+          <ul class="sidebar-group__list">
+            {comps.map((c) => (
+              <li><a class="sidebar-link" href={`${base}/components/${c.name}/`}>{c.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="docs-footer">
+      <div class="docs-footer__inner">
+        <span>
+          FormaUI (<code>feat/shadcn-multiframework-architecture</code>) · Apache-2.0. Components adapted from{' '}
+          <a href="https://ui.shadcn.com/" target="_blank" rel="noreferrer">shadcn/ui</a> (MIT).
+        </span>
+        <a href={`${base}/docs/licensing/`}>Attribution &amp; Licenses</a>
+      </div>
+    </footer>
+
+    <SearchDialog />
+
+    <script is:inline>
+      (() => {
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('formaui-theme', next);
+            } catch {
+              /* ignore storage errors */
+            }
+          });
+        });
+
+        const mobileToggle = document.querySelector('[data-mobile-toggle]');
+        const drawer = document.querySelector('[data-mobile-drawer]');
+        if (mobileToggle && drawer) {
+          mobileToggle.addEventListener('click', () => {
+            const open = drawer.getAttribute('data-open') === 'true';
+            drawer.setAttribute('data-open', String(!open));
+            mobileToggle.setAttribute('aria-expanded', String(!open));
+          });
+        }
+
+        document.querySelectorAll('[data-copy-code]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const text = btn.getAttribute('data-copy-code') || '';
+            try {
+              await navigator.clipboard.writeText(text);
+              btn.textContent = 'Copied';
+              setTimeout(() => {
+                btn.textContent = 'Copy';
+              }, 1400);
+            } catch {
+              btn.textContent = 'Failed';
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

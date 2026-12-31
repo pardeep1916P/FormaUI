@@ -1,0 +1,41 @@
+@use 'sass:map';
+@use 'variables' as v;
+
+@mixin respond-above($bp) {
+  $width: map.get(v.$breakpoints, $bp);
+  @if $width {
+    @media (min-width: $width) {
+      @content;
+    }
+  }
+}
+
+@mixin focus-ring {
+  outline: none;
+  border-color: var(--ui-color-ring);
+  box-shadow: 0 0 0 3px var(--ui-color-ring-soft);
+}
+
+@mixin focus-ring-invalid {
+  border-color: var(--ui-color-destructive);
+  box-shadow: 0 0 0 3px var(--ui-color-destructive-ring);
+}
+
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@mixin svg-reset($size: 1rem) {
+  width: $size;
+  height: $size;
+  flex-shrink: 0;
+  pointer-events: none;
+}

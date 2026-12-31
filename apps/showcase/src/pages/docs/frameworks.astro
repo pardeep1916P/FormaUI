@@ -1,0 +1,48 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const rows = [
+  ['React', 'TSX / JSX', '14 adapted (live in preview)', 'radix-ui + SCSS/BEM'],
+  ['Next.js', 'TSX / JSX', 'Reuses React (RSC docs; untested)', 'Use client directive preserved'],
+  ['Vue 3', 'SFC TS / JS', 'Planned (Phase 3)', 'Native SFC, shared --ui-* tokens'],
+  ['Nuxt', 'SFC TS / JS', 'Reuses Vue 3 (Planned)', 'SSR/hydration testing in Phase 3'],
+  ['Svelte 5', 'Svelte TS / JS', 'Planned (Phase 3)', 'Runes & native snippets'],
+  ['SvelteKit', 'Svelte TS / JS', 'Reuses Svelte 5 (Planned)', 'SSR/hydration testing in Phase 3'],
+  ['Angular', 'TypeScript', 'Planned (Phase 3)', 'Standalone + signals + CVA'],
+  ['SolidJS', 'TSX / JSX', 'Planned (Phase 3)', 'Fine-grained reactivity'],
+  ['Rust/WASM, Flutter, Compose, SwiftUI', 'Native platform', 'Roadmap only', 'Separate platform implementations'],
+];
+---
+
+<DocsLayout
+  title="Multi-Framework Support"
+  description="Honest compatibility matrix: Next.js reuses React, Nuxt reuses Vue, SvelteKit reuses Svelte."
+  section="Docs"
+  prev={{ label: 'Styling (SCSS & BEM)', href: `${base}/docs/styling/` }}
+  next={{ label: 'JS & TS Support', href: `${base}/docs/languages/` }}
+  toc={[{ id: 'matrix', label: 'Compatibility Matrix' }]}
+>
+  <section class="docs-section" id="matrix">
+    <h2>Compatibility Matrix</h2>
+    <p>Frameworks are never marked verified or supported until dedicated automated tests execute and pass.</p>
+    <div class="docs-table-wrap">
+      <table class="docs-table">
+        <thead>
+          <tr><th>Framework</th><th>Languages</th><th>Status</th><th>Architecture Notes</th></tr>
+        </thead>
+        <tbody>
+          {rows.map(([fw, lang, status, note]) => (
+            <tr>
+              <td><strong>{fw}</strong></td>
+              <td>{lang}</td>
+              <td>{status}</td>
+              <td>{note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</DocsLayout>

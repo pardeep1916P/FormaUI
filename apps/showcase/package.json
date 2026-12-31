@@ -12,7 +12,12 @@
   "dependencies": {
     "@astrojs/react": "7.1.11",
     "@astrojs/vue": "7.1.7",
+    "@formaui/core": "workspace:*",
+    "@formaui/styles": "workspace:*",
+    "@formaui/tokens": "workspace:*",
     "astro": "7.5.5",
+    "lucide-react": "^1.97.0",
+    "radix-ui": "^1.10.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vue": "3.5.48"

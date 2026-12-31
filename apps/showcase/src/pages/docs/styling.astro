@@ -1,0 +1,67 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const bemExample = `.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &__icon { display: inline-flex; }
+  &__label { display: inline-flex; }
+
+  &--default {
+    background-color: var(--ui-color-primary);
+    color: var(--ui-color-primary-foreground);
+  }
+
+  &--outline {
+    border-color: var(--ui-color-input);
+    background-color: var(--ui-color-background);
+  }
+}`;
+
+const optionalTailwind = `/* Optional Tailwind CSS v4 bridge (never required) */
+@import '@formaui/tokens/css';
+@import '@formaui/styles/css';
+
+@theme inline {
+  --color-primary: var(--ui-color-primary);
+  --color-background: var(--ui-color-background);
+  --color-foreground: var(--ui-color-foreground);
+  --color-border: var(--ui-color-border);
+  --radius-md: var(--ui-radius-md);
+}`;
+---
+
+<DocsLayout
+  title="Styling (SCSS & BEM)"
+  description="Author in modular SCSS with strict .ui-* BEM naming and --ui-* CSS custom properties. Distribute plain compiled CSS."
+  section="Docs"
+  prev={{ label: 'Architecture', href: `${base}/docs/architecture/` }}
+  next={{ label: 'Multi-Framework', href: `${base}/docs/frameworks/` }}
+  toc={[
+    { id: 'bem', label: 'BEM Convention' },
+    { id: 'distribution', label: 'Standalone CSS' },
+    { id: 'tailwind', label: 'Optional Tailwind Bridge' },
+  ]}
+>
+  <section class="docs-section" id="bem">
+    <h2>BEM Convention</h2>
+    <p>Every component follows <code>.ui-&lt;block&gt;</code>, <code>.ui-&lt;block&gt;__&lt;element&gt;</code>, and <code>.ui-&lt;block&gt;--&lt;modifier&gt;</code> with zero bare global element selectors.</p>
+    <CodeBlock code={bemExample} lang="scss" filename="button.scss" />
+  </section>
+
+  <section class="docs-section" id="distribution">
+    <h2>Standalone CSS</h2>
+    <p>Dart Sass compiles all 14 component stylesheets and base animations into <code>packages/styles/css/formaui.css</code>, <code>components.css</code>, and opt-in <code>reset.css</code>. Consumers never need Sass or Tailwind installed.</p>
+  </section>
+
+  <section class="docs-section" id="tailwind">
+    <h2>Optional Tailwind Bridge</h2>
+    <p>If your app already uses Tailwind CSS, you can map FormaUI's authoritative CSS custom properties inside <code>@theme</code> without modifying canonical component source files.</p>
+    <CodeBlock code={optionalTailwind} lang="css" filename="tailwind-bridge.css" />
+  </section>
+</DocsLayout>

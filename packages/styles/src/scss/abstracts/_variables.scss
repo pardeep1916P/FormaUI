@@ -1,0 +1,10 @@
+// Internal SCSS authoring variables (design tokens live exclusively in packages/tokens/tokens.css).
+$prefix: 'ui' !default;
+
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+  '2xl': 1536px,
+) !default;

@@ -1,0 +1,34 @@
+{
+  "name": "card",
+  "title": "Card",
+  "version": "0.1.0",
+  "category": "foundational",
+  "description": "Displays a card with header, title, description, action, content, and footer.",
+  "bemBlock": "ui-card",
+  "license": "Apache-2.0",
+  "attribution": {
+    "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/card.tsx",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 shadcn"
+  },
+  "dependencies": [],
+  "registryDependencies": [],
+  "styles": {
+    "scss": "registry/card/styles/card.scss",
+    "css": "registry/card/styles/card.css"
+  },
+  "frameworks": {
+    "react": {
+      "status": "adapted-live",
+      "ts": "registry/card/react/ts/card.tsx",
+      "js": "registry/card/react/js/card.jsx"
+    },
+    "nextjs": { "status": "reuses-react", "adapter": "react" },
+    "vue": { "status": "planned" },
+    "nuxt": { "status": "reuses-vue", "adapter": "vue" },
+    "svelte": { "status": "planned" },
+    "sveltekit": { "status": "reuses-svelte", "adapter": "svelte" },
+    "angular": { "status": "planned" },
+    "solid": { "status": "planned" }
+  }
+}

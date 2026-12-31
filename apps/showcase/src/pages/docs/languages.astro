@@ -1,0 +1,43 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const cmd = `node scripts/registry/generate-js.mjs
+node scripts/registry/validate.mjs`;
+---
+
+<DocsLayout
+  title="JavaScript & TypeScript Support"
+  description="Users are never forced to adopt TypeScript. Every canonical TSX component generates clean, valid JSX via the TypeScript Compiler API."
+  section="Docs"
+  prev={{ label: 'Multi-Framework', href: `${base}/docs/frameworks/` }}
+  next={{ label: 'Themes & Tokens', href: `${base}/themes/` }}
+  toc={[
+    { id: 'strategy', label: 'AST Generation Strategy' },
+    { id: 'validation', label: 'Validation Gate' },
+  ]}
+>
+  <section class="docs-section" id="strategy">
+    <h2>AST Generation Strategy</h2>
+    <p>
+      We never blindly rename <code>.tsx</code> files to <code>.jsx</code>. Instead,{' '}
+      <code>scripts/registry/generate-js.mjs</code> parses every canonical component through{' '}
+      <code>typescript.transpileModule</code> with <code>jsx: JsxEmit.Preserve</code>, strips all
+      type annotations/interfaces/generics, rewrites inter-component paths from{' '}
+      <code>/react/ts/</code> to <code>/react/js/</code>, preserves <code>'use client'</code> and
+      MIT license comments, and formats output with Prettier.
+    </p>
+  </section>
+
+  <section class="docs-section" id="validation">
+    <h2>Validation Gate</h2>
+    <p>
+      <code>scripts/registry/validate.mjs</code> parses every generated <code>.jsx</code> file to
+      verify zero syntax diagnostics and zero leaked TypeScript syntax (<code>interface</code>,{' '}
+      <code>export type</code>, or type annotations).
+    </p>
+    <CodeBlock code={cmd} lang="bash" filename="Terminal" />
+  </section>
+</DocsLayout>

@@ -1,0 +1,34 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "version": "0.1.0",
+  "category": "interactive",
+  "description": "A set of layered sections of content displayed one panel at a time.",
+  "bemBlock": "ui-tabs",
+  "license": "Apache-2.0",
+  "attribution": {
+    "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/tabs.tsx",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 shadcn"
+  },
+  "dependencies": ["radix-ui"],
+  "registryDependencies": [],
+  "styles": {
+    "scss": "registry/tabs/styles/tabs.scss",
+    "css": "registry/tabs/styles/tabs.css"
+  },
+  "frameworks": {
+    "react": {
+      "status": "adapted-live",
+      "ts": "registry/tabs/react/ts/tabs.tsx",
+      "js": "registry/tabs/react/js/tabs.jsx"
+    },
+    "nextjs": { "status": "reuses-react", "adapter": "react" },
+    "vue": { "status": "planned" },
+    "nuxt": { "status": "reuses-vue", "adapter": "vue" },
+    "svelte": { "status": "planned" },
+    "sveltekit": { "status": "reuses-svelte", "adapter": "svelte" },
+    "angular": { "status": "planned" },
+    "solid": { "status": "planned" }
+  }
+}

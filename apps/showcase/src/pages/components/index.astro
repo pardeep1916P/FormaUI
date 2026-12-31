@@ -1,0 +1,50 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import { loadAllComponents } from '@/data/registry';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all = loadAllComponents();
+const foundational = all.filter((c) => c.category === 'foundational');
+const interactive = all.filter((c) => c.category === 'interactive');
+---
+
+<DocsLayout
+  title="Components"
+  description="14 adapted shadcn/ui new-york-v4 components styled with SCSS, BEM, and CSS custom properties."
+  section="Components"
+  toc={[
+    { id: 'foundational', label: 'Foundational' },
+    { id: 'interactive', label: 'Interactive' },
+  ]}
+  next={{ label: 'Introduction', href: `${base}/docs/` }}
+>
+  <section class="docs-section" id="foundational">
+    <h2>Foundational ({foundational.length})</h2>
+    <div class="component-gallery">
+      {foundational.map((comp) => (
+        <a class="gallery-card" href={`${base}/components/${comp.name}/`}>
+          <div class="gallery-card__title">
+            <span>{comp.title}</span>
+            <span class="ui-badge ui-badge--secondary">TS / JS</span>
+          </div>
+          <p class="gallery-card__desc">{comp.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="docs-section" id="interactive">
+    <h2>Interactive ({interactive.length})</h2>
+    <div class="component-gallery">
+      {interactive.map((comp) => (
+        <a class="gallery-card" href={`${base}/components/${comp.name}/`}>
+          <div class="gallery-card__title">
+            <span>{comp.title}</span>
+            <span class="ui-badge ui-badge--secondary">Radix UI</span>
+          </div>
+          <p class="gallery-card__desc">{comp.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</DocsLayout>

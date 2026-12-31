@@ -1,0 +1,34 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "version": "0.1.0",
+  "category": "interactive",
+  "description": "A popup that displays information related to an element on hover or keyboard focus.",
+  "bemBlock": "ui-tooltip",
+  "license": "Apache-2.0",
+  "attribution": {
+    "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/tooltip.tsx",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 shadcn"
+  },
+  "dependencies": ["radix-ui"],
+  "registryDependencies": [],
+  "styles": {
+    "scss": "registry/tooltip/styles/tooltip.scss",
+    "css": "registry/tooltip/styles/tooltip.css"
+  },
+  "frameworks": {
+    "react": {
+      "status": "adapted-live",
+      "ts": "registry/tooltip/react/ts/tooltip.tsx",
+      "js": "registry/tooltip/react/js/tooltip.jsx"
+    },
+    "nextjs": { "status": "reuses-react", "adapter": "react" },
+    "vue": { "status": "planned" },
+    "nuxt": { "status": "reuses-vue", "adapter": "vue" },
+    "svelte": { "status": "planned" },
+    "sveltekit": { "status": "reuses-svelte", "adapter": "svelte" },
+    "angular": { "status": "planned" },
+    "solid": { "status": "planned" }
+  }
+}

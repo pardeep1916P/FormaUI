@@ -1,33 +1,64 @@
 ---
-import "../styles/global.css";
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { HomeWorkbench } from '@/previews/HomeWorkbench';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta
-      name="description"
-      content="FormaUI is an early-stage, source-first UI design system for React and Vue 3."
-    />
-    <title>FormaUI — one design system, multiple native implementations</title>
-  </head>
-  <body>
-    <main>
-      <p class="eyebrow">An open-source design system in progress</p>
-      <h1>One design system.<br />Multiple native implementations.</h1>
-      <p class="intro">
-        FormaUI is building a shared foundation for customizable UI components in React and Vue 3.
-        The repository is currently focused on architecture and project scaffolding.
+<BaseLayout
+  title="FormaUI — Multi-Framework shadcn/ui-Adapted Design System"
+  description="14 shadcn/ui-adapted components styled with SCSS, BEM, and CSS custom properties. TypeScript and JavaScript variants, zero Tailwind required."
+>
+  <section class="home-hero">
+    <a class="home-pill" href={`${base}/components/`}>
+      <span class="home-pill__dot" aria-hidden="true"></span>
+      <span>14 adapted shadcn/ui components · SCSS + BEM →</span>
+    </a>
+
+    <h1 class="home-title">Build your component library</h1>
+
+    <p class="home-subtitle">
+      Accessible shadcn/ui-adapted components styled with SCSS, BEM, and CSS custom properties.
+      TypeScript and JavaScript variants, zero Tailwind required.
+    </p>
+
+    <div class="home-ctas">
+      <a class="ui-button ui-button--default ui-button--size-lg" href={`${base}/docs/`}>
+        Get Started
+      </a>
+      <a class="ui-button ui-button--outline ui-button--size-lg" href={`${base}/components/`}>
+        Browse Components
+      </a>
+    </div>
+  </section>
+
+  <section class="home-workbench-wrap" aria-label="Interactive component showcase">
+    <div class="home-workbench">
+      <HomeWorkbench client:load />
+    </div>
+  </section>
+
+  <section class="home-features" aria-label="Architecture highlights">
+    <div class="home-feature">
+      <h3>SCSS + BEM + CSS Tokens</h3>
+      <p>
+        Author in modular Sass with strict <code>.ui-*</code> BEM classes and single-source{' '}
+        <code>--ui-*</code> CSS custom properties. Ship plain CSS with zero Tailwind dependency.
       </p>
-      <p class="status">Early stage · No production components or installation CLI are available yet.</p>
-      <nav aria-label="Project links">
-        <a href="https://github.com/pardeep1916P/FormaUI">Explore the repository</a>
-        <a href="https://github.com/pardeep1916P/FormaUI/blob/main/requirements/README.md">
-          Read the requirements
-        </a>
-      </nav>
-    </main>
-  </body>
-</html>
+    </div>
+    <div class="home-feature">
+      <h3>TypeScript &amp; JavaScript</h3>
+      <p>
+        Canonical <code>.tsx</code> sources automatically emit clean, Prettier-formatted{' '}
+        <code>.jsx</code> via the TypeScript compiler API — never blind file renaming.
+      </p>
+    </div>
+    <div class="home-feature">
+      <h3>Multi-Framework Roadmap</h3>
+      <p>
+        React (14 live adapted components; reused by Next.js) today. Native Vue/Nuxt, Svelte,
+        Angular, and SolidJS adapters planned next over the same registry contracts.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

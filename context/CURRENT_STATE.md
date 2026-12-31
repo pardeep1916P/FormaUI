@@ -1,12 +1,10 @@
 # Current state
 
-**Verified as of:** 2026-12-31 (`feat/shadcn-multiframework-architecture`, branched from `6cef0a3`)
+**Verified as of:** 2026-12-31 (`feat/shadcn-multiframework-architecture`)
 
-- The repository is a pnpm workspace with a minimal Astro showcase configured for React and Vue 3 integrations.
-- On this branch, the showcase serves at `/` on Vercel (`VERCEL` env) and at `/FormaUI1/` (`https://pardeep1916p.github.io/FormaUI1/`) for GitHub Pages, leaving `main` and `https://pardeep1916p.github.io/FormaUI/` untouched.
-- Dedicated branch-scoped workflows (`.github/workflows/ci-multiframework.yml` and `.github/workflows/deploy-formaui1.yml`) use SHA-256-safe native git checkout and omit duplicate `pnpm/action-setup` versions. Deployment to `pardeep1916P/FormaUI1` activates automatically once the repo exists and `FORMAUI1_DEPLOY_TOKEN` is configured.
-- Root scripts exist for linting, showcase type checking and building, and context validation.
-- `packages/`, `registry/`, `examples/`, `tests/`, and requirements directories establish planned boundaries; their detailed product functionality is not implemented.
-- No production UI components, complete CLI, versioned registry, or automated component test suite are available.
-
-Verify this file against the checkout before relying on it. See `PROJECT_STATUS.md` for milestone status.
+- Independent branch implementing FormaUI's **shadcn/ui-adapted, SCSS + BEM (`.ui-*`), single-source CSS Custom Properties (`--ui-*`)** architecture. `main` and `https://pardeep1916p.github.io/FormaUI/` remain untouched.
+- **Design foundation:** `packages/tokens/tokens.css` (single source of truth, light + `[data-theme="dark"]`), `packages/core/` (zero-dep `cn()`), `packages/styles/` (Dart Sass mixins/animations compiling 14 component stylesheets + `formaui.css` / `components.css` / opt-in `reset.css`).
+- **Component registry (`registry/`):** 14 components adapted from official `shadcn-ui/ui` `new-york-v4` (MIT, Copyright (c) 2023 shadcn) using unified `radix-ui` + `lucide-react` (`button`, `input`, `textarea`, `checkbox`, `radio-group`, `select`, `switch`, `badge`, `card`, `dialog`, `dropdown-menu`, `tooltip`, `tabs`, `accordion`). Canonical `.tsx`, AST-generated `.jsx` (`scripts/registry/generate-js.mjs`), `.scss`, compiled `.css`, and `metadata.json`.
+- **Documentation & showcase (`apps/showcase/`):** `ui.shadcn.com`-inspired Astro site with sticky blurred header, logo/favicon, `SearchDialog` (`⌘K`), theme toggle, mobile drawer, 3-column `DocsLayout` with sticky TOC scroll-spy, `PageActions` (Copy Page / Markdown / Coding Agent / ChatGPT / Claude / Perplexity / GitHub), Shiki dual-theme code blocks, live interactive `HomeWorkbench` and 14 component detail pages with Preview / Usage (TS/JS) / Install / Source (TS/JS) / SCSS & CSS tabs.
+- Serves at `/` on Vercel (`env.VERCEL`) and `/FormaUI1/` on GitHub Pages (`deploy-formaui1.yml`, awaiting user-created `pardeep1916P/FormaUI1` repo + `FORMAUI1_DEPLOY_TOKEN` secret).
+- **Remaining:** automated unit/browser/a11y tests (`vitest`, Playwright, axe-core), native Vue/Nuxt, Svelte/SvelteKit, Angular, and SolidJS adapters, CLI (`npx formaui`), and npm distribution packages.

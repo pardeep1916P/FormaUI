@@ -1,0 +1,46 @@
+.ui-checkbox {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 1px solid var(--ui-color-input);
+  border-radius: 4px;
+  background-color: var(--ui-color-input-bg);
+  color: var(--ui-color-primary-foreground);
+  box-shadow: var(--ui-shadow-xs);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--ui-transition-fast) var(--ui-ease-standard), border-color var(--ui-transition-fast) var(--ui-ease-standard), box-shadow var(--ui-transition-fast) var(--ui-ease-standard);
+}
+.ui-checkbox:focus-visible {
+  outline: none;
+  border-color: var(--ui-color-ring);
+  box-shadow: 0 0 0 3px var(--ui-color-ring-soft);
+}
+.ui-checkbox[data-state=checked], .ui-checkbox[data-state=indeterminate] {
+  border-color: var(--ui-color-primary);
+  background-color: var(--ui-color-primary);
+  color: var(--ui-color-primary-foreground);
+}
+.ui-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.ui-checkbox[aria-invalid=true] {
+  border-color: var(--ui-color-destructive);
+  box-shadow: 0 0 0 3px var(--ui-color-destructive-ring);
+}
+.ui-checkbox__indicator {
+  display: grid;
+  place-content: center;
+  color: currentColor;
+}
+.ui-checkbox__icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  pointer-events: none;
+}

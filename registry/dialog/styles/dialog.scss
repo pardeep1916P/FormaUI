@@ -1,0 +1,116 @@
+@use 'abstracts' as ab;
+
+.#{ab.$prefix}-dialog {
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ui-z-overlay);
+    background-color: var(--ui-color-overlay);
+    backdrop-filter: blur(2px);
+
+    &[data-state='open'] {
+      animation: ui-fade-in var(--ui-transition-fast) var(--ui-ease-standard);
+    }
+
+    &[data-state='closed'] {
+      animation: ui-fade-out var(--ui-transition-fast) var(--ui-ease-standard);
+    }
+  }
+
+  &__content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: var(--ui-z-dialog);
+    display: grid;
+    gap: var(--ui-spacing-4);
+    width: calc(100% - 2rem);
+    max-width: 32rem;
+    padding: var(--ui-spacing-6);
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-lg);
+    background-color: var(--ui-color-background);
+    color: var(--ui-color-foreground);
+    box-shadow: var(--ui-shadow-lg);
+    outline: none;
+
+    &[data-state='open'] {
+      animation: ui-dialog-in var(--ui-transition-normal) var(--ui-ease-standard);
+    }
+
+    &[data-state='closed'] {
+      animation: ui-dialog-out var(--ui-transition-fast) var(--ui-ease-standard);
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: var(--ui-spacing-4);
+    right: var(--ui-spacing-4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-xs);
+    background: transparent;
+    color: var(--ui-color-foreground);
+    opacity: 0.7;
+    cursor: pointer;
+    outline: none;
+    transition: opacity var(--ui-transition-fast) var(--ui-ease-standard);
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      @include ab.focus-ring;
+      opacity: 1;
+    }
+  }
+
+  &__close-icon {
+    @include ab.svg-reset(1rem);
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-spacing-2);
+    text-align: center;
+
+    @include ab.respond-above('sm') {
+      text-align: left;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--ui-text-lg);
+    font-weight: var(--ui-font-semibold);
+    line-height: var(--ui-leading-none);
+    letter-spacing: -0.015em;
+  }
+
+  &__description {
+    margin: 0;
+    color: var(--ui-color-muted-foreground);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-normal);
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--ui-spacing-2);
+
+    @include ab.respond-above('sm') {
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+  }
+}

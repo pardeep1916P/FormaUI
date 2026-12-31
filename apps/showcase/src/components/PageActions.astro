@@ -1,0 +1,103 @@
+---
+interface Props {
+  title: string;
+  markdown: string;
+  githubUrl?: string;
+}
+
+const {
+  title,
+  markdown,
+  githubUrl = 'https://github.com/pardeep1916P/FormaUI/tree/feat/shadcn-multiframework-architecture',
+} = Astro.props;
+
+const promptText = encodeURIComponent(
+  `Read this FormaUI documentation for "${title}" and help me integrate or customize it:\n\n${markdown.slice(0, 3000)}`,
+);
+---
+
+<div class="page-actions" data-page-actions>
+  <button type="button" class="page-actions__btn" data-copy-markdown={markdown}>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+    </svg>
+    <span>Copy Page</span>
+  </button>
+  <button
+    type="button"
+    class="page-actions__btn page-actions__caret"
+    aria-label="More page actions"
+    aria-expanded="false"
+    data-actions-toggle
+  >
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </button>
+  <div class="page-actions__menu" data-actions-menu data-open="false">
+    <button type="button" class="page-actions__item" data-copy-markdown={markdown}>
+      Copy as Markdown
+    </button>
+    <button type="button" class="page-actions__item" data-copy-markdown={`Please use this FormaUI component spec (SCSS + BEM + CSS custom properties, zero Tailwind required):\n\n${markdown}`}>
+      Copy for Coding Agent
+    </button>
+    <div class="page-actions__sep"></div>
+    <a class="page-actions__item" href={`https://chatgpt.com/?q=${promptText}`} target="_blank" rel="noreferrer">
+      Open in ChatGPT
+    </a>
+    <a class="page-actions__item" href={`https://claude.ai/new?q=${promptText}`} target="_blank" rel="noreferrer">
+      Open in Claude
+    </a>
+    <a class="page-actions__item" href={`https://www.perplexity.ai/search?q=${promptText}`} target="_blank" rel="noreferrer">
+      Open in Perplexity
+    </a>
+    <div class="page-actions__sep"></div>
+    <a class="page-actions__item" href={githubUrl} target="_blank" rel="noreferrer">
+      View on GitHub
+    </a>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-page-actions]').forEach((root) => {
+      const toggle = root.querySelector('[data-actions-toggle]');
+      const menu = root.querySelector('[data-actions-menu]');
+      if (!(toggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) return;
+
+      toggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const open = menu.getAttribute('data-open') === 'true';
+        menu.setAttribute('data-open', String(!open));
+        toggle.setAttribute('aria-expanded', String(!open));
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!root.contains(event.target)) {
+          menu.setAttribute('data-open', 'false');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-copy-markdown]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy-markdown') || '';
+        const span = btn.querySelector('span');
+        const original = span ? span.textContent : btn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          if (span) span.textContent = 'Copied!';
+          else btn.textContent = 'Copied!';
+          setTimeout(() => {
+            if (span) span.textContent = original;
+            else btn.textContent = original;
+          }, 1500);
+        } catch {
+          if (span) span.textContent = 'Failed';
+        }
+      });
+    });
+  })();
+</script>

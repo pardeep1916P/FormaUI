@@ -1,0 +1,34 @@
+{
+  "name": "input",
+  "title": "Input",
+  "version": "0.1.0",
+  "category": "foundational",
+  "description": "Displays a form input field or a component that looks like an input field.",
+  "bemBlock": "ui-input",
+  "license": "Apache-2.0",
+  "attribution": {
+    "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/input.tsx",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 shadcn"
+  },
+  "dependencies": [],
+  "registryDependencies": [],
+  "styles": {
+    "scss": "registry/input/styles/input.scss",
+    "css": "registry/input/styles/input.css"
+  },
+  "frameworks": {
+    "react": {
+      "status": "adapted-live",
+      "ts": "registry/input/react/ts/input.tsx",
+      "js": "registry/input/react/js/input.jsx"
+    },
+    "nextjs": { "status": "reuses-react", "adapter": "react" },
+    "vue": { "status": "planned" },
+    "nuxt": { "status": "reuses-vue", "adapter": "vue" },
+    "svelte": { "status": "planned" },
+    "sveltekit": { "status": "reuses-svelte", "adapter": "svelte" },
+    "angular": { "status": "planned" },
+    "solid": { "status": "planned" }
+  }
+}

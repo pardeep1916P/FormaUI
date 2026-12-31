@@ -44,7 +44,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build:showcase
+      - run: pnpm build
       - name: Deploy static output to FormaUI1 (gh-pages)
         env:
           DEPLOY_TOKEN: ${{ secrets.FORMAUI1_DEPLOY_TOKEN }}

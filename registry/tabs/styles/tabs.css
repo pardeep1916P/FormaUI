@@ -1,0 +1,98 @@
+.ui-tabs {
+  display: flex;
+  gap: var(--ui-spacing-2);
+}
+.ui-tabs--horizontal {
+  flex-direction: column;
+}
+.ui-tabs--vertical {
+  flex-direction: row;
+  align-items: flex-start;
+}
+.ui-tabs--vertical .ui-tabs__list {
+  flex-direction: column;
+  height: fit-content;
+}
+.ui-tabs--vertical .ui-tabs__trigger {
+  width: 100%;
+  justify-content: flex-start;
+}
+.ui-tabs__list {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 3px;
+  color: var(--ui-color-muted-foreground);
+}
+.ui-tabs__list--default {
+  height: 2.25rem;
+  border-radius: var(--ui-radius-lg);
+  background-color: var(--ui-color-muted);
+}
+.ui-tabs__list--line {
+  gap: var(--ui-spacing-1);
+  height: 2.25rem;
+  padding: 0;
+  border-bottom: 1px solid var(--ui-color-border);
+  background-color: transparent;
+}
+.ui-tabs__trigger {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: calc(100% - 1px);
+  padding: var(--ui-spacing-1) var(--ui-spacing-3);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-md);
+  background: transparent;
+  color: var(--ui-color-muted-foreground);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-sm);
+  font-weight: var(--ui-font-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color var(--ui-transition-fast) var(--ui-ease-standard), background-color var(--ui-transition-fast) var(--ui-ease-standard), box-shadow var(--ui-transition-fast) var(--ui-ease-standard);
+}
+.ui-tabs__trigger:hover {
+  color: var(--ui-color-foreground);
+}
+.ui-tabs__trigger:focus-visible {
+  outline: none;
+  border-color: var(--ui-color-ring);
+  box-shadow: 0 0 0 3px var(--ui-color-ring-soft);
+}
+.ui-tabs__trigger:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+.ui-tabs__trigger[data-state=active] {
+  background-color: var(--ui-color-background);
+  color: var(--ui-color-foreground);
+  box-shadow: var(--ui-shadow-xs);
+}
+.ui-tabs__trigger svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.ui-tabs__list--line .ui-tabs__trigger {
+  height: 100%;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.ui-tabs__list--line .ui-tabs__trigger[data-state=active] {
+  background-color: transparent;
+  border-bottom-color: var(--ui-color-foreground);
+  box-shadow: none;
+}
+.ui-tabs__content {
+  flex: 1;
+  outline: none;
+}

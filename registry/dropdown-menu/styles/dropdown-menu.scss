@@ -1,0 +1,121 @@
+@use 'abstracts' as ab;
+
+.#{ab.$prefix}-dropdown-menu {
+  &__content {
+    z-index: var(--ui-z-dropdown);
+    min-width: 10rem;
+    max-height: var(--radix-dropdown-menu-content-available-height);
+    padding: var(--ui-spacing-1);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-popover);
+    color: var(--ui-color-popover-foreground);
+    box-shadow: var(--ui-shadow-md);
+    transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+
+    &[data-state='open'] {
+      animation: ui-popover-in var(--ui-transition-fast) var(--ui-ease-standard);
+    }
+
+    &[data-state='closed'] {
+      animation: ui-popover-out var(--ui-transition-fast) var(--ui-ease-standard);
+    }
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--ui-spacing-2);
+    padding: 0.375rem var(--ui-spacing-2);
+    border-radius: var(--ui-radius-sm);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-tight);
+    cursor: default;
+    outline: none;
+    user-select: none;
+
+    svg {
+      @include ab.svg-reset(1rem);
+      color: var(--ui-color-muted-foreground);
+    }
+
+    &[data-highlighted],
+    &[data-state='open'] {
+      background-color: var(--ui-color-accent);
+      color: var(--ui-color-accent-foreground);
+    }
+
+    &[data-disabled] {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    &--inset {
+      padding-left: 2rem;
+    }
+
+    &--destructive {
+      color: var(--ui-color-destructive);
+
+      svg {
+        color: var(--ui-color-destructive);
+      }
+
+      &[data-highlighted] {
+        background-color: var(--ui-color-destructive-soft);
+        color: var(--ui-color-destructive);
+      }
+    }
+  }
+
+  &__indicator {
+    position: absolute;
+    left: var(--ui-spacing-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.875rem;
+    height: 0.875rem;
+    pointer-events: none;
+  }
+
+  &__check {
+    @include ab.svg-reset(1rem);
+  }
+
+  &__radio-dot {
+    @include ab.svg-reset(0.5rem);
+    fill: currentColor;
+  }
+
+  &__label {
+    padding: 0.375rem var(--ui-spacing-2);
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-font-medium);
+
+    &--inset {
+      padding-left: 2rem;
+    }
+  }
+
+  &__separator {
+    height: 1px;
+    margin: var(--ui-spacing-1) calc(-1 * var(--ui-spacing-1));
+    background-color: var(--ui-color-border);
+  }
+
+  &__shortcut {
+    margin-left: auto;
+    color: var(--ui-color-muted-foreground);
+    font-size: var(--ui-text-xs);
+    letter-spacing: 0.08em;
+  }
+
+  &__sub-chevron {
+    @include ab.svg-reset(1rem);
+    margin-left: auto;
+  }
+}

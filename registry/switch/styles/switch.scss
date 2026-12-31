@@ -1,0 +1,76 @@
+@use 'abstracts' as ab;
+
+.#{ab.$prefix}-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 1px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-full);
+  background-color: var(--ui-color-input);
+  box-shadow: var(--ui-shadow-xs);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--ui-transition-fast) var(--ui-ease-standard),
+    box-shadow var(--ui-transition-fast) var(--ui-ease-standard);
+
+  &:focus-visible {
+    @include ab.focus-ring;
+  }
+
+  &[data-state='checked'] {
+    background-color: var(--ui-color-primary);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &--size-default {
+    width: 2rem;
+    height: 1.15rem;
+
+    .#{ab.$prefix}-switch__thumb {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    &[data-state='checked'] .#{ab.$prefix}-switch__thumb {
+      transform: translateX(0.75rem);
+    }
+  }
+
+  &--size-sm {
+    width: 1.5rem;
+    height: 0.875rem;
+
+    .#{ab.$prefix}-switch__thumb {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+
+    &[data-state='checked'] .#{ab.$prefix}-switch__thumb {
+      transform: translateX(0.5rem);
+    }
+  }
+
+  &__thumb {
+    display: block;
+    border-radius: var(--ui-radius-full);
+    background-color: var(--ui-color-background);
+    pointer-events: none;
+    transition: transform var(--ui-transition-fast) var(--ui-ease-standard);
+  }
+}
+
+[data-theme='dark'] .#{ab.$prefix}-switch {
+  &[data-state='checked'] .#{ab.$prefix}-switch__thumb {
+    background-color: var(--ui-color-primary-foreground);
+  }
+
+  &[data-state='unchecked'] .#{ab.$prefix}-switch__thumb {
+    background-color: var(--ui-color-foreground);
+  }
+}

@@ -2,18 +2,21 @@
   "name": "formaui",
   "private": true,
   "type": "module",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=22.23.4",
     "pnpm": ">=12.31.0"
   },
   "scripts": {
-    "build": "pnpm build:showcase",
+    "build": "pnpm build:styles && pnpm build:showcase",
+    "build:styles": "pnpm --filter @formaui/styles build",
     "build:showcase": "pnpm --filter @formaui/showcase build",
-    "lint": "eslint . && prettier --check .",
-    "typecheck": "pnpm --filter @formaui/showcase typecheck",
+    "generate:js": "node scripts/registry/generate-js.mjs",
+    "validate:registry": "node scripts/registry/validate.mjs",
     "validate:context": "python3 scripts/context/validate_context.py",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "pnpm --filter @formaui/core typecheck && pnpm --filter @formaui/showcase typecheck",
     "format": "prettier --write ."
   },
   "devDependencies": {

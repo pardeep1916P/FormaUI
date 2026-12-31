@@ -1,0 +1,68 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const tree = `FormaUI/ (feat/shadcn-multiframework-architecture)
+├── .agent/                 # Architecture, requirements, trackers, ADRs
+├── packages/
+│   ├── tokens/             # Single source of truth (--ui-* CSS Custom Properties)
+│   ├── core/               # Framework-independent cn() helper
+│   └── styles/             # Modular Dart Sass abstracts & compiled CSS bundles
+├── registry/
+│   └── <component>/        # 14 adapted shadcn/ui components
+│       ├── metadata.json   # Deps, BEM block, framework status, MIT attribution
+│       ├── react/ts/       # Canonical TypeScript TSX
+│       ├── react/js/       # AST-generated JavaScript JSX
+│       └── styles/         # Authoring .scss + compiled standalone .css
+├── scripts/
+│   ├── build/compile-styles.mjs
+│   └── registry/{generate-js,validate}.mjs
+└── apps/showcase/          # This ui.shadcn.com-style Astro documentation site`;
+---
+
+<DocsLayout
+  title="Architecture"
+  description="Three independent layers: Design Foundation, Centralized Component Registry, and Distribution / Documentation."
+  section="Docs"
+  prev={{ label: 'Introduction', href: `${base}/docs/` }}
+  next={{ label: 'Styling (SCSS & BEM)', href: `${base}/docs/styling/` }}
+  toc={[
+    { id: 'layers', label: 'Three Layers' },
+    { id: 'layout', label: 'Repository Layout' },
+  ]}
+>
+  <section class="docs-section" id="layers">
+    <h2>Three Layers</h2>
+    <div class="docs-table-wrap">
+      <table class="docs-table">
+        <thead>
+          <tr><th>Layer</th><th>Directory</th><th>Responsibility</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A. Design Foundation</strong></td>
+            <td><code>packages/tokens</code>, <code>packages/styles</code>, <code>packages/core</code></td>
+            <td>Single-source CSS custom properties, Sass mixins/animations, compiled CSS, zero-dep <code>cn()</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>B. Component Registry</strong></td>
+            <td><code>registry/&lt;name&gt;/</code></td>
+            <td>Canonical shadcn/ui-adapted source (TS/JS), BEM SCSS + compiled CSS, metadata &amp; MIT attribution.</td>
+          </tr>
+          <tr>
+            <td><strong>C. Distribution &amp; Docs</strong></td>
+            <td><code>apps/showcase</code> *(planned: <code>cli</code>, npm)*</td>
+            <td>Live interactive docs site today; CLI source installer and per-framework npm packages planned in Phases 4–5.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="docs-section" id="layout">
+    <h2>Repository Layout</h2>
+    <CodeBlock code={tree} lang="text" filename="Directory layout" />
+  </section>
+</DocsLayout>

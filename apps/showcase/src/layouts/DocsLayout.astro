@@ -1,0 +1,199 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageActions from '@/components/PageActions.astro';
+import { COMPONENT_SLUGS, loadComponent } from '@/data/registry';
+
+interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface PagerLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  section?: string;
+  toc?: TocItem[];
+  markdown?: string;
+  prev?: PagerLink;
+  next?: PagerLink;
+}
+
+const {
+  title,
+  description,
+  section = 'Docs',
+  toc = [],
+  markdown = `# ${title}\n\n${description}`,
+  prev,
+  next,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pathname = Astro.url.pathname;
+
+const all = COMPONENT_SLUGS.map((slug) => loadComponent(slug));
+const foundational = all.filter((c) => c.category === 'foundational');
+const interactive = all.filter((c) => c.category === 'interactive');
+
+const guideLinks = [
+  { label: 'Introduction', href: `${base}/docs/` },
+  { label: 'Architecture', href: `${base}/docs/architecture/` },
+  { label: 'Styling (SCSS & BEM)', href: `${base}/docs/styling/` },
+  { label: 'Multi-Framework', href: `${base}/docs/frameworks/` },
+  { label: 'JS & TS Support', href: `${base}/docs/languages/` },
+  { label: 'Themes & Tokens', href: `${base}/themes/` },
+  { label: 'Licensing & Attribution', href: `${base}/docs/licensing/` },
+];
+
+function isActive(href: string): boolean {
+  const norm = (s: string) => s.replace(/\/+$/, '') || '/';
+  return norm(pathname) === norm(href);
+}
+---
+
+<BaseLayout title={`${title} — FormaUI`} description={description}>
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-group">
+        <p class="sidebar-group__title">Getting Started</p>
+        <ul class="sidebar-group__list">
+          {guideLinks.map((item) => (
+            <li>
+              <a
+                class:list={['sidebar-link', isActive(item.href) && 'sidebar-link--active']}
+                href={item.href}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-group__title">Foundational</p>
+        <ul class="sidebar-group__list">
+          {foundational.map((comp) => (
+            <li>
+              <a
+                class:list={[
+                  'sidebar-link',
+                  isActive(`${base}/components/${comp.name}/`) && 'sidebar-link--active',
+                ]}
+                href={`${base}/components/${comp.name}/`}
+              >
+                <span>{comp.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-group__title">Interactive</p>
+        <ul class="sidebar-group__list">
+          {interactive.map((comp) => (
+            <li>
+              <a
+                class:list={[
+                  'sidebar-link',
+                  isActive(`${base}/components/${comp.name}/`) && 'sidebar-link--active',
+                ]}
+                href={`${base}/components/${comp.name}/`}
+              >
+                <span>{comp.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-breadcrumb">
+        <a href={`${base}/`}>Home</a>
+        <span>/</span>
+        <span>{section}</span>
+        <span>/</span>
+        <span style="color: var(--ui-color-foreground);">{title}</span>
+      </div>
+
+      <div class="docs-page-head">
+        <div>
+          <h1 class="docs-title">{title}</h1>
+          <p class="docs-desc">{description}</p>
+        </div>
+        <PageActions title={title} markdown={markdown} />
+      </div>
+
+      <slot />
+
+      {(prev || next) && (
+        <nav class="docs-pager" aria-label="Page navigation">
+          {prev ? (
+            <a class="pager-link" href={prev.href}>
+              <span class="pager-link__dir">← Previous</span>
+              <strong>{prev.label}</strong>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a class="pager-link" style="text-align: right;" href={next.href}>
+              <span class="pager-link__dir">Next →</span>
+              <strong>{next.label}</strong>
+            </a>
+          )}
+        </nav>
+      )}
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      {toc.length > 0 && (
+        <>
+          <p class="docs-toc__title">On This Page</p>
+          <ul class="docs-toc__list">
+            {toc.map((item) => (
+              <li>
+                <a class="docs-toc__link" href={`#${item.id}`} data-toc-link={item.id}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </aside>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const links = Array.from(document.querySelectorAll('[data-toc-link]'));
+      if (links.length === 0) return;
+      const targets = links
+        .map((link) => document.getElementById(link.getAttribute('data-toc-link') || ''))
+        .filter(Boolean);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              links.forEach((l) =>
+                l.classList.toggle(
+                  'docs-toc__link--active',
+                  l.getAttribute('data-toc-link') === entry.target.id,
+                ),
+              );
+            }
+          }
+        },
+        { rootMargin: '-80px 0px -65% 0px' },
+      );
+      targets.forEach((t) => observer.observe(t));
+    })();
+  </script>
+</BaseLayout>

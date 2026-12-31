@@ -1,0 +1,34 @@
+{
+  "name": "button",
+  "title": "Button",
+  "version": "0.1.0",
+  "category": "foundational",
+  "description": "Displays a button or a component that looks like a button.",
+  "bemBlock": "ui-button",
+  "license": "Apache-2.0",
+  "attribution": {
+    "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/button.tsx",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 shadcn"
+  },
+  "dependencies": ["radix-ui"],
+  "registryDependencies": [],
+  "styles": {
+    "scss": "registry/button/styles/button.scss",
+    "css": "registry/button/styles/button.css"
+  },
+  "frameworks": {
+    "react": {
+      "status": "adapted-live",
+      "ts": "registry/button/react/ts/button.tsx",
+      "js": "registry/button/react/js/button.jsx"
+    },
+    "nextjs": { "status": "reuses-react", "adapter": "react" },
+    "vue": { "status": "planned" },
+    "nuxt": { "status": "reuses-vue", "adapter": "vue" },
+    "svelte": { "status": "planned" },
+    "sveltekit": { "status": "reuses-svelte", "adapter": "svelte" },
+    "angular": { "status": "planned" },
+    "solid": { "status": "planned" }
+  }
+}

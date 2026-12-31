@@ -1,0 +1,238 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+import { ComponentPreview } from '@/previews/ComponentPreview';
+import {
+  COMPONENT_SLUGS,
+  buildComponentMarkdown,
+  loadComponent,
+  type ComponentSlug,
+} from '@/data/registry';
+
+export function getStaticPaths() {
+  return COMPONENT_SLUGS.map((slug) => ({
+    params: { slug },
+    props: { slug },
+  }));
+}
+
+interface Props {
+  slug: ComponentSlug;
+}
+
+const { slug } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const comp = loadComponent(slug);
+const idx = COMPONENT_SLUGS.indexOf(slug);
+const prevSlug = idx > 0 ? COMPONENT_SLUGS[idx - 1] : null;
+const nextSlug = idx < COMPONENT_SLUGS.length - 1 ? COMPONENT_SLUGS[idx + 1] : null;
+const prev = prevSlug
+  ? { label: loadComponent(prevSlug).title, href: `${base}/components/${prevSlug}/` }
+  : { label: 'Components', href: `${base}/components/` };
+const next = nextSlug
+  ? { label: loadComponent(nextSlug).title, href: `${base}/components/${nextSlug}/` }
+  : undefined;
+
+const installDeps = comp.dependencies.length
+  ? `npm install ${comp.dependencies.join(' ')}`
+  : '# No external runtime dependencies required.';
+const markdown = buildComponentMarkdown(comp);
+---
+
+<DocsLayout
+  title={comp.title}
+  description={comp.description}
+  section="Components"
+  markdown={markdown}
+  prev={prev}
+  next={next}
+  toc={[
+    { id: 'preview', label: 'Preview & Usage' },
+    { id: 'installation', label: 'Installation' },
+    { id: 'source', label: 'Source Code' },
+    { id: 'styling', label: 'SCSS & Compiled CSS' },
+    { id: 'metadata', label: 'BEM & Attribution' },
+  ]}
+>
+  <section class="docs-section" id="preview">
+    <div class="preview-frame" data-tab-group="preview">
+      <div class="preview-frame__bar">
+        <div class="preview-frame__tabs" role="tablist" aria-label="View mode">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab-trigger="live">
+            Preview
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="usage-ts">
+            Usage (TS)
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="usage-js">
+            Usage (JS)
+          </button>
+        </div>
+        <span class="ui-badge ui-badge--outline">React · Next.js</span>
+      </div>
+      <div class="preview-frame__stage" data-tab-panel="live">
+        <ComponentPreview slug={comp.name} client:load />
+      </div>
+      <div data-tab-panel="usage-ts" hidden>
+        <CodeBlock code={comp.usageTs} lang="tsx" filename={`${comp.name}-demo.tsx`} />
+      </div>
+      <div data-tab-panel="usage-js" hidden>
+        <CodeBlock code={comp.usageJs} lang="jsx" filename={`${comp.name}-demo.jsx`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="docs-section" id="installation">
+    <h2>Installation</h2>
+    <p>
+      The CLI and npm packages are planned in Phases 4–5. Today, install the peer dependency (if
+      any) and copy the canonical source + compiled CSS directly from <code>registry/{comp.name}/</code>.
+    </p>
+    <div class="preview-frame" data-tab-group="install">
+      <div class="preview-frame__bar">
+        <div class="preview-frame__tabs" role="tablist" aria-label="Install method">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab-trigger="manual">
+            Manual (Today)
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="cli">
+            CLI (Planned)
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="npm">
+            npm (Planned)
+          </button>
+        </div>
+      </div>
+      <div data-tab-panel="manual">
+        <CodeBlock code={installDeps} lang="bash" filename="Terminal" />
+      </div>
+      <div data-tab-panel="cli" hidden>
+        <CodeBlock code={`npx formaui add ${comp.name}`} lang="bash" filename="Planned CLI" />
+      </div>
+      <div data-tab-panel="npm" hidden>
+        <CodeBlock
+          code={`npm install @formaui/react @formaui/styles`}
+          lang="bash"
+          filename="Planned npm package"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="docs-section" id="source">
+    <h2>Source Code (TypeScript &amp; JavaScript)</h2>
+    <p>
+      The JavaScript (<code>.jsx</code>) tab is AST-generated directly from the canonical{' '}
+      <code>.tsx</code> file using the TypeScript Compiler API and formatted with Prettier.
+    </p>
+    <div class="preview-frame" data-tab-group="source">
+      <div class="preview-frame__bar">
+        <div class="preview-frame__tabs" role="tablist" aria-label="Language variant">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab-trigger="ts">
+            TypeScript (.tsx)
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="js">
+            JavaScript (.jsx)
+          </button>
+        </div>
+        <span class="ui-badge ui-badge--secondary">.{comp.bemBlock}</span>
+      </div>
+      <div data-tab-panel="ts">
+        <CodeBlock code={comp.tsSource} lang="tsx" filename={comp.frameworks.react.ts} />
+      </div>
+      <div data-tab-panel="js" hidden>
+        <CodeBlock code={comp.jsSource} lang="jsx" filename={comp.frameworks.react.js} />
+      </div>
+    </div>
+  </section>
+
+  <section class="docs-section" id="styling">
+    <h2>SCSS &amp; Compiled CSS</h2>
+    <p>
+      Author styles in SCSS using BEM naming and <code>--ui-*</code> custom properties. Distribute
+      the compiled <code>.css</code> file so end users never need Sass or Tailwind CSS.
+    </p>
+    <div class="preview-frame" data-tab-group="styles">
+      <div class="preview-frame__bar">
+        <div class="preview-frame__tabs" role="tablist" aria-label="Stylesheet format">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab-trigger="scss">
+            SCSS (Authoring)
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="css">
+            CSS (Compiled)
+          </button>
+        </div>
+      </div>
+      <div data-tab-panel="scss">
+        <CodeBlock code={comp.scssSource} lang="scss" filename={comp.styles.scss} />
+      </div>
+      <div data-tab-panel="css" hidden>
+        <CodeBlock code={comp.cssSource} lang="css" filename={comp.styles.css} />
+      </div>
+    </div>
+  </section>
+
+  <section class="docs-section" id="metadata">
+    <h2>BEM, Dependencies &amp; Attribution</h2>
+    <div class="docs-table-wrap">
+      <table class="docs-table">
+        <tbody>
+          <tr>
+            <th>BEM Block</th>
+            <td><code>.{comp.bemBlock}</code></td>
+          </tr>
+          <tr>
+            <th>Dependencies</th>
+            <td>{comp.dependencies.length ? comp.dependencies.map((d) => <code>{d}</code>) : 'None'}</td>
+          </tr>
+          <tr>
+            <th>Registry deps</th>
+            <td>
+              {comp.registryDependencies.length
+                ? comp.registryDependencies.map((d) => (
+                    <a href={`${base}/components/${d}/`}><code>{d}</code></a>
+                  ))
+                : 'None'}
+            </td>
+          </tr>
+          <tr>
+            <th>Framework status</th>
+            <td>React: adapted (live here) · Next.js: reuses React · Vue/Svelte/Angular/Solid: planned</td>
+          </tr>
+          <tr>
+            <th>Upstream source</th>
+            <td>
+              <a href={comp.attribution.source} target="_blank" rel="noreferrer">
+                shadcn/ui new-york-v4
+              </a>{' '}
+              ({comp.attribution.license}, {comp.attribution.copyright})
+            </td>
+          </tr>
+          <tr>
+            <th>FormaUI License</th>
+            <td>{comp.license}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll('[data-tab-group]').forEach((group) => {
+        const triggers = Array.from(group.querySelectorAll('[data-tab-trigger]'));
+        const panels = Array.from(group.querySelectorAll('[data-tab-panel]'));
+        triggers.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-tab-trigger');
+            triggers.forEach((t) =>
+              t.setAttribute('aria-selected', String(t.getAttribute('data-tab-trigger') === target)),
+            );
+            panels.forEach((p) =>
+              p.toggleAttribute('hidden', p.getAttribute('data-tab-panel') !== target),
+            );
+          });
+        });
+      });
+    })();
+  </script>
+</DocsLayout>
