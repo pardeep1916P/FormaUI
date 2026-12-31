@@ -15,6 +15,7 @@
     "lint": "eslint . && prettier --check .",
     "typecheck": "pnpm --filter @formaui/core typecheck && pnpm exec tsc -p packages/components/tsconfig.json && pnpm --filter @formaui/showcase typecheck",
     "validate:context": "python3 scripts/context/validate_context.py",
+    "validate:registry": "python3 scripts/validation/validate_registry.py",
     "format": "prettier --write ."
   },
   "devDependencies": {

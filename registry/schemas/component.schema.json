@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pardeep1916p.github.io/FormaUI/schemas/component.schema.json",
+  "title": "FormaUI Component Manifest",
+  "description": "Versioned source-distribution manifest describing a canonical FormaUI component, its framework-native files, dependencies, styles, compatibility ranges, provenance, and integrity hashes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "name",
+    "version",
+    "category",
+    "tier",
+    "license",
+    "provenance",
+    "styles",
+    "registryDependencies",
+    "frameworks"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": ["forms", "overlays", "navigation", "data-display", "advanced"]
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["native", "headless"]
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin"],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "enum": ["original", "adapted"]
+        },
+        "upstreamUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "upstreamLicense": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "styles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relativePath"
+      }
+    },
+    "registryDependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    },
+    "frameworks": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": ["react", "vue3", "svelte", "angular", "solid", "preact", "lit"]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/frameworkTarget"
+      }
+    }
+  },
+  "$defs": {
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._@/-]+$"
+    },
+    "dependencyMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "fileEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "destination", "kind"],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "destination": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["component", "helper", "spec", "style", "type", "directive"]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "frameworkTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["versionRange", "files"],
+      "properties": {
+        "versionRange": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependencies": {
+          "$ref": "#/$defs/dependencyMap"
+        },
+        "devDependencies": {
+          "$ref": "#/$defs/dependencyMap"
+        },
+        "peerDependencies": {
+          "$ref": "#/$defs/dependencyMap"
+        },
+        "directives": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["use-client"]
+          }
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/fileEntry"
+          }
+        }
+      }
+    }
+  }
+}

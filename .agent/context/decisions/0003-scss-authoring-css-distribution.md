@@ -25,4 +25,4 @@ Adopt **Option 3**. Define semantic design tokens as `--fu-*` CSS custom propert
 ## Consequences
 
 - **Positive:** Framework-agnostic styling, zero runtime styling cost, no Tailwind or Sass requirement for consumers, safe adoption inside legacy and modern host apps.
-- **Negative:** Requires installing `sass` in `packages/styles` to automate CSS compilation. Until `sass` is installed and executed, temporary hand-authored CSS mirrors must be kept clearly labeled and replaced as soon as compilation runs.
+- **Negative:** Requires Dart Sass (`sass@2.3.0`, installed in `packages/styles`) to compile SCSS bundles to standalone CSS whenever stylesheets change.

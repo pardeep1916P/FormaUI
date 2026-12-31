@@ -11,8 +11,8 @@ Follow the repository-wide [`AGENTS.md`](../AGENTS.md) and [`.agent/README.md`](
 
 ## Key rules
 
-- Keep `packages/core/` framework-independent; keep React and Vue 3 implementations native under `packages/components/<name>/{react,vue3}/`.
+- Keep `packages/core/` framework-independent; keep canonical native framework adapters under `packages/components/<name>/` so npm shells and `registry/generated/` share one source (ADR `0005`).
 - Author styles in SCSS (`.fu-*`, `--fu-*`) and never require Sass or Tailwind from consumers.
 - Keep showcase previews importing production components from `packages/components/`.
 - Update `.agent/context/` and add a dated `.agent/context/changes/*.md` record for every meaningful change.
-- Report exact validation results; never claim unrun checks passed or planned features are implemented.
+- Run `pnpm lint`, `pnpm typecheck`, `pnpm validate:context`, `pnpm validate:registry`, and `pnpm build` when permitted; never claim unrun checks passed or planned frameworks/features are supported.

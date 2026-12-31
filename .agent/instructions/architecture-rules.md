@@ -18,10 +18,11 @@ Enforce the following package and directory boundaries at all times:
 4. **`apps/showcase/` — Astro documentation and preview app.**
    - Preview code under `apps/showcase/src/previews/<component>/{react,vue3}/` must import the real production components from `packages/components/`.
    - Never duplicate or fork production component internals inside the showcase.
-   - Preserve `base: '/forma-ui/'` for GitHub Pages compatibility.
-5. **`packages/cli/` and `registry/` — Future distribution layers.**
+   - Preserve `base: '/FormaUI/'` (exact case) for GitHub Pages compatibility.
+5. **`packages/{react,vue,...}/`, `packages/cli/`, and `registry/` — Dual distribution layers (ADR `0005`).**
+   - Derive **both** thin per-framework npm adapter shells and `registry/generated/` artifacts directly from canonical `packages/components/<name>/` source — zero duplicated component implementations.
    - Keep development source separate from `registry/schemas/`, `registry/manifests/`, and `registry/generated/`.
-   - Do not hand-edit generated registry artifacts or implement a speculative full CLI before requirements and security tests are approved.
+   - Do not hand-edit generated registry artifacts or implement speculative empty packages ahead of their milestone.
 
 ## Dependency direction
 
@@ -29,9 +30,10 @@ Enforce the following package and directory boundaries at all times:
 packages/core      <--  packages/components/*/common
 packages/core      <--  packages/components/*/{react,vue3}
 packages/styles    <--  packages/components/*/styles (tokens/mixins)
+packages/components <-- packages/{react,vue,svelte,angular,solid,lit} (planned thin npm shells)
 packages/components <-- apps/showcase/src/previews/*
-packages/components <-- examples/{react,vue3} (future)
-packages/components --> registry/generated (future reproducible build)
+packages/components <-- examples/* (planned meta-framework compatibility apps)
+packages/components --> registry/generated (planned reproducible build)
 ```
 
 Reverse dependencies are prohibited (for example, `packages/core` must never import from `packages/components` or `apps/showcase`).

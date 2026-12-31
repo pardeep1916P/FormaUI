@@ -1,6 +1,6 @@
 # FormaUI Agent Entry Point
 
-FormaUI is an open-source, source-first, multi-framework UI design system targeting native **React** and **Vue 3** implementations with shared framework-independent foundations.
+FormaUI is an open-source, source-first, multi-framework UI design system targeting universal native framework implementations (starting with **React** and **Vue 3**, expanding to Svelte 5, Angular, SolidJS, and additional ecosystems per [`requirements/00-project-overview/ROADMAP.md`](requirements/00-project-overview/ROADMAP.md)) with shared framework-independent foundations and dual distribution (npm packages + CLI/registry) from one canonical source.
 
 All repository-local agent instructions, skills, workflows, and persistent context live under **[`.agent/`](.agent/README.md)**.
 
@@ -20,9 +20,9 @@ Coding agents do **not** automatically discover `.agent/skills/`. Before modifyi
 - `.agent/` — authoritative agent instructions, skills, workflows, and context.
 - `packages/core/` — framework-independent foundation (zero React/Vue imports).
 - `packages/styles/` — SCSS authoring and standalone CSS distribution (no consumer Sass/Tailwind requirement).
-- `packages/components/<name>/` — native React and Vue 3 implementations (`button`, `input`, `checkbox`, `dialog`).
+- `packages/components/<name>/` — sole canonical component source (`spec/`, `common/`, `styles/`, `tests/`, and native framework adapters); thin npm shells and `registry/generated/` derive from here (zero duplicate copies).
 - `apps/showcase/src/previews/` — demonstrations importing production components (never duplicates).
 
 ## Closing workflow
 
-Update affected files under `.agent/context/` and add a dated change record under `.agent/context/changes/` before committing. Run existing checks (`pnpm lint`, `pnpm typecheck`, `pnpm validate:context`, `pnpm build`) when execution is allowed, and report exact verified vs. unrun status. See [`.github/copilot-instructions.md`](.github/copilot-instructions.md) for Copilot-specific entry guidance.
+Update affected files under `.agent/context/` and add a dated change record under `.agent/context/changes/` before committing. Run existing checks (`pnpm lint`, `pnpm typecheck`, `pnpm validate:context`, `pnpm validate:registry`, `pnpm build`) when execution is allowed, and report exact verified vs. unrun status. See [`.github/copilot-instructions.md`](.github/copilot-instructions.md) for Copilot-specific entry guidance.
