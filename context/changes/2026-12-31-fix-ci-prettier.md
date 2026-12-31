@@ -29,4 +29,4 @@
 
 ## Remaining work
 
-- Maintainer must check `pardeep1916P/FormaUI` Settings → Pages → Source is set to **GitHub Actions** (not *Deploy from a branch*) to stop `actions/jekyll-build-pages@v1` from running against `.astro` files on branch pushes.
+- Maintainer must check `pardeep1916P/FormaUI` Settings → Pages → Source is set to **GitHub Actions** (not _Deploy from a branch_) to stop `actions/jekyll-build-pages@v1` from running against `.astro` files on branch pushes.
