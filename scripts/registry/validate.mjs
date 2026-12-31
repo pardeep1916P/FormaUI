@@ -21,6 +21,26 @@ if (entries.length === 0) {
   errors.push('no component entries found in registry/');
 }
 
+function checkPlainJs(jsText, label) {
+  const parsed = ts.transpileModule(jsText, {
+    fileName: label,
+    reportDiagnostics: true,
+    compilerOptions: {
+      target: ts.ScriptTarget.ESNext,
+      module: ts.ModuleKind.ESNext,
+      jsx: ts.JsxEmit.Preserve,
+    },
+  });
+  if (parsed.diagnostics && parsed.diagnostics.length > 0) {
+    errors.push(`${label}: generated JS has syntax diagnostics`);
+  }
+  if (/\binterface\s+\w+|\bexport\s+type\s+|:\s*React\./.test(jsText)) {
+    errors.push(`${label}: generated JS appears to retain TypeScript syntax`);
+  }
+}
+
+let vueCount = 0;
+
 for (const entry of entries) {
   const dir = join(REGISTRY_DIR, entry.name);
   const metaPath = join(dir, 'metadata.json');
@@ -72,22 +92,41 @@ for (const entry of entries) {
   if (!reactJs || !existsSync(join(ROOT, reactJs))) {
     errors.push(`registry/${entry.name}: missing React JS source '${reactJs}'`);
   } else {
-    // Parse generated JSX as plain JS to guarantee no TypeScript annotations leaked through.
-    const jsText = readFileSync(join(ROOT, reactJs), 'utf8');
-    const parsed = ts.transpileModule(jsText, {
-      fileName: reactJs,
-      reportDiagnostics: true,
-      compilerOptions: {
-        target: ts.ScriptTarget.ESNext,
-        module: ts.ModuleKind.ESNext,
-        jsx: ts.JsxEmit.Preserve,
-      },
-    });
-    if (parsed.diagnostics && parsed.diagnostics.length > 0) {
-      errors.push(`registry/${entry.name}: generated JSX has syntax diagnostics`);
-    }
-    if (/\binterface\s+\w+|\bexport\s+type\s+|:\s*React\./.test(jsText)) {
-      errors.push(`registry/${entry.name}: generated JSX appears to retain TypeScript syntax`);
+    checkPlainJs(readFileSync(join(ROOT, reactJs), 'utf8'), reactJs);
+  }
+
+  // Validate Vue TS + JS SFCs
+  const vueTsDir = join(dir, 'vue', 'ts');
+  const vueJsDir = join(dir, 'vue', 'js');
+  if (existsSync(vueTsDir)) {
+    const vueFiles = readdirSync(vueTsDir).filter((f) => f.endsWith('.vue'));
+    if (!existsSync(vueJsDir)) {
+      errors.push(`registry/${entry.name}: missing vue/js/ generated directory`);
+    } else {
+      for (const file of vueFiles) {
+        const jsPath = join(vueJsDir, file);
+        if (!existsSync(jsPath)) {
+          errors.push(`registry/${entry.name}: missing generated vue/js/${file}`);
+          continue;
+        }
+        const sfc = readFileSync(jsPath, 'utf8');
+        if (sfc.includes('lang="ts"')) {
+          errors.push(`registry/${entry.name}/vue/js/${file}: still declares lang="ts"`);
+        }
+        const scriptMatch = sfc.match(/<script setup>([\s\S]*?)<\/script>/);
+        if (!scriptMatch) {
+          errors.push(`registry/${entry.name}/vue/js/${file}: missing <script setup> block`);
+        } else {
+          if (/\bwithDefaults\s*\(/.test(scriptMatch[1])) {
+            errors.push(`registry/${entry.name}/vue/js/${file}: invalid runtime withDefaults()`);
+          }
+          if (/\bdefineProps\s*\(\s*\)/.test(scriptMatch[1])) {
+            errors.push(`registry/${entry.name}/vue/js/${file}: empty defineProps() call`);
+          }
+          checkPlainJs(scriptMatch[1], `registry/${entry.name}/vue/js/${file}`);
+        }
+        vueCount += 1;
+      }
     }
   }
 }
@@ -98,4 +137,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Registry validation passed (${entries.length} component(s), SCSS/BEM & JSX clean).`);
+console.log(
+  `Registry validation passed (${entries.length} component(s), ${vueCount} Vue JS SFC(s), SCSS/BEM & JS/TS clean).`,
+);

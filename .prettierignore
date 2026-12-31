@@ -7,3 +7,12 @@ test-results
 pnpm-lock.yaml
 packages/styles/css/*.css
 registry/*/styles/*.css
+packages/react/dist
+packages/vue/dist
+registry/generated/index.json
+packages/react/package.json
+packages/vue/package.json
+packages/react/LICENSE
+packages/react/THIRD_PARTY_NOTICES.md
+packages/vue/LICENSE
+packages/vue/THIRD_PARTY_NOTICES.md

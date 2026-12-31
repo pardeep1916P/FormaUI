@@ -51,7 +51,7 @@
   pointer-events: none;
   margin-top: 2px;
   color: var(--ui-color-muted-foreground);
-  transition: transform var(--ui-transition-normal) var(--ui-ease-standard);
+  transition: transform var(--ui-transition-normal) var(--ui-ease-spring);
 }
 .ui-accordion__content {
   overflow: hidden;
@@ -60,10 +60,10 @@
   line-height: var(--ui-leading-normal);
 }
 .ui-accordion__content[data-state=open] {
-  animation: ui-accordion-down var(--ui-transition-normal) var(--ui-ease-standard);
+  animation: ui-accordion-down var(--ui-transition-normal) var(--ui-ease-out);
 }
 .ui-accordion__content[data-state=closed] {
-  animation: ui-accordion-up var(--ui-transition-normal) var(--ui-ease-standard);
+  animation: ui-accordion-up 180ms var(--ui-ease-standard);
 }
 .ui-accordion__content-inner {
   padding-bottom: var(--ui-spacing-4);
@@ -170,7 +170,8 @@
   box-shadow: 0 0 0 3px var(--ui-color-ring-soft);
 }
 .ui-button:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.97);
+  transition-duration: 90ms;
 }
 .ui-button:disabled, .ui-button[aria-disabled=true] {
   pointer-events: none;
@@ -387,6 +388,7 @@
   display: grid;
   place-content: center;
   color: currentColor;
+  animation: ui-check-pop 180ms var(--ui-ease-spring);
 }
 .ui-checkbox__icon {
   width: 0.875rem;
@@ -427,11 +429,16 @@
   box-shadow: var(--ui-shadow-lg);
   outline: none;
 }
-.ui-dialog__content[data-state=open] {
-  animation: ui-dialog-in var(--ui-transition-normal) var(--ui-ease-standard);
+.ui-dialog__content[data-state=open], .ui-dialog__content[open] {
+  animation: ui-dialog-in var(--ui-transition-normal) var(--ui-ease-out);
 }
 .ui-dialog__content[data-state=closed] {
   animation: ui-dialog-out var(--ui-transition-fast) var(--ui-ease-standard);
+}
+.ui-dialog__content::backdrop {
+  background-color: var(--ui-color-overlay);
+  backdrop-filter: blur(2px);
+  animation: ui-fade-in var(--ui-transition-fast) var(--ui-ease-out);
 }
 .ui-dialog__close {
   position: absolute;
@@ -536,6 +543,7 @@
   cursor: default;
   outline: none;
   user-select: none;
+  transition: background-color 120ms var(--ui-ease-out), color 120ms var(--ui-ease-out);
 }
 .ui-dropdown-menu__item svg {
   width: 1rem;
@@ -715,6 +723,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: ui-check-pop 180ms var(--ui-ease-spring);
 }
 .ui-radio-group__dot {
   width: 0.5rem;
@@ -822,6 +831,7 @@
   cursor: default;
   outline: none;
   user-select: none;
+  transition: background-color 120ms var(--ui-ease-out), color 120ms var(--ui-ease-out);
 }
 .ui-select__item[data-highlighted] {
   background-color: var(--ui-color-accent);
@@ -913,7 +923,7 @@
   border-radius: var(--ui-radius-full);
   background-color: var(--ui-color-background);
   pointer-events: none;
-  transition: transform var(--ui-transition-fast) var(--ui-ease-standard);
+  transition: transform 240ms var(--ui-ease-spring), background-color var(--ui-transition-fast) var(--ui-ease-out);
 }
 
 [data-theme=dark] .ui-switch[data-state=checked] .ui-switch__thumb {
@@ -1021,6 +1031,9 @@
 .ui-tabs__content {
   flex: 1;
   outline: none;
+}
+.ui-tabs__content[data-state=active], .ui-tabs__content:not([style*="display: none"]) {
+  animation: ui-tab-panel-in 200ms var(--ui-ease-out);
 }
 
 /* Component: textarea */

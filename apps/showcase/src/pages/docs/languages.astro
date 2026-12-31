@@ -3,15 +3,17 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
 import CodeBlock from '@/components/CodeBlock.astro';
 
 const cmd = `node scripts/registry/generate-js.mjs
+node scripts/registry/build-index.mjs
 node scripts/registry/validate.mjs`;
 ---
 
 <DocsLayout
   title="JavaScript & TypeScript Support"
-  description="Users are never forced to adopt TypeScript. Every canonical TSX component generates clean, valid JSX via the TypeScript Compiler API."
+  description="Users are never forced to adopt TypeScript. Every React TSX and Vue TS SFC generates clean, valid JS via the TypeScript Compiler API."
   section="Docs"
   toc={[
     { id: 'strategy', label: 'AST Generation Strategy' },
+    { id: 'vue', label: 'Vue Macro Conversion' },
     { id: 'validation', label: 'Validation Gate' },
   ]}
 >
@@ -19,20 +21,28 @@ node scripts/registry/validate.mjs`;
     <h2>AST Generation Strategy</h2>
     <p>
       We never blindly rename <code>.tsx</code> files to <code>.jsx</code>. Instead,{' '}
-      <code>scripts/registry/generate-js.mjs</code> parses every canonical component through{' '}
-      <code>typescript.transpileModule</code> with <code>jsx: JsxEmit.Preserve</code>, strips all
-      type annotations/interfaces/generics, rewrites inter-component paths from{' '}
-      <code>/react/ts/</code> to <code>/react/js/</code>, preserves <code>'use client'</code> and
-      MIT license comments, and formats output with Prettier.
+      <code>scripts/registry/generate-js.mjs</code> strips TypeScript syntax with{' '}
+      <code>jsx: JsxEmit.Preserve</code>, rewrites internal paths, preserves license headers, and
+      formats output with Prettier.
+    </p>
+  </section>
+
+  <section class="docs-section" id="vue">
+    <h2>Vue Macro Conversion</h2>
+    <p>
+      For Vue 3 SFCs, <code>withDefaults(defineProps&lt;T&gt;(), defaults)</code>,{' '}
+      <code>defineProps&lt;T&gt;()</code>, and <code>defineEmits&lt;T&gt;()</code> are converted
+      via the TypeScript AST into valid runtime JavaScript calls — never leaving broken empty{' '}
+      <code>withDefaults(defineProps(), ...)</code> behind.
     </p>
   </section>
 
   <section class="docs-section" id="validation">
     <h2>Validation Gate</h2>
     <p>
-      <code>scripts/registry/validate.mjs</code> parses every generated <code>.jsx</code> file to
-      verify zero syntax diagnostics and zero leaked TypeScript syntax (<code>interface</code>,{' '}
-      <code>export type</code>, or type annotations).
+      <code>scripts/registry/validate.mjs</code> parses every generated <code>.jsx</code> and{' '}
+      <code>.vue</code> file to verify zero syntax diagnostics, zero <code>lang="ts"</code> leaks,
+      and zero leftover TypeScript macros.
     </p>
     <CodeBlock code={cmd} lang="bash" filename="Terminal" />
   </section>

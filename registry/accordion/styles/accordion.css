@@ -50,7 +50,7 @@
   pointer-events: none;
   margin-top: 2px;
   color: var(--ui-color-muted-foreground);
-  transition: transform var(--ui-transition-normal) var(--ui-ease-standard);
+  transition: transform var(--ui-transition-normal) var(--ui-ease-spring);
 }
 .ui-accordion__content {
   overflow: hidden;
@@ -59,10 +59,10 @@
   line-height: var(--ui-leading-normal);
 }
 .ui-accordion__content[data-state=open] {
-  animation: ui-accordion-down var(--ui-transition-normal) var(--ui-ease-standard);
+  animation: ui-accordion-down var(--ui-transition-normal) var(--ui-ease-out);
 }
 .ui-accordion__content[data-state=closed] {
-  animation: ui-accordion-up var(--ui-transition-normal) var(--ui-ease-standard);
+  animation: ui-accordion-up 180ms var(--ui-ease-standard);
 }
 .ui-accordion__content-inner {
   padding-bottom: var(--ui-spacing-4);

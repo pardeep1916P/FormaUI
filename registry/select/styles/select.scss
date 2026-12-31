@@ -110,6 +110,9 @@
     cursor: default;
     outline: none;
     user-select: none;
+    transition:
+      background-color 120ms var(--ui-ease-out),
+      color 120ms var(--ui-ease-out);
 
     &[data-highlighted] {
       background-color: var(--ui-color-accent);

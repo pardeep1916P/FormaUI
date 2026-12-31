@@ -3,24 +3,23 @@ import DocsLayout from '@/layouts/DocsLayout.astro';
 import FrameworkGrid from '@/components/FrameworkGrid.astro';
 import CodeBlock from '@/components/CodeBlock.astro';
 
-const tokensImport = `/* 1. Import single-source CSS tokens & compiled component styles */
-import '@formaui/tokens/css';
+const tokensImport = `import '@formaui/tokens/css';
 import '@formaui/styles/css';`;
 
-const cliPlan = `# Planned CLI installer (Phase 4)
-npx formaui init
-npx formaui add button dialog`;
+const cliCmd = `node packages/cli/bin/formaui.mjs init
+node packages/cli/bin/formaui.mjs add button dialog`;
 ---
 
 <DocsLayout
   title="Installation"
-  description="How to install dependencies and structure your app. Pick your framework below."
+  description="How to initialize FormaUI, install components via CLI or packages, and configure styles."
   section="Docs"
   toc={[
     { id: 'frameworks', label: 'Frameworks' },
+    { id: 'cli', label: 'CLI' },
     { id: 'styles', label: 'Styles & Tokens' },
-    { id: 'react', label: 'React' },
-    { id: 'nextjs', label: 'Next.js' },
+    { id: 'react', label: 'React & Next.js' },
+    { id: 'vue', label: 'Vue & Nuxt' },
     { id: 'planned', label: 'Other Frameworks' },
   ]}
 >
@@ -29,38 +28,45 @@ npx formaui add button dialog`;
     <FrameworkGrid hrefPrefix="" />
   </section>
 
+  <section class="docs-section" id="cli">
+    <h2>CLI Source Installation</h2>
+    <p>
+      The zero-dependency CLI in <code>packages/cli/</code> detects framework, JS/TS language,
+      package manager, and lockfile; resolves transitive dependencies; validates SHA-256 hashes;
+      and refuses to overwrite user-edited files without <code>--overwrite</code>.
+    </p>
+    <CodeBlock code={cliCmd} lang="bash" filename="Terminal" />
+  </section>
+
   <section class="docs-section" id="styles">
     <h2>Styles &amp; Tokens</h2>
-    <p>
-      Import the compiled CSS bundles directly — no Tailwind CSS or Sass required in your app.
-    </p>
-    <CodeBlock code={tokensImport} lang="css" filename="app.css / main.tsx" />
+    <p>Import the compiled CSS bundles directly — no Tailwind CSS or Sass required.</p>
+    <CodeBlock code={tokensImport} lang="ts" filename="main.ts / app.tsx" />
   </section>
 
   <section class="docs-section" id="react">
-    <h2>React</h2>
-    <p>14 components are adapted and live in this preview (TypeScript + AST-generated JavaScript).</p>
-    <CodeBlock code="npm install radix-ui lucide-react" lang="bash" filename="Terminal" />
-    <div style="margin-top: 0.75rem;">
-      <CodeBlock code={cliPlan} lang="bash" filename="Planned CLI" />
-    </div>
+    <h2 id="nextjs">React &amp; Next.js</h2>
+    <p>
+      14 live components (<code>.tsx</code> + AST-generated <code>.jsx</code>) built into{' '}
+      <code>@formaui/react</code> with <code>'use client'</code> preserved for Next.js App Router.
+    </p>
+    <CodeBlock code="npm install radix-ui lucide-react" lang="bash" filename="Peer dependencies" />
   </section>
 
-  <section class="docs-section" id="nextjs">
-    <h2>Next.js</h2>
+  <section class="docs-section" id="vue">
+    <h2 id="nuxt">Vue 3 &amp; Nuxt</h2>
     <p>
-      Next.js reuses the React components directly. Interactive components include{' '}
-      <code>'use client'</code> at the top of the file for App Router compatibility.
+      14 native Vue 3 SFC components (TS + valid runtime JS SFCs via AST macro transform) built
+      into <code>@formaui/vue</code> with zero extra runtime dependencies beyond <code>vue</code>.
     </p>
   </section>
 
   <section class="docs-section" id="planned">
-    <h2 id="vue">Vue / Nuxt, Svelte / SvelteKit, Angular &amp; SolidJS</h2>
-    <p id="nuxt">
-      Native adapters for <strong id="svelte">Vue</strong>, <strong id="sveltekit">Nuxt</strong>,{' '}
-      <strong id="angular">Svelte</strong>, <strong id="solid">SvelteKit</strong>,{' '}
-      <strong>Angular</strong>, and <strong>SolidJS</strong> are scheduled for Phase 3 over the same{' '}
-      <code>--ui-*</code> CSS custom properties and BEM contracts.
+    <h2 id="svelte">Svelte, Angular &amp; SolidJS</h2>
+    <p id="sveltekit">
+      Native <strong id="angular">Svelte 5 / SvelteKit</strong>, <strong id="solid">Angular</strong>,
+      and <strong>SolidJS</strong> adapters are planned over the same <code>--ui-*</code> CSS
+      custom properties and BEM contracts.
     </p>
   </section>
 </DocsLayout>

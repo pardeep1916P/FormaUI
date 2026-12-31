@@ -2,14 +2,14 @@
 import DocsLayout from '@/layouts/DocsLayout.astro';
 
 const rows = [
-  ['React', 'TSX / JSX', '14 adapted (live in preview)', 'radix-ui + SCSS/BEM'],
-  ['Next.js', 'TSX / JSX', 'Reuses React (RSC docs; untested)', 'Use client directive preserved'],
-  ['Vue 3', 'SFC TS / JS', 'Planned (Phase 3)', 'Native SFC, shared --ui-* tokens'],
-  ['Nuxt', 'SFC TS / JS', 'Reuses Vue 3 (Planned)', 'SSR/hydration testing in Phase 3'],
-  ['Svelte 5', 'Svelte TS / JS', 'Planned (Phase 3)', 'Runes & native snippets'],
-  ['SvelteKit', 'Svelte TS / JS', 'Reuses Svelte 5 (Planned)', 'SSR/hydration testing in Phase 3'],
-  ['Angular', 'TypeScript', 'Planned (Phase 3)', 'Standalone + signals + CVA'],
-  ['SolidJS', 'TSX / JSX', 'Planned (Phase 3)', 'Fine-grained reactivity'],
+  ['React', 'TSX / JSX', '14 live (CLI + @formaui/react)', 'radix-ui + SCSS/BEM'],
+  ['Next.js', 'TSX / JSX', 'Reuses React (use client preserved)', 'App Router RSC untested live'],
+  ['Vue 3', 'SFC TS / JS', '14 live (CLI + @formaui/vue)', 'Native HTML/ARIA, zero extra deps'],
+  ['Nuxt', 'SFC TS / JS', 'Reuses Vue 3 (SSR untested live)', 'Shared --ui-* tokens & BEM'],
+  ['Svelte 5', 'Svelte TS / JS', 'Planned', 'Not implemented yet'],
+  ['SvelteKit', 'Svelte TS / JS', 'Reuses Svelte 5 (Planned)', 'Not implemented yet'],
+  ['Angular', 'TypeScript', 'Planned', 'Not implemented yet'],
+  ['SolidJS', 'TSX / JSX', 'Planned', 'Not implemented yet'],
   ['Rust/WASM, Flutter, Compose, SwiftUI', 'Native platform', 'Roadmap only', 'Separate platform implementations'],
 ];
 ---
@@ -22,11 +22,11 @@ const rows = [
 >
   <section class="docs-section" id="matrix">
     <h2>Compatibility Matrix</h2>
-    <p>Frameworks are never marked verified or supported until dedicated automated tests execute and pass.</p>
+    <p>Frameworks are only marked live when implemented and built; browser/SSR matrix tests remain tracked separately.</p>
     <div class="docs-table-wrap">
       <table class="docs-table">
         <thead>
-          <tr><th>Framework</th><th>Languages</th><th>Status</th><th>Architecture Notes</th></tr>
+          <tr><th>Framework</th><th>Languages</th><th>Status</th><th>Notes</th></tr>
         </thead>
         <tbody>
           {rows.map(([fw, lang, status, note]) => (

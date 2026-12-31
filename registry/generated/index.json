@@ -1,0 +1,1162 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryVersion": "0.1.0",
+  "tokens": {
+    "css": "packages/tokens/tokens.css",
+    "sha256": "3a741876c3902ad5ec9e4870f8af9f1fa424873f62f831a548c25c162dac080c"
+  },
+  "core": {
+    "cn": "packages/core/src/cn.ts",
+    "sha256": "a2d71f390925346e2727cf34d629244802cadaabb36e050e450fc410d55aa1f2"
+  },
+  "styles": {
+    "bundle": "packages/styles/css/formaui.css",
+    "sha256": "8ee57f9617a4c6cda69eeac60f03c148e6a9262c8d0263bd0d89ce09464e1915"
+  },
+  "components": [
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "version": "0.1.0",
+      "category": "interactive",
+      "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+      "bemBlock": "ui-accordion",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/accordion.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/accordion/styles/accordion.css",
+          "sha256": "4b5a7720a2e24924269cae2f6321e1afebe39d68fa7524a77ea01fa1d92b5b76"
+        },
+        {
+          "path": "registry/accordion/styles/accordion.scss",
+          "sha256": "996143e0b48f23b1ceb2f7d897884979a67c88b71bdf6bbd2dead0a6c2a12501"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/accordion/react/ts/accordion.tsx",
+              "sha256": "3e668dceb1fb668e5d7455636b62207a8b3809eb86ca8e6d858704886f47ad39"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/accordion/react/js/accordion.jsx",
+              "sha256": "3ef8f44adefd5f46c22da2702933286bfa8eb93d0d27f19b530a7302fe69c884"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/accordion/vue/ts/Accordion.vue",
+              "sha256": "952b23d18ee8ec48ee02d63f6fb895a2881ce1b13296193958acc2b11c2e37c8"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/accordion/vue/js/Accordion.vue",
+              "sha256": "8c3ab8dd0b8abe1eeb2dc6139d57fe6cccce0fe9b943518716835b02e8deaa6a"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "version": "0.1.0",
+      "category": "foundational",
+      "description": "Displays a badge or a component that looks like a badge.",
+      "bemBlock": "ui-badge",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/badge.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/badge/styles/badge.css",
+          "sha256": "5edbe9cd14382ff2dac078fa2aee17461ae4fd9ab09a5fd849bf0a75094edb69"
+        },
+        {
+          "path": "registry/badge/styles/badge.scss",
+          "sha256": "3441c96c0aa9c3a711eb54eeb0dfcd26e4594c4316a1d75f3f2240a53b55fb9d"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/badge/react/ts/badge.tsx",
+              "sha256": "baab5c4f827893d9e3bd59a1ab8e306267ac08f339886bff1827cdacefe74e8e"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/badge/react/js/badge.jsx",
+              "sha256": "bc1f24c01e97bde12ad4e5111c6afe8400738f92da188f694ced1e2165be5bd1"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/badge/vue/ts/Badge.vue",
+              "sha256": "c13f5511dc2158f6b3b2f4b0f3208a4355b6d949f1d4563099cccf0810b80bab"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/badge/vue/js/Badge.vue",
+              "sha256": "7894b955fee60d703472d785f41fb572998f91162bddabe02b4029ebefdefc94"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "version": "0.1.0",
+      "category": "foundational",
+      "description": "Displays a button or a component that looks like a button.",
+      "bemBlock": "ui-button",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/button.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/button/styles/button.css",
+          "sha256": "5798e29429ab2890a99921a48735ffa4797301fb7b70b217b2f9126f55a02243"
+        },
+        {
+          "path": "registry/button/styles/button.scss",
+          "sha256": "07fc734b3636468ec5dc15a050d80032745b28e2b540f8f37aa4ea866c6c8886"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/button/react/ts/button.tsx",
+              "sha256": "b4f8d7d27bc1c104d6a20d02910fcafd702cf2da41ad1f604acc8336a11a07f9"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/button/react/js/button.jsx",
+              "sha256": "03ed88ee3b208c25f5954dd120625d27cc985094d125352abe63f0ee86813f0f"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/button/vue/ts/Button.vue",
+              "sha256": "797f7ddffe0c9d840540d1558efa17b3e865bcf71a0a49307bc28045fc6379f5"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/button/vue/js/Button.vue",
+              "sha256": "db32eaa55d19d13c7e9ad651c478fa1ee2ea7f1639e03bf8388b92c44dc85c34"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "version": "0.1.0",
+      "category": "foundational",
+      "description": "Displays a card with header, title, description, action, content, and footer.",
+      "bemBlock": "ui-card",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/card.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/card/styles/card.css",
+          "sha256": "be7d7a8282d681e71a77f6e001e4bdf540066a6238fdf8925538dd3479f5e9bd"
+        },
+        {
+          "path": "registry/card/styles/card.scss",
+          "sha256": "550456f9416e95233652d7bc103c8b98492bea9a398cebb224821f1b4f559faf"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/card/react/ts/card.tsx",
+              "sha256": "33aefe4219ca9603914a05130eaf47c1027be9894f41a4dfac909574a289846b"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/card/react/js/card.jsx",
+              "sha256": "f84a1c3d6c22347ebd49afe25c8a1521ec06c441f44811354b5b9ee6191e52fd"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/card/vue/ts/Card.vue",
+              "sha256": "89e8da7033e5397d931fd8013d211fb73300522c071231252934e0fccaab6ce8"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/card/vue/js/Card.vue",
+              "sha256": "f4c2b32bc18418a915340f35da8fc1cc447b9e9f9f6d13518361d9a392104763"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "version": "0.1.0",
+      "category": "foundational",
+      "description": "A control that allows the user to toggle between checked, unchecked, and indeterminate states.",
+      "bemBlock": "ui-checkbox",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/checkbox.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/checkbox/styles/checkbox.css",
+          "sha256": "96fc6ca2355f4dc9d52c317e35927ab6249949c9d82c63e5ae9bf5f1e04beee9"
+        },
+        {
+          "path": "registry/checkbox/styles/checkbox.scss",
+          "sha256": "56e6b237fa1fcefd4c93494e38087a900a27c25d53ae5b6a294c905f07a74b85"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/checkbox/react/ts/checkbox.tsx",
+              "sha256": "28a26ad65da522edf92b4f54e5412bd233b36bf58e4fac43c52f70b0a7c2f179"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/checkbox/react/js/checkbox.jsx",
+              "sha256": "f995a5bdb0b7b6c2694f9cec07af7a9f09668853b8b55d698e15e7e708b20b6d"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/checkbox/vue/ts/Checkbox.vue",
+              "sha256": "4051b2585b021ed96e18a20c0abd089bec014be1e5cf060f9ba18a94e56254cf"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/checkbox/vue/js/Checkbox.vue",
+              "sha256": "31d291c8d6be83f2a78a1079fcd04214bfe20539a73e6524dc541fa71ffcd4f7"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "version": "0.1.0",
+      "category": "interactive",
+      "description": "A window overlaid on the primary window rendering content beneath inert background.",
+      "bemBlock": "ui-dialog",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/dialog.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "styles": [
+        {
+          "path": "registry/dialog/styles/dialog.css",
+          "sha256": "68ac19158b205ed41e96d060434f8d4c4727f301b62744102dc2b0943251a0ed"
+        },
+        {
+          "path": "registry/dialog/styles/dialog.scss",
+          "sha256": "a5956579aa75712b7d44b7ee96b89646caaaafcdfa3234ae8629c019f0d3c564"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/dialog/react/ts/dialog.tsx",
+              "sha256": "4435bae86c2d0ef849214e41a3abf5d3a30aa2771d170732d23c43334f4de3a8"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/dialog/react/js/dialog.jsx",
+              "sha256": "95bc17c526b0d4264bb68687e8bea0a369037e6c4b5c419c56e423fba1f12cd5"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/dialog/vue/ts/Dialog.vue",
+              "sha256": "88b620de6bedff4a2f05e3b5641351d3edf57a2308c02d62dbdc83c3d951904c"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/dialog/vue/js/Dialog.vue",
+              "sha256": "3685f9a8f02901217bced945f490c6d30128d5703dd1e6643975d450aefacdc0"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "version": "0.1.0",
+      "category": "interactive",
+      "description": "Displays a menu of actions or options triggered by a button.",
+      "bemBlock": "ui-dropdown-menu",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/dropdown-menu.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/dropdown-menu/styles/dropdown-menu.css",
+          "sha256": "54a106646429d0402373d5b9268ebb2c3affe86dbd3fed43a9d74396b101d832"
+        },
+        {
+          "path": "registry/dropdown-menu/styles/dropdown-menu.scss",
+          "sha256": "c3409662b5a7d857f6d753a248868e369bd46c03928404b17ec9fd196b2ab168"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/dropdown-menu/react/ts/dropdown-menu.tsx",
+              "sha256": "611f66f740ed1d8835617838f4e4c473bf83074c6e580b47e277adefed6a17b1"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/dropdown-menu/react/js/dropdown-menu.jsx",
+              "sha256": "f830954633e2bc46f64867a2ae2788399dd23a8debb1f84e63f059c435b6a0ff"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/dropdown-menu/vue/ts/DropdownMenu.vue",
+              "sha256": "9178d7514c25872da8a2ea15a9600f6de53309c4177b80db701a8b1bc480d43f"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/dropdown-menu/vue/js/DropdownMenu.vue",
+              "sha256": "e05e2da8aff1c99b9e0c9c0b93feae3d17f64e594067d04b927ccabbc2f92652"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "version": "0.1.0",
+      "category": "foundational",
+      "description": "Displays a form input field or a component that looks like an input field.",
+      "bemBlock": "ui-input",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/input.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/input/styles/input.css",
+          "sha256": "09e0d5e1428dd9e6c1728ef84d68be0b05d2afaacbe0e10949a320d967e947d0"
+        },
+        {
+          "path": "registry/input/styles/input.scss",
+          "sha256": "f32e02ba42ebb7d55bf2a0bb78fdc920dde1e3debe0dba53cce3758f41687f14"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/input/react/ts/input.tsx",
+              "sha256": "b2d413f911f872dcee9bfe02e1f54c775bfcc16090e935dc5d469ecd1ab0a971"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/input/react/js/input.jsx",
+              "sha256": "217b4a3ed93ef556514854fd01e04a22b3c59fbb73985e02f6c586d0c0ebf85d"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/input/vue/ts/Input.vue",
+              "sha256": "c0c9794fd0e83a27c8ccf1af645b19805f0fbf41c7fec5aa443a918c79a039e6"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/input/vue/js/Input.vue",
+              "sha256": "2b934717b3d9b3a859fa59bebcd04ab3f778894a0ceac651db6dd397af798079"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "version": "0.1.0",
+      "category": "foundational",
+      "description": "A set of checkable buttons where no more than one button can be checked at a time.",
+      "bemBlock": "ui-radio-group",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/radio-group.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/radio-group/styles/radio-group.css",
+          "sha256": "70aa74e7b75774bbb0faf96535138cf45e6bc83f494f0f0e74203a3fe99ba523"
+        },
+        {
+          "path": "registry/radio-group/styles/radio-group.scss",
+          "sha256": "6470cf8b4748e13ff7bf47f3622020e1ae1b0a1e1242c226b98e8cc84b844d2a"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/radio-group/react/ts/radio-group.tsx",
+              "sha256": "09116d2e30eb75686d144b64061c6815368a94bb90fff35ac19bbbdc7db9cfdd"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/radio-group/react/js/radio-group.jsx",
+              "sha256": "a8ab5a5a227c3692e3691e2991648f0e0c9aabdb36ec22c0dba77230806bb825"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/radio-group/vue/ts/RadioGroup.vue",
+              "sha256": "3a6a4cb65fef692fe2377bde45c73751c92f87b5d04c8f6dcf0ffb77959d4e9b"
+            },
+            {
+              "path": "registry/radio-group/vue/ts/RadioGroupItem.vue",
+              "sha256": "e8a4340940555b1197088b92a6644e97d818a1216b170ece0bf151ecea677cab"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/radio-group/vue/js/RadioGroup.vue",
+              "sha256": "373c4eaac05ed0fd9fcdc3ecfb65af27e60f9a9c71e4d7e44eff1d05c9217461"
+            },
+            {
+              "path": "registry/radio-group/vue/js/RadioGroupItem.vue",
+              "sha256": "e85d4562ebfeeab967a3eb78ee34050c9438a50f72d41cb691ff2993ff82764b"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "version": "0.1.0",
+      "category": "foundational",
+      "description": "Displays a list of options for the user to pick from — triggered by a button.",
+      "bemBlock": "ui-select",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/select.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/select/styles/select.css",
+          "sha256": "37f27d8b62783402ec04995897dee666feb69b9f94a05a147affe775e0a01d85"
+        },
+        {
+          "path": "registry/select/styles/select.scss",
+          "sha256": "c7c08e8626e260b08184749807a277b26c8bb39866b652e87b7de759a6a21591"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/select/react/ts/select.tsx",
+              "sha256": "102ac56eff3ef0188061fec173baaeb02abbc5e8ff3f876b1b2f6a90a93012e8"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/select/react/js/select.jsx",
+              "sha256": "eeef80c8d483b25c0c64767e06b6b0293deae2145cc77eb2b1bc530ce3596edc"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/select/vue/ts/Select.vue",
+              "sha256": "747de53c7f02b451b51d0c4c58b8fb60c4c48c6b54db69466a90f796a6d8b5ad"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/select/vue/js/Select.vue",
+              "sha256": "be8f2c04dbcd781e963c04df81aa84136c5160f05f2f658a69908beaed67eeaf"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "version": "0.1.0",
+      "category": "foundational",
+      "description": "A control that allows the user to toggle between checked and not checked.",
+      "bemBlock": "ui-switch",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/switch.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/switch/styles/switch.css",
+          "sha256": "b2eae4fbe2101e573ef6ed2f46cc148334fe3814ec7fc230d5d5faf66427623f"
+        },
+        {
+          "path": "registry/switch/styles/switch.scss",
+          "sha256": "a2cc44b9b05a915dece63f495799840ca35bb501d6dd6b44a267f4de4fee972e"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/switch/react/ts/switch.tsx",
+              "sha256": "88e4a398ab6a8968c72d8c71f1da9240cb0d5dcec98a9695930d9220b9b69831"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/switch/react/js/switch.jsx",
+              "sha256": "c2b9f7bd1c95104e7316d4b78b9b566d6bdbb33c89d23a043d139a8da551e5b4"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/switch/vue/ts/Switch.vue",
+              "sha256": "ca5a979daafab7bb9c389d8e30c45f2790a21eb3c9f34423a8cec9b071057e51"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/switch/vue/js/Switch.vue",
+              "sha256": "9f18f7445e6d252df805527acb24dcd0ec4e43e5b5bf5462a1939fd7eaa21d7a"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "version": "0.1.0",
+      "category": "interactive",
+      "description": "A set of layered sections of content displayed one panel at a time.",
+      "bemBlock": "ui-tabs",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/tabs.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/tabs/styles/tabs.css",
+          "sha256": "7d71060ff54a61a6ad8901d2c376ad6b86f7d0a97dd9202f0a09102ba64508c5"
+        },
+        {
+          "path": "registry/tabs/styles/tabs.scss",
+          "sha256": "ec4690a3151c2a801d75a5b266eab6f3946a93b505c75ae47252c8d7ba82a9f7"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/tabs/react/ts/tabs.tsx",
+              "sha256": "6e05a5b8abd6e5bf9f03256aa80551e8f707a6d29bfa310824c023d7ae44239c"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/tabs/react/js/tabs.jsx",
+              "sha256": "f5d8bead4a5f982c4ab4cad1cce3a21cd3f81549a8403a17514e9c9271013cbe"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/tabs/vue/ts/Tabs.vue",
+              "sha256": "8076a0efa8e921fd2a2d2e2342fa8216e81637e41560df62e59936ea457fba67"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/tabs/vue/js/Tabs.vue",
+              "sha256": "bd40a88630ef8c9b5e10a187e45a421bbe920db79e0b0902df40ab132d4e7228"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "version": "0.1.0",
+      "category": "foundational",
+      "description": "Displays a multi-line form textarea field with auto-sizing support.",
+      "bemBlock": "ui-textarea",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/textarea.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/textarea/styles/textarea.css",
+          "sha256": "84adc798c879261db2bd5c663b9147e8d57e2da73b97ee283d0fc7c508797f98"
+        },
+        {
+          "path": "registry/textarea/styles/textarea.scss",
+          "sha256": "4c04545817d1ae502aa380333b8c749686070fe3214e011b00b9e6b74d550ac8"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/textarea/react/ts/textarea.tsx",
+              "sha256": "3a9770b8ceb965790c412f83e9f874c8d076b4d349c423be8c0a185e9b60bbb4"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/textarea/react/js/textarea.jsx",
+              "sha256": "c429756bab5daedac6d0655d592b6e988be0b64303bc788202da09b196220435"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/textarea/vue/ts/Textarea.vue",
+              "sha256": "809c6f1bca03f57589b05b74f8bf961126a0129a238931113d21c50e19d8ce3c"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/textarea/vue/js/Textarea.vue",
+              "sha256": "2d4ea34b9500915e19771fe8ad590078102fcdd8c1f7577844879876f1a4f99e"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "version": "0.1.0",
+      "category": "interactive",
+      "description": "A popup that displays information related to an element on hover or keyboard focus.",
+      "bemBlock": "ui-tooltip",
+      "license": "Apache-2.0",
+      "attribution": {
+        "source": "https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/tooltip.tsx",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2023 shadcn"
+      },
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "styles": [
+        {
+          "path": "registry/tooltip/styles/tooltip.css",
+          "sha256": "2db816022a1ef8b715d479e0e6a4ae210e07f2ff31ecc210df17eb6dadb99c32"
+        },
+        {
+          "path": "registry/tooltip/styles/tooltip.scss",
+          "sha256": "dfc5492ca18a5fc964d86f84a3fc674cc3af704df837612dde69548136579449"
+        }
+      ],
+      "frameworks": {
+        "react": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/tooltip/react/ts/tooltip.tsx",
+              "sha256": "a6946837475fa89f49775bcecdf06f718ae94bbe5450caebdd1dcf7a0e7749b8"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/tooltip/react/js/tooltip.jsx",
+              "sha256": "9aa02d8395af83efebd9e2c7bdb75ee8ff9de40308ca7033b26598b34dc430fa"
+            }
+          ]
+        },
+        "vue": {
+          "status": "adapted-live",
+          "ts": [
+            {
+              "path": "registry/tooltip/vue/ts/Tooltip.vue",
+              "sha256": "df0307c22047676e7522528331003d76e3e34c8097afb37c2ff8ae1ae018089f"
+            }
+          ],
+          "js": [
+            {
+              "path": "registry/tooltip/vue/js/Tooltip.vue",
+              "sha256": "c29d0633d210441a954e99141be3df4d94d816ae799d269885af9d07d39e5174"
+            }
+          ]
+        },
+        "nextjs": {
+          "status": "reuses-react",
+          "adapter": "react"
+        },
+        "nuxt": {
+          "status": "reuses-vue",
+          "adapter": "vue"
+        },
+        "svelte": {
+          "status": "planned"
+        },
+        "sveltekit": {
+          "status": "reuses-svelte",
+          "adapter": "svelte"
+        },
+        "angular": {
+          "status": "planned"
+        },
+        "solid": {
+          "status": "planned"
+        }
+      }
+    }
+  ]
+}

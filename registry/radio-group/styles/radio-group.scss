@@ -43,6 +43,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    animation: ui-check-pop 180ms var(--ui-ease-spring);
   }
 
   &__dot {

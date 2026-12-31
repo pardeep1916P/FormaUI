@@ -96,3 +96,6 @@
   flex: 1;
   outline: none;
 }
+.ui-tabs__content[data-state=active], .ui-tabs__content:not([style*="display: none"]) {
+  animation: ui-tab-panel-in 200ms var(--ui-ease-out);
+}

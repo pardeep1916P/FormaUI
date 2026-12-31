@@ -36,6 +36,9 @@
     cursor: default;
     outline: none;
     user-select: none;
+    transition:
+      background-color 120ms var(--ui-ease-out),
+      color 120ms var(--ui-ease-out);
 
     svg {
       @include ab.svg-reset(1rem);

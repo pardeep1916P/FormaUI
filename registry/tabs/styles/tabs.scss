@@ -110,5 +110,10 @@
   &__content {
     flex: 1;
     outline: none;
+
+    &[data-state='active'],
+    &:not([style*='display: none']) {
+      animation: ui-tab-panel-in 200ms var(--ui-ease-out);
+    }
   }
 }

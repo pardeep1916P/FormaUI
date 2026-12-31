@@ -61,7 +61,9 @@
     border-radius: var(--ui-radius-full);
     background-color: var(--ui-color-background);
     pointer-events: none;
-    transition: transform var(--ui-transition-fast) var(--ui-ease-standard);
+    transition:
+      transform 240ms var(--ui-ease-spring),
+      background-color var(--ui-transition-fast) var(--ui-ease-out);
   }
 }
 

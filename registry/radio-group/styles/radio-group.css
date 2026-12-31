@@ -38,6 +38,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: ui-check-pop 180ms var(--ui-ease-spring);
 }
 .ui-radio-group__dot {
   width: 0.5rem;

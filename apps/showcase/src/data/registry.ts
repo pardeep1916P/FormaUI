@@ -36,12 +36,8 @@ export interface RegistryMetadata {
 }
 
 export interface ComponentEntry extends RegistryMetadata {
-  tsSource: string;
-  jsSource: string;
-  scssSource: string;
-  cssSource: string;
-  usageTs: string;
-  usageJs: string;
+  usageReact: string;
+  usageVue: string;
 }
 
 export const COMPONENT_SLUGS = [
@@ -63,119 +59,88 @@ export const COMPONENT_SLUGS = [
 
 export type ComponentSlug = (typeof COMPONENT_SLUGS)[number];
 
-const USAGE_MAP: Record<ComponentSlug, { ts: string; js: string }> = {
+const USAGE_MAP: Record<ComponentSlug, { react: string; vue: string }> = {
   button: {
-    ts: `import { Button } from '@/components/ui/button/button';
+    react: `import { Button } from '@/components/ui/button/button';
 
-export function ButtonDemo() {
-  return (
-    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-      <Button>Primary</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="destructive">Destructive</Button>
-      <Button variant="link">Link</Button>
-    </div>
-  );
-}`,
-    js: `import { Button } from '@/components/ui/button/button';
+<Button>Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="destructive">Destructive</Button>
+<Button variant="link">Link</Button>`,
+    vue: `<script setup>
+import Button from '@/components/ui/button/Button.vue';
+</script>
 
-export function ButtonDemo() {
-  return (
-    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-      <Button>Primary</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="destructive">Destructive</Button>
-      <Button variant="link">Link</Button>
-    </div>
-  );
-}`,
+<template>
+  <Button>Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="destructive">Destructive</Button>
+  <Button variant="link">Link</Button>
+</template>`,
   },
   input: {
-    ts: `import { Input } from '@/components/ui/input/input';
+    react: `import { Input } from '@/components/ui/input/input';
 
-export function InputDemo() {
-  return (
-    <div style={{ display: 'grid', gap: '0.5rem', maxWidth: '22rem' }}>
-      <label htmlFor="email">Email</label>
-      <Input id="email" type="email" placeholder="you@example.com" />
-    </div>
-  );
-}`,
-    js: `import { Input } from '@/components/ui/input/input';
+<Input type="email" placeholder="you@example.com" />`,
+    vue: `<script setup>
+import Input from '@/components/ui/input/Input.vue';
+</script>
 
-export function InputDemo() {
-  return (
-    <div style={{ display: 'grid', gap: '0.5rem', maxWidth: '22rem' }}>
-      <label htmlFor="email">Email</label>
-      <Input id="email" type="email" placeholder="you@example.com" />
-    </div>
-  );
-}`,
+<template>
+  <Input type="email" placeholder="you@example.com" />
+</template>`,
   },
   textarea: {
-    ts: `import { Textarea } from '@/components/ui/textarea/textarea';
+    react: `import { Textarea } from '@/components/ui/textarea/textarea';
 
-export function TextareaDemo() {
-  return <Textarea placeholder="Type your message here." rows={3} />;
-}`,
-    js: `import { Textarea } from '@/components/ui/textarea/textarea';
+<Textarea placeholder="Type your message here." rows={3} />`,
+    vue: `<script setup>
+import Textarea from '@/components/ui/textarea/Textarea.vue';
+</script>
 
-export function TextareaDemo() {
-  return <Textarea placeholder="Type your message here." rows={3} />;
-}`,
+<template>
+  <Textarea placeholder="Type your message here." rows="3" />
+</template>`,
   },
   checkbox: {
-    ts: `import { Checkbox } from '@/components/ui/checkbox/checkbox';
+    react: `import { Checkbox } from '@/components/ui/checkbox/checkbox';
 
-export function CheckboxDemo() {
-  return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-      <Checkbox defaultChecked />
-      <span>Accept terms and conditions</span>
-    </label>
-  );
-}`,
-    js: `import { Checkbox } from '@/components/ui/checkbox/checkbox';
+<Checkbox defaultChecked />`,
+    vue: `<script setup>
+import Checkbox from '@/components/ui/checkbox/Checkbox.vue';
+</script>
 
-export function CheckboxDemo() {
-  return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-      <Checkbox defaultChecked />
-      <span>Accept terms and conditions</span>
-    </label>
-  );
-}`,
+<template>
+  <Checkbox :default-checked="true" />
+</template>`,
   },
   'radio-group': {
-    ts: `import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group/radio-group';
+    react: `import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group/radio-group';
 
-export function RadioGroupDemo() {
-  return (
-    <RadioGroup defaultValue="comfortable">
-      <label><RadioGroupItem value="default" /> Default</label>
-      <label><RadioGroupItem value="comfortable" /> Comfortable</label>
-      <label><RadioGroupItem value="compact" /> Compact</label>
-    </RadioGroup>
-  );
-}`,
-    js: `import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group/radio-group';
+<RadioGroup defaultValue="comfortable">
+  <RadioGroupItem value="default" />
+  <RadioGroupItem value="comfortable" />
+  <RadioGroupItem value="compact" />
+</RadioGroup>`,
+    vue: `<script setup>
+import RadioGroup from '@/components/ui/radio-group/RadioGroup.vue';
+import RadioGroupItem from '@/components/ui/radio-group/RadioGroupItem.vue';
+</script>
 
-export function RadioGroupDemo() {
-  return (
-    <RadioGroup defaultValue="comfortable">
-      <label><RadioGroupItem value="default" /> Default</label>
-      <label><RadioGroupItem value="comfortable" /> Comfortable</label>
-      <label><RadioGroupItem value="compact" /> Compact</label>
-    </RadioGroup>
-  );
-}`,
+<template>
+  <RadioGroup default-value="comfortable">
+    <RadioGroupItem value="default" />
+    <RadioGroupItem value="comfortable" />
+    <RadioGroupItem value="compact" />
+  </RadioGroup>
+</template>`,
   },
   select: {
-    ts: `import {
+    react: `import {
   Select,
   SelectContent,
   SelectItem,
@@ -183,97 +148,62 @@ export function RadioGroupDemo() {
   SelectValue,
 } from '@/components/ui/select/select';
 
-export function SelectDemo() {
-  return (
-    <Select defaultValue="react">
-      <SelectTrigger>
-        <SelectValue placeholder="Choose a framework" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="react">React / Next.js</SelectItem>
-        <SelectItem value="vue">Vue / Nuxt</SelectItem>
-        <SelectItem value="svelte">Svelte / SvelteKit</SelectItem>
-        <SelectItem value="angular">Angular</SelectItem>
-        <SelectItem value="solid">SolidJS</SelectItem>
-      </SelectContent>
-    </Select>
-  );
-}`,
-    js: `import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select/select';
+<Select defaultValue="react">
+  <SelectTrigger>
+    <SelectValue placeholder="Choose a framework" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="react">React / Next.js</SelectItem>
+    <SelectItem value="vue">Vue / Nuxt</SelectItem>
+    <SelectItem value="svelte">Svelte / SvelteKit</SelectItem>
+  </SelectContent>
+</Select>`,
+    vue: `<script setup>
+import Select from '@/components/ui/select/Select.vue';
+</script>
 
-export function SelectDemo() {
-  return (
-    <Select defaultValue="react">
-      <SelectTrigger>
-        <SelectValue placeholder="Choose a framework" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="react">React / Next.js</SelectItem>
-        <SelectItem value="vue">Vue / Nuxt</SelectItem>
-        <SelectItem value="svelte">Svelte / SvelteKit</SelectItem>
-        <SelectItem value="angular">Angular</SelectItem>
-        <SelectItem value="solid">SolidJS</SelectItem>
-      </SelectContent>
-    </Select>
-  );
-}`,
+<template>
+  <Select
+    model-value="vue"
+    :options="[
+      { label: 'Vue / Nuxt', value: 'vue' },
+      { label: 'React / Next.js', value: 'react' },
+    ]"
+  />
+</template>`,
   },
   switch: {
-    ts: `import { Switch } from '@/components/ui/switch/switch';
+    react: `import { Switch } from '@/components/ui/switch/switch';
 
-export function SwitchDemo() {
-  return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-      <Switch defaultChecked />
-      <span>Enable dark-mode sync</span>
-    </label>
-  );
-}`,
-    js: `import { Switch } from '@/components/ui/switch/switch';
+<Switch defaultChecked />`,
+    vue: `<script setup>
+import Switch from '@/components/ui/switch/Switch.vue';
+</script>
 
-export function SwitchDemo() {
-  return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-      <Switch defaultChecked />
-      <span>Enable dark-mode sync</span>
-    </label>
-  );
-}`,
+<template>
+  <Switch :default-checked="true" />
+</template>`,
   },
   badge: {
-    ts: `import { Badge } from '@/components/ui/badge/badge';
+    react: `import { Badge } from '@/components/ui/badge/badge';
 
-export function BadgeDemo() {
-  return (
-    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-      <Badge>Default</Badge>
-      <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="outline">Outline</Badge>
-      <Badge variant="destructive">Destructive</Badge>
-    </div>
-  );
-}`,
-    js: `import { Badge } from '@/components/ui/badge/badge';
+<Badge>Default</Badge>
+<Badge variant="secondary">Secondary</Badge>
+<Badge variant="outline">Outline</Badge>
+<Badge variant="destructive">Destructive</Badge>`,
+    vue: `<script setup>
+import Badge from '@/components/ui/badge/Badge.vue';
+</script>
 
-export function BadgeDemo() {
-  return (
-    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-      <Badge>Default</Badge>
-      <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="outline">Outline</Badge>
-      <Badge variant="destructive">Destructive</Badge>
-    </div>
-  );
-}`,
+<template>
+  <Badge>Default</Badge>
+  <Badge variant="secondary">Secondary</Badge>
+  <Badge variant="outline">Outline</Badge>
+  <Badge variant="destructive">Destructive</Badge>
+</template>`,
   },
   card: {
-    ts: `import {
+    react: `import {
   Card,
   CardContent,
   CardDescription,
@@ -281,280 +211,165 @@ export function BadgeDemo() {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card/card';
-import { Button } from '@/components/ui/button/button';
 
-export function CardDemo() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Design tokens</CardTitle>
-        <CardDescription>Zero Tailwind CSS required.</CardDescription>
-      </CardHeader>
-      <CardContent>Override --ui-* CSS custom properties at runtime.</CardContent>
-      <CardFooter>
-        <Button size="sm">Inspect tokens</Button>
-      </CardFooter>
-    </Card>
-  );
-}`,
-    js: `import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card/card';
-import { Button } from '@/components/ui/button/button';
+<Card>
+  <CardHeader>
+    <CardTitle>Design tokens</CardTitle>
+    <CardDescription>Zero Tailwind CSS required.</CardDescription>
+  </CardHeader>
+  <CardContent>Override --ui-* CSS custom properties.</CardContent>
+  <CardFooter>Footer actions</CardFooter>
+</Card>`,
+    vue: `<script setup>
+import Card from '@/components/ui/card/Card.vue';
+</script>
 
-export function CardDemo() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Design tokens</CardTitle>
-        <CardDescription>Zero Tailwind CSS required.</CardDescription>
-      </CardHeader>
-      <CardContent>Override --ui-* CSS custom properties at runtime.</CardContent>
-      <CardFooter>
-        <Button size="sm">Inspect tokens</Button>
-      </CardFooter>
-    </Card>
-  );
-}`,
+<template>
+  <Card title="Design tokens" description="Zero Tailwind CSS required.">
+    Override --ui-* CSS custom properties.
+    <template #footer>Footer actions</template>
+  </Card>
+</template>`,
   },
   dialog: {
-    ts: `import {
+    react: `import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog/dialog';
-import { Button } from '@/components/ui/button/button';
 
-export function DialogDemo() {
-  return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Open dialog</Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>Changes save immediately to your workspace.</DialogDescription>
-        </DialogHeader>
-        <DialogFooter showCloseButton>
-          <Button type="submit">Save changes</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}`,
-    js: `import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog/dialog';
-import { Button } from '@/components/ui/button/button';
+<Dialog>
+  <DialogTrigger>Open dialog</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Edit profile</DialogTitle>
+      <DialogDescription>Changes save automatically.</DialogDescription>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>`,
+    vue: `<script setup>
+import Dialog from '@/components/ui/dialog/Dialog.vue';
+</script>
 
-export function DialogDemo() {
-  return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Open dialog</Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>Changes save immediately to your workspace.</DialogDescription>
-        </DialogHeader>
-        <DialogFooter showCloseButton>
-          <Button type="submit">Save changes</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}`,
+<template>
+  <Dialog title="Edit profile" description="Changes save automatically.">
+    <template #trigger="{ open }">
+      <button @click="open">Open dialog</button>
+    </template>
+  </Dialog>
+</template>`,
   },
   'dropdown-menu': {
-    ts: `import {
+    react: `import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu/dropdown-menu';
-import { Button } from '@/components/ui/button/button';
 
-export function DropdownDemo() {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Open menu</Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuLabel>Workspace</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>Profile <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut></DropdownMenuItem>
-        <DropdownMenuItem>Settings <DropdownMenuShortcut>⌘,</DropdownMenuShortcut></DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}`,
-    js: `import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu/dropdown-menu';
-import { Button } from '@/components/ui/button/button';
+<DropdownMenu>
+  <DropdownMenuTrigger>Open menu</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Profile</DropdownMenuItem>
+    <DropdownMenuItem>Settings</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>`,
+    vue: `<script setup>
+import DropdownMenu from '@/components/ui/dropdown-menu/DropdownMenu.vue';
+</script>
 
-export function DropdownDemo() {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">Open menu</Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        <DropdownMenuLabel>Workspace</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>Profile <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut></DropdownMenuItem>
-        <DropdownMenuItem>Settings <DropdownMenuShortcut>⌘,</DropdownMenuShortcut></DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}`,
+<template>
+  <DropdownMenu
+    label="Workspace"
+    :items="[{ label: 'Profile' }, { label: 'Settings' }]"
+  >
+    <template #trigger="{ toggle }">
+      <button @click="toggle">Open menu</button>
+    </template>
+  </DropdownMenu>
+</template>`,
   },
   tooltip: {
-    ts: `import {
+    react: `import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip/tooltip';
-import { Button } from '@/components/ui/button/button';
 
-export function TooltipDemo() {
-  return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline">Hover me</Button>
-        </TooltipTrigger>
-        <TooltipContent>Zero Tailwind required</TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
-  );
-}`,
-    js: `import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip/tooltip';
-import { Button } from '@/components/ui/button/button';
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger>Hover me</TooltipTrigger>
+    <TooltipContent>Zero Tailwind required</TooltipContent>
+  </Tooltip>
+</TooltipProvider>`,
+    vue: `<script setup>
+import Tooltip from '@/components/ui/tooltip/Tooltip.vue';
+</script>
 
-export function TooltipDemo() {
-  return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline">Hover me</Button>
-        </TooltipTrigger>
-        <TooltipContent>Zero Tailwind required</TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
-  );
-}`,
+<template>
+  <Tooltip text="Zero Tailwind required">
+    <button>Hover me</button>
+  </Tooltip>
+</template>`,
   },
   tabs: {
-    ts: `import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs/tabs';
+    react: `import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs/tabs';
 
-export function TabsDemo() {
-  return (
-    <Tabs defaultValue="account">
-      <TabsList>
-        <TabsTrigger value="account">Account</TabsTrigger>
-        <TabsTrigger value="security">Security</TabsTrigger>
-      </TabsList>
-      <TabsContent value="account">Manage profile preferences.</TabsContent>
-      <TabsContent value="security">Manage keys and sessions.</TabsContent>
-    </Tabs>
-  );
-}`,
-    js: `import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs/tabs';
+<Tabs defaultValue="account">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="security">Security</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Profile preferences.</TabsContent>
+  <TabsContent value="security">Keys and sessions.</TabsContent>
+</Tabs>`,
+    vue: `<script setup>
+import Tabs from '@/components/ui/tabs/Tabs.vue';
+</script>
 
-export function TabsDemo() {
-  return (
-    <Tabs defaultValue="account">
-      <TabsList>
-        <TabsTrigger value="account">Account</TabsTrigger>
-        <TabsTrigger value="security">Security</TabsTrigger>
-      </TabsList>
-      <TabsContent value="account">Manage profile preferences.</TabsContent>
-      <TabsContent value="security">Manage keys and sessions.</TabsContent>
-    </Tabs>
-  );
-}`,
+<template>
+  <Tabs
+    default-value="account"
+    :tabs="[
+      { value: 'account', label: 'Account', content: 'Profile preferences.' },
+      { value: 'security', label: 'Security', content: 'Keys and sessions.' },
+    ]"
+  />
+</template>`,
   },
   accordion: {
-    ts: `import {
+    react: `import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion/accordion';
 
-export function AccordionDemo() {
-  return (
-    <Accordion type="single" collapsible defaultValue="item-1">
-      <AccordionItem value="item-1">
-        <AccordionTrigger>Does it require Tailwind?</AccordionTrigger>
-        <AccordionContent>No. Default styles compile from SCSS + BEM to plain CSS.</AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="item-2">
-        <AccordionTrigger>Does it support JavaScript?</AccordionTrigger>
-        <AccordionContent>Yes. Clean JSX variants are AST-generated alongside TSX.</AccordionContent>
-      </AccordionItem>
-    </Accordion>
-  );
-}`,
-    js: `import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion/accordion';
+<Accordion type="single" collapsible>
+  <AccordionItem value="item-1">
+    <AccordionTrigger>Does it require Tailwind?</AccordionTrigger>
+    <AccordionContent>No. Compiled SCSS + BEM CSS only.</AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+    vue: `<script setup>
+import Accordion from '@/components/ui/accordion/Accordion.vue';
+</script>
 
-export function AccordionDemo() {
-  return (
-    <Accordion type="single" collapsible defaultValue="item-1">
-      <AccordionItem value="item-1">
-        <AccordionTrigger>Does it require Tailwind?</AccordionTrigger>
-        <AccordionContent>No. Default styles compile from SCSS + BEM to plain CSS.</AccordionContent>
-      </AccordionItem>
-      <AccordionItem value="item-2">
-        <AccordionTrigger>Does it support JavaScript?</AccordionTrigger>
-        <AccordionContent>Yes. Clean JSX variants are AST-generated alongside TSX.</AccordionContent>
-      </AccordionItem>
-    </Accordion>
-  );
-}`,
+<template>
+  <Accordion
+    :items="[
+      {
+        value: 'item-1',
+        trigger: 'Does it require Tailwind?',
+        content: 'No. Compiled SCSS + BEM CSS only.',
+      },
+    ]"
+  />
+</template>`,
   },
 };
 
@@ -565,17 +380,11 @@ export function loadAllComponents(): ComponentEntry[] {
 export function loadComponent(slug: ComponentSlug): ComponentEntry {
   const dir = join(ROOT, 'registry', slug);
   const meta = JSON.parse(readFileSync(join(dir, 'metadata.json'), 'utf8')) as RegistryMetadata;
-  const reactTs = meta.frameworks.react.ts!;
-  const reactJs = meta.frameworks.react.js!;
 
   return {
     ...meta,
-    tsSource: readFileSync(join(ROOT, reactTs), 'utf8').trim(),
-    jsSource: readFileSync(join(ROOT, reactJs), 'utf8').trim(),
-    scssSource: readFileSync(join(ROOT, meta.styles.scss), 'utf8').trim(),
-    cssSource: readFileSync(join(ROOT, meta.styles.css), 'utf8').trim(),
-    usageTs: USAGE_MAP[slug].ts,
-    usageJs: USAGE_MAP[slug].js,
+    usageReact: USAGE_MAP[slug].react,
+    usageVue: USAGE_MAP[slug].vue,
   };
 }
 
@@ -587,18 +396,19 @@ export function buildComponentMarkdown(comp: ComponentEntry): string {
     '',
     `- **Category:** ${comp.category}`,
     `- **BEM Block:** \`.${comp.bemBlock}\``,
-    `- **Dependencies:** ${comp.dependencies.length ? comp.dependencies.join(', ') : 'none'}`,
+    `- **Dependencies (React):** ${comp.dependencies.length ? comp.dependencies.join(', ') : 'none'}`,
+    `- **Dependencies (Vue):** none`,
     '',
-    '## Usage (TypeScript)',
+    '## React Usage (TSX / JSX)',
     '',
     '```tsx',
-    comp.usageTs,
+    comp.usageReact,
     '```',
     '',
-    '## Usage (JavaScript)',
+    '## Vue Usage (TS / JS SFC)',
     '',
-    '```jsx',
-    comp.usageJs,
+    '```vue',
+    comp.usageVue,
     '```',
   ].join('\n');
 }

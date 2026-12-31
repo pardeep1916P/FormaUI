@@ -56,7 +56,7 @@
     @include ab.svg-reset(1rem);
     margin-top: 2px;
     color: var(--ui-color-muted-foreground);
-    transition: transform var(--ui-transition-normal) var(--ui-ease-standard);
+    transition: transform var(--ui-transition-normal) var(--ui-ease-spring);
   }
 
   &__content {
@@ -66,11 +66,11 @@
     line-height: var(--ui-leading-normal);
 
     &[data-state='open'] {
-      animation: ui-accordion-down var(--ui-transition-normal) var(--ui-ease-standard);
+      animation: ui-accordion-down var(--ui-transition-normal) var(--ui-ease-out);
     }
 
     &[data-state='closed'] {
-      animation: ui-accordion-up var(--ui-transition-normal) var(--ui-ease-standard);
+      animation: ui-accordion-up 180ms var(--ui-ease-standard);
     }
   }
 

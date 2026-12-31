@@ -3,35 +3,34 @@
 **Branch:** `feat/shadcn-multiframework-architecture`  
 **Updated:** 2026-12-31
 
-## Phase 2 Components (14 Adapted from `shadcn/ui` `new-york-v4`, MIT)
+## Core Components (14 React + 14 Native Vue 3)
 
-| Component       | Category     | React (TSX) | React (JSX, generated) | SCSS → CSS | Vue/Svelte/Angular/Solid | Automated tests |
-| --------------- | ------------ | ----------- | ---------------------- | ---------- | ------------------------ | --------------- |
-| `button`        | foundational | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `input`         | foundational | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `textarea`      | foundational | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `checkbox`      | foundational | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `radio-group`   | foundational | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `select`        | foundational | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `switch`        | foundational | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `badge`         | foundational | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `card`          | foundational | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `dialog`        | interactive  | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `dropdown-menu` | interactive  | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `tooltip`       | interactive  | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `tabs`          | interactive  | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
-| `accordion`     | interactive  | Adapted     | Validated              | Compiled   | Planned (Phase 3)        | Pending         |
+| Component       | Category     | React (TSX/JSX) | Vue 3 (TS/JS SFC) | SCSS → CSS | CLI + npm (`@formaui/react`, `@formaui/vue`) | Browser/a11y tests |
+| --------------- | ------------ | --------------- | ----------------- | ---------- | -------------------------------------------- | ------------------ |
+| `button`        | foundational | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `input`         | foundational | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `textarea`      | foundational | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `checkbox`      | foundational | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `radio-group`   | foundational | Live            | Live (2 SFCs)     | Compiled   | Built & smoke-tested                         | Pending            |
+| `select`        | foundational | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `switch`        | foundational | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `badge`         | foundational | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `card`          | foundational | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `dialog`        | interactive  | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `dropdown-menu` | interactive  | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `tooltip`       | interactive  | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `tabs`          | interactive  | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
+| `accordion`     | interactive  | Live            | Live              | Compiled   | Built & smoke-tested                         | Pending            |
 
-## Framework & Meta-Framework Reuse Map
+## Framework & Meta-Framework Status
 
-| Framework                            | Strategy                                                       | Status                              |
-| ------------------------------------ | -------------------------------------------------------------- | ----------------------------------- |
-| React                                | Canonical `registry/*/react/{ts,js}/` (`radix-ui` + BEM)       | 14 adapted (build-verified pending) |
-| Next.js                              | Reuses React (`'use client'` preserved on interactive modules) | Reference docs only (untested)      |
-| Vue 3                                | Native SFC (`ts` / `js`)                                       | Planned (Phase 3)                   |
-| Nuxt                                 | Reuses Vue 3                                                   | Planned (Phase 3)                   |
-| Svelte 5                             | Native runes (`ts` / `js`)                                     | Planned (Phase 3)                   |
-| SvelteKit                            | Reuses Svelte 5                                                | Planned (Phase 3)                   |
-| Angular                              | Standalone + signals (`ts`)                                    | Planned (Phase 3)                   |
-| SolidJS                              | Native signals (`ts` / `js`)                                   | Planned (Phase 3)                   |
-| Rust/WASM, Flutter, Compose, SwiftUI | Future separate native platform implementations                | Roadmap only                        |
+| Framework                            | Strategy                                              | Status                                     |
+| ------------------------------------ | ----------------------------------------------------- | ------------------------------------------ |
+| React                                | Canonical `registry/*/react/{ts,js}/`                 | 14 live (`@formaui/react` + CLI)           |
+| Next.js                              | Reuses React (`'use client'` preserved)               | Verified in package smoke; app test queued |
+| Vue 3                                | Native SFC `registry/*/vue/{ts,js}/` (zero extra dep) | 14 live (`@formaui/vue` + CLI)             |
+| Nuxt                                 | Reuses Vue 3                                          | App SSR test queued                        |
+| Svelte 5 / SvelteKit                 | Native runes                                          | Planned                                    |
+| Angular                              | Standalone + signals (`ts`)                           | Planned                                    |
+| SolidJS                              | Fine-grained signals (`ts`/`js`)                      | Planned                                    |
+| Rust/WASM, Flutter, Compose, SwiftUI | Separate native platform ecosystems                   | Roadmap only                               |

@@ -9,12 +9,16 @@
     "pnpm": ">=12.31.0"
   },
   "scripts": {
-    "build": "pnpm build:styles && pnpm build:showcase",
+    "build": "pnpm build:styles && pnpm build:packages && pnpm build:showcase",
     "build:styles": "pnpm --filter @formaui/styles build",
+    "build:packages": "node scripts/build/build-packages.mjs",
+    "build:registry": "node scripts/registry/generate-js.mjs && node scripts/registry/build-index.mjs",
     "build:showcase": "pnpm --filter @formaui/showcase build",
     "generate:js": "node scripts/registry/generate-js.mjs",
     "validate:registry": "node scripts/registry/validate.mjs",
     "validate:context": "python3 scripts/context/validate_context.py",
+    "test": "node --test tests/core/cn.test.mjs tests/cli/cli.test.mjs tests/integration/package-smoke.test.mjs",
+    "measure:bundles": "node scripts/build/measure-bundle.mjs",
     "lint": "eslint . && prettier --check .",
     "typecheck": "pnpm --filter @formaui/core typecheck && pnpm --filter @formaui/showcase typecheck",
     "format": "prettier --write ."

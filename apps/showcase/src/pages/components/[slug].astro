@@ -2,6 +2,7 @@
 import DocsLayout from '@/layouts/DocsLayout.astro';
 import CodeBlock from '@/components/CodeBlock.astro';
 import { ComponentPreview } from '@/previews/ComponentPreview';
+import ComponentPreviewVue from '@/previews/ComponentPreviewVue.vue';
 import {
   COMPONENT_SLUGS,
   buildComponentMarkdown,
@@ -44,27 +45,21 @@ const markdown = buildComponentMarkdown(comp);
   <section class="docs-section" id="preview">
     <div class="preview-frame" data-tab-group="preview">
       <div class="preview-frame__bar">
-        <div class="preview-frame__tabs" role="tablist" aria-label="View mode">
-          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab-trigger="live">
-            Preview
+        <div class="preview-frame__tabs" role="tablist" aria-label="Framework preview">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab-trigger="react-live">
+            React
           </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="code-ts">
-            TypeScript
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="code-js">
-            JavaScript
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="vue-live">
+            Vue 3
           </button>
         </div>
-        <span class="ui-badge ui-badge--outline">React · Next.js</span>
+        <span class="ui-badge ui-badge--outline">Live Preview</span>
       </div>
-      <div class="preview-frame__stage" data-tab-panel="live">
+      <div class="preview-frame__stage" data-tab-panel="react-live">
         <ComponentPreview slug={comp.name} client:load />
       </div>
-      <div data-tab-panel="code-ts" hidden>
-        <CodeBlock code={comp.usageTs} lang="tsx" filename={`${comp.name}-demo.tsx`} />
-      </div>
-      <div data-tab-panel="code-js" hidden>
-        <CodeBlock code={comp.usageJs} lang="jsx" filename={`${comp.name}-demo.jsx`} />
+      <div class="preview-frame__stage" data-tab-panel="vue-live" hidden>
+        <ComponentPreviewVue slug={comp.name} client:load />
       </div>
     </div>
   </section>
@@ -75,46 +70,69 @@ const markdown = buildComponentMarkdown(comp);
       <div class="preview-frame__bar">
         <div class="preview-frame__tabs" role="tablist" aria-label="Install method">
           <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab-trigger="cli">
-            CLI (Planned)
+            CLI
           </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="npm">
-            npm (Planned)
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="npm-react">
+            npm (React)
           </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="manual">
-            Dependencies
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="npm-vue">
+            npm (Vue)
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="deps">
+            Peer Deps
           </button>
         </div>
       </div>
       <div data-tab-panel="cli">
-        <CodeBlock code={`npx formaui add ${comp.name}`} lang="bash" filename="Terminal" />
+        <CodeBlock
+          code={`node packages/cli/bin/formaui.mjs add ${comp.name}`}
+          lang="bash"
+          filename="Terminal"
+        />
       </div>
-      <div data-tab-panel="npm" hidden>
-        <CodeBlock code={`npm install @formaui/react @formaui/styles`} lang="bash" filename="Terminal" />
+      <div data-tab-panel="npm-react" hidden>
+        <CodeBlock
+          code={`npm install @formaui/react\n# import { ... } from '@formaui/react/${comp.name}'`}
+          lang="bash"
+          filename="Workspace package"
+        />
       </div>
-      <div data-tab-panel="manual" hidden>
-        <CodeBlock code={installDeps} lang="bash" filename="Terminal" />
+      <div data-tab-panel="npm-vue" hidden>
+        <CodeBlock
+          code={`npm install @formaui/vue\n# import { ... } from '@formaui/vue/${comp.name}'`}
+          lang="bash"
+          filename="Workspace package"
+        />
+      </div>
+      <div data-tab-panel="deps" hidden>
+        <CodeBlock code={installDeps} lang="bash" filename="React peer dependencies" />
       </div>
     </div>
   </section>
 
   <section class="docs-section" id="usage">
     <h2>Usage</h2>
+    <p>
+      Imports and markup stay the same in JavaScript and TypeScript. Pass{' '}
+      <code>--lang ts</code> or <code>--lang js</code> to the CLI to select the installed source
+      variant.
+    </p>
     <div class="preview-frame" data-tab-group="usage">
       <div class="preview-frame__bar">
-        <div class="preview-frame__tabs" role="tablist" aria-label="Language">
-          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab-trigger="ts">
-            TSX
+        <div class="preview-frame__tabs" role="tablist" aria-label="Framework usage">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab-trigger="react-code">
+            React
           </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="js">
-            JSX
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-trigger="vue-code">
+            Vue
           </button>
         </div>
       </div>
-      <div data-tab-panel="ts">
-        <CodeBlock code={comp.usageTs} lang="tsx" filename={`${comp.name}.tsx`} />
+      <div data-tab-panel="react-code">
+        <CodeBlock code={comp.usageReact} lang="tsx" filename={`${comp.name}.tsx / .jsx`} />
       </div>
-      <div data-tab-panel="js" hidden>
-        <CodeBlock code={comp.usageJs} lang="jsx" filename={`${comp.name}.jsx`} />
+      <div data-tab-panel="vue-code" hidden>
+        <CodeBlock code={comp.usageVue} lang="text" filename={`${comp.title}.vue`} />
       </div>
     </div>
   </section>
@@ -129,8 +147,12 @@ const markdown = buildComponentMarkdown(comp);
             <td><code>.{comp.bemBlock}</code></td>
           </tr>
           <tr>
-            <th>Dependencies</th>
+            <th>Dependencies (React)</th>
             <td>{comp.dependencies.length ? comp.dependencies.map((d) => <code>{d}</code>) : 'None'}</td>
+          </tr>
+          <tr>
+            <th>Dependencies (Vue)</th>
+            <td>None (native HTML &amp; ARIA)</td>
           </tr>
         </tbody>
       </table>

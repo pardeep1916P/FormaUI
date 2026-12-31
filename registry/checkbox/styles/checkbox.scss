@@ -44,6 +44,7 @@
     display: grid;
     place-content: center;
     color: currentColor;
+    animation: ui-check-pop 180ms var(--ui-ease-spring);
   }
 
   &__icon {

@@ -24,7 +24,8 @@
   box-shadow: 0 0 0 3px var(--ui-color-ring-soft);
 }
 .ui-button:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.97);
+  transition-duration: 90ms;
 }
 .ui-button:disabled, .ui-button[aria-disabled=true] {
   pointer-events: none;

@@ -35,12 +35,19 @@
     box-shadow: var(--ui-shadow-lg);
     outline: none;
 
-    &[data-state='open'] {
-      animation: ui-dialog-in var(--ui-transition-normal) var(--ui-ease-standard);
+    &[data-state='open'],
+    &[open] {
+      animation: ui-dialog-in var(--ui-transition-normal) var(--ui-ease-out);
     }
 
     &[data-state='closed'] {
       animation: ui-dialog-out var(--ui-transition-fast) var(--ui-ease-standard);
+    }
+
+    &::backdrop {
+      background-color: var(--ui-color-overlay);
+      backdrop-filter: blur(2px);
+      animation: ui-fade-in var(--ui-transition-fast) var(--ui-ease-out);
     }
   }
 

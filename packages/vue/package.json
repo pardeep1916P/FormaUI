@@ -1,0 +1,52 @@
+{
+  "name": "@formaui/vue",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./styles/tokens.css": "./dist/styles/tokens.css",
+    "./styles/formaui.css": "./dist/styles/formaui.css",
+    "./package.json": "./package.json",
+    "./accordion": "./dist/accordion/index.js",
+    "./styles/accordion.css": "./dist/styles/accordion.css",
+    "./badge": "./dist/badge/index.js",
+    "./styles/badge.css": "./dist/styles/badge.css",
+    "./button": "./dist/button/index.js",
+    "./styles/button.css": "./dist/styles/button.css",
+    "./card": "./dist/card/index.js",
+    "./styles/card.css": "./dist/styles/card.css",
+    "./checkbox": "./dist/checkbox/index.js",
+    "./styles/checkbox.css": "./dist/styles/checkbox.css",
+    "./dialog": "./dist/dialog/index.js",
+    "./styles/dialog.css": "./dist/styles/dialog.css",
+    "./dropdown-menu": "./dist/dropdown-menu/index.js",
+    "./styles/dropdown-menu.css": "./dist/styles/dropdown-menu.css",
+    "./input": "./dist/input/index.js",
+    "./styles/input.css": "./dist/styles/input.css",
+    "./radio-group": "./dist/radio-group/index.js",
+    "./styles/radio-group.css": "./dist/styles/radio-group.css",
+    "./select": "./dist/select/index.js",
+    "./styles/select.css": "./dist/styles/select.css",
+    "./switch": "./dist/switch/index.js",
+    "./styles/switch.css": "./dist/styles/switch.css",
+    "./tabs": "./dist/tabs/index.js",
+    "./styles/tabs.css": "./dist/styles/tabs.css",
+    "./textarea": "./dist/textarea/index.js",
+    "./styles/textarea.css": "./dist/styles/textarea.css",
+    "./tooltip": "./dist/tooltip/index.js",
+    "./styles/tooltip.css": "./dist/styles/tooltip.css"
+  },
+  "peerDependencies": {
+    "vue": ">=3.5.0"
+  }
+}
