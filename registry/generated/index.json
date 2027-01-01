@@ -35,7 +35,7 @@
       "styles": [
         {
           "path": "registry/accordion/styles/accordion.css",
-          "sha256": "4b5a7720a2e24924269cae2f6321e1afebe39d68fa7524a77ea01fa1d92b5b76"
+          "sha256": "8da9ce7a5dfcb111a19343c700fba51aa79b0850c27b6ba1f90e78dc2f9b6de7"
         },
         {
           "path": "registry/accordion/styles/accordion.scss",
@@ -116,7 +116,7 @@
       "styles": [
         {
           "path": "registry/badge/styles/badge.css",
-          "sha256": "5edbe9cd14382ff2dac078fa2aee17461ae4fd9ab09a5fd849bf0a75094edb69"
+          "sha256": "2892c0cad133794d9ab7045e2fdab98da15fd733625da33414908933582dbc9f"
         },
         {
           "path": "registry/badge/styles/badge.scss",
@@ -197,7 +197,7 @@
       "styles": [
         {
           "path": "registry/button/styles/button.css",
-          "sha256": "5798e29429ab2890a99921a48735ffa4797301fb7b70b217b2f9126f55a02243"
+          "sha256": "78dfe4945ccc0e1b66bed4c5e6e6b050a3938041e83b0db798d9604d90a045cf"
         },
         {
           "path": "registry/button/styles/button.scss",
@@ -358,7 +358,7 @@
       "styles": [
         {
           "path": "registry/checkbox/styles/checkbox.css",
-          "sha256": "96fc6ca2355f4dc9d52c317e35927ab6249949c9d82c63e5ae9bf5f1e04beee9"
+          "sha256": "b3ce7de94059f79938ddd7e9196c6a0a0a34d1cd441b410f02faab1c857338a4"
         },
         {
           "path": "registry/checkbox/styles/checkbox.scss",
@@ -442,7 +442,7 @@
       "styles": [
         {
           "path": "registry/dialog/styles/dialog.css",
-          "sha256": "68ac19158b205ed41e96d060434f8d4c4727f301b62744102dc2b0943251a0ed"
+          "sha256": "1374907d76048356e6b2963050c5f34acc511e9dd215f4089f10e0db722faa68"
         },
         {
           "path": "registry/dialog/styles/dialog.scss",
@@ -524,7 +524,7 @@
       "styles": [
         {
           "path": "registry/dropdown-menu/styles/dropdown-menu.css",
-          "sha256": "54a106646429d0402373d5b9268ebb2c3affe86dbd3fed43a9d74396b101d832"
+          "sha256": "4fd5dbb6f2b02643a29f01dc918feb7d159dfe56c82ecf809d29188bb4cff589"
         },
         {
           "path": "registry/dropdown-menu/styles/dropdown-menu.scss",
@@ -603,7 +603,7 @@
       "styles": [
         {
           "path": "registry/input/styles/input.css",
-          "sha256": "09e0d5e1428dd9e6c1728ef84d68be0b05d2afaacbe0e10949a320d967e947d0"
+          "sha256": "66e587f47dcb2e8c3115179ad814d277e59f3497b3dcfb3e393f2aaf28171ee8"
         },
         {
           "path": "registry/input/styles/input.scss",
@@ -685,7 +685,7 @@
       "styles": [
         {
           "path": "registry/radio-group/styles/radio-group.css",
-          "sha256": "70aa74e7b75774bbb0faf96535138cf45e6bc83f494f0f0e74203a3fe99ba523"
+          "sha256": "c6bebb0518537b1d29be739546ad2b79441fc730261f242ba44b6a8933d32b0c"
         },
         {
           "path": "registry/radio-group/styles/radio-group.scss",
@@ -775,7 +775,7 @@
       "styles": [
         {
           "path": "registry/select/styles/select.css",
-          "sha256": "37f27d8b62783402ec04995897dee666feb69b9f94a05a147affe775e0a01d85"
+          "sha256": "cfba3f6862d1e9173a0bed9f04ceb8a4a665644d7563f41c874ddd9ab7ac356b"
         },
         {
           "path": "registry/select/styles/select.scss",
@@ -856,7 +856,7 @@
       "styles": [
         {
           "path": "registry/switch/styles/switch.css",
-          "sha256": "b2eae4fbe2101e573ef6ed2f46cc148334fe3814ec7fc230d5d5faf66427623f"
+          "sha256": "393c44e58525fa8788222785e403ddf8256ac7d30845f0cd1ac5002fe274ab5d"
         },
         {
           "path": "registry/switch/styles/switch.scss",
@@ -937,7 +937,7 @@
       "styles": [
         {
           "path": "registry/tabs/styles/tabs.css",
-          "sha256": "7d71060ff54a61a6ad8901d2c376ad6b86f7d0a97dd9202f0a09102ba64508c5"
+          "sha256": "5115d496d513a3fc5356728a57a0c45c867dfcb951a320a85a199c80d1ff7974"
         },
         {
           "path": "registry/tabs/styles/tabs.scss",
@@ -1016,7 +1016,7 @@
       "styles": [
         {
           "path": "registry/textarea/styles/textarea.css",
-          "sha256": "84adc798c879261db2bd5c663b9147e8d57e2da73b97ee283d0fc7c508797f98"
+          "sha256": "7f70785e8a9368436e95cef0f5d95e1d4b87b5e477d67d83020df985be7c9439"
         },
         {
           "path": "registry/textarea/styles/textarea.scss",
@@ -1097,7 +1097,7 @@
       "styles": [
         {
           "path": "registry/tooltip/styles/tooltip.css",
-          "sha256": "2db816022a1ef8b715d479e0e6a4ae210e07f2ff31ecc210df17eb6dadb99c32"
+          "sha256": "aadc3d9947cc3a0bfee1f0be86ac58e4e81d9049d0150c34d67c488492d7db61"
         },
         {
           "path": "registry/tooltip/styles/tooltip.scss",

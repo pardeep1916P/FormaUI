@@ -151,3 +151,11 @@
   display: inline-flex;
   align-items: center;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  [class^=ui-],
+  [class*=" ui-"] {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

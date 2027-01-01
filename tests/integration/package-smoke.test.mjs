@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
+import { assertSelfContainedMotion } from '../helpers/motion.mjs';
 
 const ROOT = resolve(process.cwd());
 
@@ -52,4 +53,21 @@ test('@formaui/vue exports and LICENSE are valid', () => {
   assert.ok(pkg.exports['./button']);
   assert.ok(pkg.exports['./radio-group']);
   assert.ok(pkg.exports['./styles/formaui.css']);
+});
+
+test('every distributed stylesheet with animations is self-contained', () => {
+  const sheets = [
+    join(ROOT, 'packages/styles/css/formaui.css'),
+    join(ROOT, 'packages/styles/css/components.css'),
+  ];
+  for (const pkg of ['react', 'vue']) {
+    const manifest = JSON.parse(readFileSync(join(ROOT, 'packages', pkg, 'package.json'), 'utf8'));
+    for (const target of Object.values(manifest.exports)) {
+      if (typeof target === 'string' && target.endsWith('.css') && !target.endsWith('tokens.css')) {
+        sheets.push(join(ROOT, 'packages', pkg, target));
+      }
+    }
+  }
+  assert.equal(sheets.length, 32);
+  for (const sheet of sheets) assertSelfContainedMotion(readFileSync(sheet, 'utf8'), sheet);
 });

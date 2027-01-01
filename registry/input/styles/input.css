@@ -55,3 +55,11 @@
   border-color: var(--ui-color-destructive);
   box-shadow: 0 0 0 3px var(--ui-color-destructive-ring);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  [class^=ui-],
+  [class*=" ui-"] {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

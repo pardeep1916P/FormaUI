@@ -21,6 +21,8 @@ registry/*/react/ts, vue/ts ─ build-packages ► packages/react, packages/vue
 registry/* (via @registry alias) ────────────► apps/showcase previews
 ```
 
+`compile-styles` appends to each `registry/*/styles/*.css` the shared keyframes that file uses and the reduced-motion rule, so a stylesheet works when installed alone. The two bundles contain the shared rules once. The build fails if a component uses a `ui-` keyframe that `index.scss` does not define.
+
 `generate-js` uses the TypeScript compiler API. For Vue it also converts type-based `defineProps`, `withDefaults`, and `defineEmits` into runtime declarations.
 
 ## Framework strategy

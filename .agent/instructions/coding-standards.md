@@ -31,7 +31,7 @@
 
 - Use `--ui-transition-fast` (160ms), `--ui-transition-normal` (260ms), and the `--ui-ease-*` curves. Exits run shorter than entrances.
 - Animate `opacity` and `transform`. Accordion height is the existing exception.
-- Shared `@keyframes` live in `packages/styles/src/scss/index.scss`, which also holds the `prefers-reduced-motion` rule for every `ui-` class. Both reach consumers only through `formaui.css` (see [`KNOWN_ISSUES.md`](../context/KNOWN_ISSUES.md)).
+- Shared `@keyframes` live in `packages/styles/src/scss/index.scss`, which also holds the `prefers-reduced-motion` rule for every `ui-` class. The style build copies what each component needs into its own CSS file, so never define keyframes in a component.
 
 ## Accessibility
 

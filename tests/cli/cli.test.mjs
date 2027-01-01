@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { assertSafeRelativePath, runCli } from '../../packages/cli/src/index.mjs';
+import { assertSelfContainedMotion } from '../helpers/motion.mjs';
 
 function makeTempProject(pkgJson, extraFiles = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'formaui-cli-test-'));
@@ -98,6 +99,28 @@ test('add protects user modifications unless --overwrite is passed, and diff det
 
     const forced = await captureCli(['add', 'badge', '--cwd', dir, '--overwrite']);
     assert.equal(forced.code, 0, forced.err);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('installed component styles include their keyframes and reduced-motion rule', async () => {
+  const dir = makeTempProject({ dependencies: { react: '^19.0.0' } });
+  try {
+    await captureCli(['init', '--cwd', dir]);
+    const add = await captureCli(['add', 'all', '--cwd', dir]);
+    assert.equal(add.code, 0, add.err);
+
+    const files = readdirSync(join(dir, 'styles')).filter(
+      (f) => f.endsWith('.css') && f !== 'tokens.css',
+    );
+    assert.equal(files.length, 14);
+    const used = new Set();
+    for (const file of files) {
+      const css = readFileSync(join(dir, 'styles', file), 'utf8');
+      for (const name of assertSelfContainedMotion(css, file)) used.add(name);
+    }
+    assert.ok(used.has('ui-dialog-in') && used.has('ui-accordion-down'));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
