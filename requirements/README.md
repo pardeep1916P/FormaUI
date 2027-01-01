@@ -18,4 +18,4 @@ This directory is the authoritative specification for FormaUI. Every document is
 | [09 Quality](09-quality/TESTING_STRATEGY.md)              | Testing, visual regression, performance, acceptance           |
 | [10 Governance](10-governance/CONTRIBUTION_RULES.md)      | Contributions, versioning, releases, coding standards         |
 
-Requirement documents use **proposed**, **approved**, **implemented**, or **deprecated** status. Approval and implementation require evidence and must not be inferred from this scaffold. Record accepted architectural decisions in `context/decisions/`.
+Requirement documents use **proposed**, **approved**, **implemented**, or **deprecated** status. Approval and implementation require evidence and must not be inferred from this scaffold. Record accepted architectural decisions in `.agent/context/decisions/`.

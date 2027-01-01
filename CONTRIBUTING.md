@@ -4,7 +4,7 @@ FormaUI is an early-stage project; contributions should build the foundation wit
 
 ## Before changing code
 
-1. Read [AGENTS.md](AGENTS.md), then the relevant [skill](skills/README.md), [context](context/README.md), and [requirement](requirements/README.md).
+1. Read [AGENTS.md](AGENTS.md), then the relevant [skill](.agent/skills/README.md), [context](.agent/context/README.md), and [requirement](requirements/README.md).
 2. Inspect the current source, Git status, and history. Verify context claims against the repository.
 3. Keep framework rendering in native component implementations and shared logic genuinely framework-independent.
 
@@ -23,7 +23,7 @@ Do not add tests that merely pass without exercising behavior. For new functiona
 
 ## Context and changes
 
-Update applicable context files and add a dated `context/changes/YYYY-MM-DD-short-description.md` record in the same change. The record must include changed files, requirements affected, work completed, validation, and remaining work. Context-only changes are allowed but should still have a change record. Never claim an implementation or check without evidence.
+Update applicable context files and add a dated `.agent/context/changes/YYYY-MM-DD-short-description.md` record in the same change. The record must include changed files, requirements affected, work completed, validation, and remaining work. Context-only changes are allowed but should still have a change record. Never claim an implementation or check without evidence.
 
 ## Pull requests
 

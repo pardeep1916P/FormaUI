@@ -8,7 +8,7 @@ Require material architecture choices to be explicit and reviewable.
 
 ## Functional requirements
 
-Record decision context, considered alternatives, selected option, consequences, status, and related requirements in an ADR under `context/decisions/`.
+Record decision context, considered alternatives, selected option, consequences, status, and related requirements in an ADR under `.agent/context/decisions/`.
 
 ## Non-functional requirements and constraints
 
@@ -16,4 +16,4 @@ Do not describe a proposed direction as approved. Keep ADRs immutable after acce
 
 ## Dependencies and acceptance criteria
 
-Index actual decisions in [`context/decisions/INDEX.md`](../../context/decisions/INDEX.md). Acceptance: consequential choices have an accepted record before dependent implementation. Open: what project review threshold approves an ADR?
+Index actual decisions in [`.agent/context/decisions/INDEX.md`](../../.agent/context/decisions/INDEX.md). Acceptance: consequential choices have an accepted record before dependent implementation. Open: what project review threshold approves an ADR?

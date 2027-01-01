@@ -10,7 +10,7 @@ Map the logical monorepo boundaries.
 
 - `apps/` contains the showcase and future playground; `packages/` separates core, styles, native components, and CLI.
 - `registry/` separates schemas, manifests, and generated artifacts; `examples/` separates React and Vue 3 consumers.
-- `requirements/`, `skills/`, `context/`, `tests/`, and `scripts/` keep specification, agent method, current state, verification, and automation distinct.
+- `requirements/`, `.agent/skills/`, `.agent/context/`, `tests/`, and `scripts/` keep specification, agent method, current state, verification, and automation distinct.
 
 ## Constraints and dependencies
 

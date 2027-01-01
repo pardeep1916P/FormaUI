@@ -10,13 +10,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUIRED_CONTEXT = (
-    "context/CURRENT_STATE.md",
-    "context/PROJECT_STATUS.md",
-    "context/ACTIVE_TASKS.md",
-    "context/NEXT_STEPS.md",
-    "context/ARCHITECTURE_SNAPSHOT.md",
-    "context/COMPONENT_STATUS.md",
-    "context/KNOWN_ISSUES.md",
+    ".agent/context/CURRENT_STATE.md",
+    ".agent/context/PROJECT_STATUS.md",
+    ".agent/context/ACTIVE_TASKS.md",
+    ".agent/context/NEXT_STEPS.md",
+    ".agent/context/ARCHITECTURE_SNAPSHOT.md",
+    ".agent/context/COMPONENT_STATUS.md",
+    ".agent/context/KNOWN_ISSUES.md",
 )
 REQUIRED_RECORD_SECTIONS = (
     "Changed files",
@@ -49,10 +49,10 @@ def main() -> int:
             errors.append(f"required context file is missing or empty: {relative}")
 
     records = sorted(
-        path for path in (ROOT / "context/changes").glob("*.md") if path.name != "README.md"
+        path for path in (ROOT / ".agent/context/changes").glob("*.md") if path.name != "README.md"
     )
     if not records:
-        errors.append("no change records found in context/changes/")
+        errors.append("no change records found in .agent/context/changes/")
     for record in records:
         text = record.read_text(encoding="utf-8")
         for section in REQUIRED_RECORD_SECTIONS:
@@ -84,14 +84,14 @@ def main() -> int:
         errors.append(f"could not determine changed files: {detail}")
         changed = set()
 
-    project_changes = {path for path in changed if not path.startswith("context/")}
+    project_changes = {path for path in changed if not path.startswith(".agent/context/")}
     if project_changes:
-        if not any(path.startswith("context/") for path in changed):
+        if not any(path.startswith(".agent/context/") for path in changed):
             errors.append("project changes require an applicable context update")
         if not any(
-            path.startswith("context/changes/") and path.endswith(".md") for path in changed
+            path.startswith(".agent/context/changes/") and path.endswith(".md") for path in changed
         ):
-            errors.append("project changes require a changed context/changes/*.md record")
+            errors.append("project changes require a changed .agent/context/changes/*.md record")
 
     if errors:
         print("Context validation failed:")

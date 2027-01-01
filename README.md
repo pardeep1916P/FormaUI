@@ -11,7 +11,7 @@ FormaUI is an early-stage, source-first UI design system for reusable components
 - `packages/components` — framework-native component implementations, kept separate from showcase previews.
 - `packages/cli` and `registry` — future source installation and versioned component distribution.
 - `apps/showcase` — Astro project site with React and Vue integrations for future interactive previews.
-- `requirements` — authoritative product requirements; `skills` — focused agent workflows; `context` — verified project state and handoffs.
+- `requirements` — authoritative product requirements; `.agent/skills` — focused agent workflows; `.agent/context` — verified project state and handoffs.
 
 These are planned boundaries, not claims that the products are implemented. See [the requirements index](requirements/README.md) for scope and status.
 
