@@ -1,14 +1,13 @@
 # Project status
 
-## Milestones
-
-| Milestone                                | Status      | Evidence / next action                                                      |
-| ---------------------------------------- | ----------- | --------------------------------------------------------------------------- |
-| Repository foundation and agent workflow | In progress | Scaffold and validation are present; verify in CI and keep context current. |
-| Shared requirements and architecture     | Proposed    | Review and approve the requirements before implementation.                  |
-| Design tokens and shared foundations     | Not started | Define contracts and acceptance tests.                                      |
-| Native React and Vue 3 components        | Not started | Begin only after component contracts are approved.                          |
-| Source installation CLI and registry     | Not started | Specify security and safe-update behavior first.                            |
-| Showcase expansion                       | Not started | Add real production-backed previews after components exist.                 |
-
-This table tracks project progress, not an assertion that planned functionality is implemented.
+| Area                                  | Status                    | Evidence or gap                                                            |
+| ------------------------------------- | ------------------------- | -------------------------------------------------------------------------- |
+| Design tokens and styles              | Implemented               | Compiles; contrast not audited                                             |
+| React components (14)                 | Implemented               | Type-checked through the showcase; no behavior tests                       |
+| Vue 3 components (14)                 | Implemented               | Used in the showcase; not type-checked, no behavior tests                  |
+| Svelte 5, SolidJS, Angular components | Authored, unverified      | No toolchain installed for them                                            |
+| CLI                                   | Implemented in repository | End-to-end tests pass; not packaged for use outside the repository         |
+| npm packages                          | Built, private            | Export smoke tests pass; not published                                     |
+| Documentation site                    | Implemented, build broken | Missing `three` dependency                                                 |
+| Browser and accessibility testing     | Not started               | `tests/visual`, `tests/compatibility`, `tests/contracts` hold READMEs only |
+| Product requirements                  | Proposed                  | Not formally approved                                                      |

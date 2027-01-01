@@ -1,3 +1,8 @@
+---
+name: project-architecture
+description: FormaUI package boundaries, data flow, and generated files. Use for cross-package changes, new packages, or architecture decisions.
+---
+
 # Project architecture skill
 
 ## Purpose
@@ -14,7 +19,7 @@ Read `AGENTS.md`, current context state, `requirements/02-architecture/`, and th
 
 ## Architecture rules
 
-Keep `core` framework-neutral, styles separate, component source native by framework, showcase previews dependent on production source, and registry output distinct from development source.
+Keep `core` framework-neutral, styles separate, component source native by framework under `registry/<name>/`, showcase previews dependent on production source, and registry output distinct from development source.
 
 ## Development workflow
 

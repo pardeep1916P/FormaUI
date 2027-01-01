@@ -1,3 +1,8 @@
+---
+name: styling-and-theming
+description: Design tokens, SCSS with BEM, motion, themes, and compiled CSS. Use when changing any visual style or token.
+---
+
 # Styling and theming skill
 
 ## Purpose
@@ -14,7 +19,7 @@ Read `requirements/04-styling/`, component styles contracts, and current package
 
 ## Architecture rules
 
-Author SCSS under `packages/styles`; distribute compiled CSS so consumers need no Sass. Prefer semantic tokens and explicit public hooks.
+Author component SCSS in `registry/<name>/styles/<name>.scss`, shared mixins and keyframes in `packages/styles/src/scss`, and token values in `packages/tokens/tokens.css`. Conventions are in `.agent/instructions/coding-standards.md`. Distribute compiled CSS so consumers need no Sass. Prefer semantic tokens and explicit public hooks.
 
 ## Development workflow
 

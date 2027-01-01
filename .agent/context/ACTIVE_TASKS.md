@@ -1,11 +1,11 @@
 # Active tasks
 
-No product implementation task is currently assigned.
+| Task                                                                  | Priority | Owner      | Status  | Blocker                                                 |
+| --------------------------------------------------------------------- | -------- | ---------- | ------- | ------------------------------------------------------- |
+| Install the six requested frontend skills under `.agent/skills/`      | High     | Unassigned | Blocked | Maintainer has to name the six skills and their sources |
+| Restore the showcase build by declaring `three`                       | High     | Unassigned | Open    | None                                                    |
+| Fix Prettier failures in 9 `.vue` files                               | High     | Unassigned | Open    | None                                                    |
+| Ship keyframes and reduced-motion styles with CLI installs            | High     | Unassigned | Open    | None                                                    |
+| Create `pardeep1916P/FormaUI1` and the `FORMAUI1_DEPLOY_TOKEN` secret | Medium   | Maintainer | Open    | Maintainer access                                       |
 
-| Task                                                         | Priority | Owner      | Status | Blocker                            |
-| ------------------------------------------------------------ | -------- | ---------- | ------ | ---------------------------------- |
-| Review and approve the architecture and product requirements | High     | Unassigned | Open   | Product-owner decisions            |
-| Define shared token and component contracts                  | High     | Unassigned | Open   | Requirements review                |
-| Verify the scaffold and GitHub Pages configuration in CI     | Medium   | Unassigned | Open   | Repository settings / workflow run |
-
-Update this list when ownership, priority, or blockers change. Do not treat this list as a substitute for issue tracking.
+Update this list when ownership, priority, or blockers change.

@@ -1,12 +1,19 @@
 # Current state
 
-**Verified as of:** 2026-12-31 (`feat/shadcn-multiframework-architecture`)
+**Verified:** 2027-01-02 on `feat/shadcn-multiframework-architecture`, based on `3f3fb17`. This branch is developed separately from `main`, which has its own `.agent/` content and architecture.
 
-- Independent branch implementing FormaUI's **shadcn/ui-adapted, SCSS + BEM (`.ui-*`), single-source CSS Custom Properties (`--ui-*`)** architecture. `main` and `https://pardeep1916p.github.io/FormaUI/` remain untouched.
-- **Design foundation:** `packages/tokens/tokens.css` (light + `[data-theme="dark"]`), `packages/core/` (zero-dep `cn()`), `packages/styles/` (Dart Sass compiling 14 component `.scss` files + `formaui.css` / `components.css` / opt-in `reset.css`).
-- **Component registry (`registry/`):** 14 adapted components in **both React (`ts` + AST-generated `js`) and native Vue 3 (`ts` + AST macro-converted runtime `js` SFCs — 15 Vue files)**, plus deterministic `registry/generated/index.json` with SHA-256 hashes. Native **Svelte 5 (`ts` + `js`, 28 files)**, **SolidJS (`ts` + `js`, 28 files)**, and **Angular standalone signal (`ts`, 14 files)** adapters are also authored under `registry/` (unverified locally — no build, lint, or typecheck scripts run for those adapters yet).
-- **CLI (`packages/cli/`):** Working zero-dependency `formaui` CLI (`list`, `init`, `add`, `diff`) supporting framework/language/lockfile detection, transitive dependency resolution, SHA-256 integrity checks, path/symlink containment, `--dry-run`, and overwrite protection.
-- **npm packages (`packages/react/`, `packages/vue/`):** Thin build-derived packages built directly from `registry/` (zero duplicated source) with ESM, `.d.ts` (React), `'use client'` preservation, subpath `exports`, `sideEffects: ["*.css"]`, `LICENSE`, and `THIRD_PARTY_NOTICES.md`.
-- **Documentation & showcase (`apps/showcase/`):** Refined `ui.shadcn.com`-style Astro site with `<ClientRouter />`, persistent header/sidebar, hidden scrollbars, smooth scrolling, framework logo cards (`/docs/installation/`), **live React & Vue 3 preview switchers + clean import/component-tag usage snippets** on all 14 component pages (imports stay consistent across JS and TS), and a **lazy-loaded interactive 3D FormaUI hero emblem** (`apps/showcase/src/lib/logo3d/` framework-independent Three.js core + `Logo3D.tsx` / `Logo3D.vue` adapters, SVG fallback, reduced-motion, DPR cap, and theme sync).
-- **Automated tests (`tests/`):** 9 passing `node --test` tests covering `cn`, CLI end-to-end temp projects, conflict protection, path traversal rejection, and package export/directive smoke checks (last run on commit `2a11add`).
-- **Remaining:** Compile/typecheck/test Svelte 5, SolidJS, and Angular adapters plus wire them into `scripts/registry/build-index.mjs`, `scripts/registry/validate.mjs`, CLI, and npm packages; Playwright + axe-core real-browser/visual tests; Next.js/Nuxt/SvelteKit/SolidStart live SSR app tests; public npm publish; and user creation of `pardeep1916P/FormaUI1` + `FORMAUI1_DEPLOY_TOKEN` for GitHub Pages `/FormaUI1/`.
+## Working
+
+- **Foundation:** tokens in `packages/tokens/tokens.css` (light and dark), `cn()` in `packages/core`, and Sass compiled to standalone CSS in `packages/styles/css`.
+- **Registry:** 14 components with React and Vue 3 sources in TypeScript and generated JavaScript. Regenerating the JavaScript and the index produces no diff.
+- **CLI:** `list`, `init`, `add`, and `diff` for React and Vue, with dependency resolution, hash checks, path containment, `--dry-run`, and overwrite protection. It runs from this repository only.
+- **Packages:** `@formaui/react` and `@formaui/vue` build from the registry. Both are private and unpublished.
+- **Showcase:** Astro site with component pages, live React and Vue previews, search, theming, and a lazy-loaded Three.js hero logo. It type-checks but does not build from a clean install (see below).
+- **Tests:** 9 `node --test` tests pass on an LF checkout.
+
+## Not working or not verified
+
+- `pnpm build:showcase` and `pnpm lint` fail, so CI for this branch cannot pass. Details in [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md).
+- Svelte 5, SolidJS, and Angular sources exist for all 14 components but have never been compiled, type-checked, or run. The CLI, packages, and showcase do not use them.
+- There are no browser, accessibility, contrast, or visual regression tests, and no SSR tests in Next.js or Nuxt.
+- Live deployments were not checked on this date.

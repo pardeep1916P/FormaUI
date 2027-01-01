@@ -1,8 +1,13 @@
+---
+name: cli-development
+description: Work on the formaui source installer in packages/cli. Use when changing list, init, add, or diff, project detection, dependency resolution, or overwrite safety.
+---
+
 # CLI development skill
 
 ## Purpose
 
-Guide future safe source installation tooling.
+Guide work on the source installer in `packages/cli`. It supports React and Vue and reads `registry/generated/index.json`.
 
 ## When to use
 

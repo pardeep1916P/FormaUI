@@ -1,9 +1,7 @@
 # Next steps
 
-1. Review the proposed requirements and resolve their open questions; record actual decisions in `decisions/`.
-2. Approve a small token model and framework-neutral component contract.
-3. Implement and test one first component natively in React and Vue 3 only after its contract is approved.
-4. Connect a showcase preview to those production implementations rather than duplicating them.
-5. Add CLI and registry implementation only after their security and compatibility requirements are settled.
-
-Before starting, inspect the current repository and update `ACTIVE_TASKS.md` with the selected, owned task.
+1. Get CI green: declare `three` in `apps/showcase`, then format the 9 files listed in [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md).
+2. Make CLI installs self-contained by delivering the shared keyframes and the reduced-motion rule with the component CSS. Cover it with a CLI test.
+3. Add Playwright and axe-core tests for the interactive components in React and Vue.
+4. Install the Svelte, SolidJS, and Angular toolchains, compile and test one component in each, then extend the index, validator, CLI, and packages.
+5. Rewrite the README and package READMEs, which still describe the original scaffold.

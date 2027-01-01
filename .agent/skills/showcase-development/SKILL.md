@@ -1,8 +1,13 @@
+---
+name: showcase-development
+description: The Astro documentation site in apps/showcase. Use for pages, navigation, previews, code samples, search, or the 3D hero logo.
+---
+
 # Showcase development skill
 
 ## Purpose
 
-Guide Astro site and future interactive preview work.
+Guide work on the Astro site and its live React and Vue previews.
 
 ## When to use
 
@@ -14,7 +19,7 @@ Read `requirements/07-showcase/`, the production component source, `apps/showcas
 
 ## Architecture rules
 
-Keep the site static where possible, preserve `/forma-ui/`, and import production components rather than implementing copies in preview folders.
+Keep the site static where possible, respect the base path (`/` on Vercel, `/FormaUI1/` elsewhere), and import production components rather than implementing copies in preview folders.
 
 ## Development workflow
 

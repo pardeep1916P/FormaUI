@@ -1,13 +1,18 @@
-# FormaUI Architecture (`feat/shadcn-multiframework-architecture`)
+# FormaUI agent configuration (`.agent/`)
 
-This branch implements FormaUI's shadcn/ui-adapted, multi-framework, SCSS + BEM + CSS Custom Properties architecture independently of `main`.
+The single location for repository-local agent instructions, skills, workflows, and project context. Root [`AGENTS.md`](../AGENTS.md) and [`.github/copilot-instructions.md`](../.github/copilot-instructions.md) are entry points that lead here.
 
-## Directory Layout
+| Directory                                           | Answers                        | Contents                                                                         |
+| --------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------- |
+| [`instructions/`](instructions/project-overview.md) | What are the rules?            | Project overview and repository map; coding, styling, a11y, and motion standards |
+| [`skills/`](skills/README.md)                       | How is this kind of work done? | One directory per skill, each with a `SKILL.md`                                  |
+| [`workflows/`](workflows/README.md)                 | What are the steps?            | Changing or adding a component, validation, context updates                      |
+| [`context/`](context/README.md)                     | What is true right now?        | State, architecture, component status, known issues, decisions, change records   |
 
-- `requirements/` — project overview, framework support, JS/TS language support, styling, component, distribution, and performance requirements
-- `architecture/` — system architecture, component registry, design tokens, SCSS/BEM rules, framework adapters, CLI, npm distribution, deployment
-- `implementation/` — component tracker, framework tracker, testing strategy, phased roadmap
-- `decisions/` — Architecture Decision Records (ADRs)
-- `skills/` — focused agent operational playbooks
+Product requirements stay in [`requirements/`](../requirements/README.md) at the repository root.
 
-Legacy root `context/` remains intact so `scripts/context/validate_context.py` passes cleanly until consolidated in a dedicated migration commit.
+## Rules for this directory
+
+- State each fact once and link to it. Current state belongs in `context/`, durable rules in `instructions/`, step sequences in `workflows/`.
+- Verify against source before writing. Mark anything not run as unverified.
+- Do not add other top-level directories here without a recorded decision.

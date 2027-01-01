@@ -1,3 +1,8 @@
+---
+name: vue-development
+description: Vue 3 single-file component sources of FormaUI. Use when editing registry/*/vue/ts or Vue previews.
+---
+
 # Vue development skill
 
 ## Purpose
@@ -14,7 +19,7 @@ Read root instructions, component contract, Vue compatibility requirements, acce
 
 ## Architecture rules
 
-Keep Vue rendering and lifecycle behavior in Vue 3 implementation areas. Do not import Vue into `packages/core`.
+Edit `registry/<name>/vue/ts` only; `vue/js` is generated, and the generator supports inline type literals in `defineProps`, `withDefaults`, and `defineEmits`, not named types. Add no runtime dependency beyond `vue`. Do not import Vue into `packages/core`.
 
 ## Development workflow
 

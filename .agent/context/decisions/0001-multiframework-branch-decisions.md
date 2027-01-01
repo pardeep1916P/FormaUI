@@ -1,4 +1,4 @@
-# Architecture Decisions (`feat/shadcn-multiframework-architecture`)
+# 0001: Multi-framework branch decisions
 
 1. **Upstream source:** Adapt official `shadcn-ui/ui` `new-york-v4` components (MIT License, Copyright (c) 2023 shadcn) using unified `radix-ui` instead of cloning the full repository.
 2. **Styling:** Mandatory **SCSS authoring + BEM (`.ui-*`) naming + `--ui-*` CSS Custom Properties** as single token source of truth (`packages/tokens/tokens.css`). Compile SCSS to standalone CSS so end users never need Sass or Tailwind CSS. Tailwind integration remains optional.

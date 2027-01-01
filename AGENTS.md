@@ -1,21 +1,25 @@
 # Agent guidance
 
-FormaUI is an early-stage, source-first design system targeting native React and Vue 3 implementations. Do not build future frameworks or claim planned features are implemented.
+FormaUI is an early-stage, source-first, multi-framework UI design system adapted from shadcn/ui, styled with SCSS + BEM + `--ui-*` CSS custom properties (no Tailwind requirement). React and Vue 3 are live; Svelte 5, SolidJS, and Angular adapters are authored but not compiled or tested. Do not claim planned or unverified work is complete.
+
+All agent configuration lives in [`.agent/`](.agent/README.md).
 
 ## Start here
 
-1. Read this file, applicable `.github/instructions/` guidance, `context/README.md`, `CURRENT_STATE.md`, `ACTIVE_TASKS.md`, and `NEXT_STEPS.md`.
-2. Read the relevant requirement and focused skill from `requirements/` and `skills/`.
-3. Inspect the working tree, recent commits, and actual source; verify context claims before relying on them.
+1. Read [`.agent/README.md`](.agent/README.md), then [`CURRENT_STATE.md`](.agent/context/CURRENT_STATE.md), [`ACTIVE_TASKS.md`](.agent/context/ACTIVE_TASKS.md), [`NEXT_STEPS.md`](.agent/context/NEXT_STEPS.md), and [`KNOWN_ISSUES.md`](.agent/context/KNOWN_ISSUES.md).
+2. Read [`project-overview.md`](.agent/instructions/project-overview.md) and [`coding-standards.md`](.agent/instructions/coding-standards.md).
+3. Pick the skills that match the task from [`.agent/skills/README.md`](.agent/skills/README.md) and read each `SKILL.md`. Most agents do not load `.agent/skills/` automatically.
+4. Read the relevant documents in [`requirements/`](requirements/README.md).
+5. Inspect the working tree, recent commits, and actual source. Where context and source disagree, source wins; fix the context.
 
 ## Boundaries
 
-- `requirements/` is the product specification; `skills/` explains how agents work; `context/` records verified current state; Git records changes; tests provide evidence.
-- Keep shared foundations framework-independent. Put production component source under `packages/components/`; showcase examples belong under `apps/showcase/src/previews/` and must use production components rather than duplicate them.
-- Do not implement the complete CLI or registry as part of scaffolding.
+- `registry/<name>/` is the only canonical component source. `packages/react` and `packages/vue` are build output shells derived from it; `packages/components/` holds placeholder READMEs only.
+- Edit TypeScript sources. `registry/*/react/js`, `registry/*/vue/js`, `registry/*/styles/*.css`, `packages/styles/css`, `registry/generated/index.json`, and the `package.json` files of `packages/react` and `packages/vue` are generated.
+- `packages/core` stays framework-independent. Design token values live only in `packages/tokens/tokens.css`.
+- `apps/showcase/src/previews/` imports registry components; never copy component code there.
+- `requirements/` is the specification, `.agent/context/` is verified current state, Git records changes, tests provide evidence.
 
-## Workflow
+## Before finishing
 
-Update task progress and relevant context. Before a meaningful project change is committed, update applicable context and add a change record in the same commit. Validate with existing commands (`pnpm lint`, `pnpm typecheck`, `pnpm validate:context`, `pnpm build`) and report exact results. Finish by updating current state, tasks, next steps, known issues, and handoff information as applicable.
-
-Load the relevant skill explicitly; files in `skills/` are not automatically loaded by every agent. See `.github/copilot-instructions.md` for Copilot-specific entry guidance.
+Follow [`validation.md`](.agent/workflows/validation.md) and [`context-update.md`](.agent/workflows/context-update.md): run the applicable checks, update the affected context files, and add a dated change record in the same commit. Report exactly what was run and what was not.

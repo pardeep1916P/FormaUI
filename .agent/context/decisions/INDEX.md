@@ -1,5 +1,8 @@
-# Architecture decisions
+# Decisions
 
-No architecture decision records have been approved yet. Do not treat a proposal in `requirements/` as a decision.
+| Record                                            | Subject                                                          |
+| ------------------------------------------------- | ---------------------------------------------------------------- |
+| [`0001`](0001-multiframework-branch-decisions.md) | Upstream source, styling, JS and TS parity, isolation, licensing |
+| [`0002`](0002-consolidate-agent-configuration.md) | Agent configuration location                                     |
 
-Add accepted decisions as individually numbered records (for example, `0001-short-title.md`) with context, decision, consequences, status, and date. Link related requirements and update this index.
+Add decisions as numbered files with context, decision, consequences, status, and date. A proposal in `requirements/` is not a decision.

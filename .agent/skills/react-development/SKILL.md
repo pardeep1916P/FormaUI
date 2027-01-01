@@ -1,3 +1,8 @@
+---
+name: react-development
+description: React sources of FormaUI components, built on radix-ui. Use when editing registry/*/react/ts or React previews.
+---
+
 # React development skill
 
 ## Purpose
@@ -14,7 +19,7 @@ Read root instructions, component contract, React compatibility requirements, ac
 
 ## Architecture rules
 
-Keep React rendering/hooks under the React implementation. Do not leak React into `packages/core` or framework-neutral modules.
+Edit `registry/<name>/react/ts` only; `react/js` is generated. Use `radix-ui` primitives for interactive behavior and keep `'use client'` first in files that need it. Do not leak React into `packages/core` or framework-neutral modules.
 
 ## Development workflow
 

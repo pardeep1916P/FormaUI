@@ -1,3 +1,8 @@
+---
+name: context-maintenance
+description: Keep .agent/context accurate. Use when work changes project state, known issues, decisions, or component status, or needs a change record.
+---
+
 # Context maintenance skill
 
 ## Purpose
@@ -10,7 +15,7 @@ Use whenever work changes project state, ownership, known issues, decisions, or 
 
 ## Required context
 
-Read `context/README.md` and verify current source, Git status, and recent history.
+Read `.agent/context/README.md` and verify current source, Git status, and recent history.
 
 ## Architecture rules
 

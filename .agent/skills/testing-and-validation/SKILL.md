@@ -1,3 +1,8 @@
+---
+name: testing-and-validation
+description: Write tests and run or report FormaUI checks. Use when adding tests, changing CI, or verifying a change.
+---
+
 # Testing and validation skill
 
 ## Purpose
@@ -14,7 +19,7 @@ Read the affected requirement, existing scripts, and `requirements/09-quality/`.
 
 ## Architecture rules
 
-Use existing tools and test categories; add no always-passing tests or unnecessary testing dependencies.
+Commands, order, and coverage gaps are in `.agent/workflows/validation.md`. Tests use `node --test`. Use existing tools and test categories; add no always-passing tests or unnecessary testing dependencies.
 
 ## Development workflow
 

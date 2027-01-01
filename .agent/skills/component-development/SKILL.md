@@ -1,3 +1,8 @@
+---
+name: component-development
+description: Add or change a FormaUI registry component across its framework sources, styles, and metadata. Use for any component API, behavior, or structure change.
+---
+
 # Component development skill
 
 ## Purpose
@@ -14,7 +19,7 @@ Read component standards/contracts, the component specification, accessibility g
 
 ## Architecture rules
 
-Keep shared contracts and truly shared logic framework-independent. Place rendering and lifecycle behavior in native framework areas.
+Canonical source is `registry/<name>/`. Keep shared logic framework-independent in `packages/core` and put rendering and lifecycle behavior in each framework directory. Follow `.agent/workflows/component-change.md` for the file list and regeneration order.
 
 ## Development workflow
 

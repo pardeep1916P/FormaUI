@@ -1,8 +1,13 @@
+---
+name: registry-management
+description: Registry metadata, generated index, hashes, and validation scripts. Use when changing metadata.json, scripts/registry, or how components are indexed.
+---
+
 # Registry management skill
 
 ## Purpose
 
-Guide future versioned component source metadata and artifacts.
+Guide changes to component metadata, the generated index, and the registry scripts.
 
 ## When to use
 

@@ -1,3 +1,8 @@
+---
+name: accessibility
+description: Semantics, ARIA, keyboard, focus, and contrast for FormaUI components and docs. Use when adding or reviewing interactive behavior, themes, or showcase controls.
+---
+
 # Accessibility skill
 
 ## Purpose
