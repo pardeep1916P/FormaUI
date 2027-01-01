@@ -57,7 +57,12 @@ onBeforeUnmount(() => {
       <h2 v-if="title" :id="titleId" data-slot="dialog-title" class="ui-dialog__title">
         {{ title }}
       </h2>
-      <p v-if="description" :id="descId" data-slot="dialog-description" class="ui-dialog__description">
+      <p
+        v-if="description"
+        :id="descId"
+        data-slot="dialog-description"
+        class="ui-dialog__description"
+      >
         {{ description }}
       </p>
     </div>

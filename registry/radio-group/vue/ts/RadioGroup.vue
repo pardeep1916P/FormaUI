@@ -20,7 +20,9 @@ const emit = defineEmits<{
 }>();
 
 const internal = ref(props.defaultValue);
-const current = computed(() => (props.modelValue !== undefined ? props.modelValue : internal.value));
+const current = computed(() =>
+  props.modelValue !== undefined ? props.modelValue : internal.value,
+);
 
 function select(value: string) {
   if (props.modelValue === undefined) internal.value = value;

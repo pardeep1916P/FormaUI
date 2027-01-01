@@ -47,7 +47,9 @@ function select(value) {
     >
       <slot :name="tab.value" :tab="tab">
         <div class="ui-card" style="padding: 1rem">
-          <p style="margin: 0; color: var(--ui-color-muted-foreground); font-size: var(--ui-text-sm)">
+          <p
+            style="margin: 0; color: var(--ui-color-muted-foreground); font-size: var(--ui-text-sm)"
+          >
             {{ tab.content }}
           </p>
         </div>

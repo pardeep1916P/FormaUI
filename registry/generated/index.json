@@ -225,7 +225,7 @@
           "ts": [
             {
               "path": "registry/button/vue/ts/Button.vue",
-              "sha256": "797f7ddffe0c9d840540d1558efa17b3e865bcf71a0a49307bc28045fc6379f5"
+              "sha256": "fae867abbfd02915648441edf817e698be6bf1dada9511530fc2f9b7b853d65c"
             }
           ],
           "js": [
@@ -386,7 +386,7 @@
           "ts": [
             {
               "path": "registry/checkbox/vue/ts/Checkbox.vue",
-              "sha256": "4051b2585b021ed96e18a20c0abd089bec014be1e5cf060f9ba18a94e56254cf"
+              "sha256": "b615d0f110446849e84997d9aed893d614d58c250f08810cb815cc109e0b502d"
             }
           ],
           "js": [
@@ -470,13 +470,13 @@
           "ts": [
             {
               "path": "registry/dialog/vue/ts/Dialog.vue",
-              "sha256": "88b620de6bedff4a2f05e3b5641351d3edf57a2308c02d62dbdc83c3d951904c"
+              "sha256": "edd60853aad678295569e8006332312db3ef8c1f4ed13468c210bcf72995a6da"
             }
           ],
           "js": [
             {
               "path": "registry/dialog/vue/js/Dialog.vue",
-              "sha256": "3685f9a8f02901217bced945f490c6d30128d5703dd1e6643975d450aefacdc0"
+              "sha256": "556cf2ea8b1c838bf99bbc3cb5558b3ec2f5e83ab4cbf5322b594d4e5303edc5"
             }
           ]
         },
@@ -713,7 +713,7 @@
           "ts": [
             {
               "path": "registry/radio-group/vue/ts/RadioGroup.vue",
-              "sha256": "3a6a4cb65fef692fe2377bde45c73751c92f87b5d04c8f6dcf0ffb77959d4e9b"
+              "sha256": "b86fcbbab516eae271d92c567dc98f6a117a9cbb74c51d30b92db6b63c73654d"
             },
             {
               "path": "registry/radio-group/vue/ts/RadioGroupItem.vue",
@@ -884,7 +884,7 @@
           "ts": [
             {
               "path": "registry/switch/vue/ts/Switch.vue",
-              "sha256": "ca5a979daafab7bb9c389d8e30c45f2790a21eb3c9f34423a8cec9b071057e51"
+              "sha256": "3e121cf0bef6663561458884da5d2569cf7201b413d254a98f2f17b39c0b572b"
             }
           ],
           "js": [
@@ -965,13 +965,13 @@
           "ts": [
             {
               "path": "registry/tabs/vue/ts/Tabs.vue",
-              "sha256": "8076a0efa8e921fd2a2d2e2342fa8216e81637e41560df62e59936ea457fba67"
+              "sha256": "5a81c1c5b815250b942df8a583d4c9ff7843534f51c6d707748b31b7c0b7dcc0"
             }
           ],
           "js": [
             {
               "path": "registry/tabs/vue/js/Tabs.vue",
-              "sha256": "bd40a88630ef8c9b5e10a187e45a421bbe920db79e0b0902df40ab132d4e7228"
+              "sha256": "8ed02fbc2305a612e745ae6a4da0bf9075615760a1615a25f3b50ed05cbd8729"
             }
           ]
         },

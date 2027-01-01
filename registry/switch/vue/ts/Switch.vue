@@ -24,7 +24,9 @@ const emit = defineEmits<{
 }>();
 
 const internal = ref(props.defaultChecked);
-const checked = computed(() => (props.modelValue !== undefined ? props.modelValue : internal.value));
+const checked = computed(() =>
+  props.modelValue !== undefined ? props.modelValue : internal.value,
+);
 const classes = computed(() => cn('ui-switch', `ui-switch--size-${props.size}`, props.class));
 
 function toggle() {

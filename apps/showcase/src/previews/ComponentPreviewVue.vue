@@ -58,7 +58,12 @@ const dialogOpen = ref(false);
 
   <div v-else-if="slug === 'textarea'" class="home-field" style="width: 100%; max-width: 24rem">
     <label class="home-label" for="vue-preview-message">Your message</label>
-    <Textarea id="vue-preview-message" v-model="message" placeholder="Type your message here." rows="3" />
+    <Textarea
+      id="vue-preview-message"
+      v-model="message"
+      placeholder="Type your message here."
+      rows="3"
+    />
   </div>
 
   <div v-else-if="slug === 'checkbox'" class="home-stack">
@@ -176,7 +181,11 @@ const dialogOpen = ref(false);
     v-else-if="slug === 'tabs'"
     default-value="account"
     :tabs="[
-      { value: 'account', label: 'Account', content: 'Manage display name, email, and avatar settings.' },
+      {
+        value: 'account',
+        label: 'Account',
+        content: 'Manage display name, email, and avatar settings.',
+      },
       { value: 'security', label: 'Security', content: 'Configure passwords and active sessions.' },
       { value: 'tokens', label: 'Tokens', content: 'Tune --ui-radius and --ui-color-* values.' },
     ]"
@@ -190,7 +199,8 @@ const dialogOpen = ref(false);
       {
         value: 'item-1',
         trigger: 'Does it require Tailwind CSS?',
-        content: 'No. FormaUI compiles SCSS + BEM (.ui-*) to standalone CSS backed by --ui-* tokens.',
+        content:
+          'No. FormaUI compiles SCSS + BEM (.ui-*) to standalone CSS backed by --ui-* tokens.',
       },
       {
         value: 'item-2',
